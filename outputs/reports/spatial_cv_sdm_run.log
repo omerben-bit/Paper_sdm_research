@@ -1,0 +1,38 @@
+2026-12-02 16:52:28 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-02 16:52:28 IST | Spatial CV SDM | source= gbif  | species= Boops boops 
+2026-12-02 16:52:39 IST | Env layers: gebco_bathy, gebco_slope 
+2026-12-02 16:52:39 IST | GBIF PO SDM start: Boops boops 
+2026-12-02 16:52:53 IST | ERROR gbif Boops boops : argument is of length zero 
+2026-12-02 16:52:53 IST | Finished. OK: 0 | errors: 1 
+2026-12-02 16:52:53 IST | gbif:Boops boops: argument is of length zero 
+2026-12-02 16:53:14 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-02 16:53:14 IST | Spatial CV SDM | source= gbif  | species= Boops boops 
+2026-12-02 16:53:34 IST | Env layers: gebco_bathy, gebco_slope 
+2026-12-02 16:53:34 IST | GBIF PO SDM start: Boops boops 
+2026-12-02 16:54:00 IST | ERROR gbif Boops boops : argument is of length zero 
+2026-12-02 16:54:00 IST | Finished. OK: 0 | errors: 1 
+2026-12-02 16:54:00 IST | gbif:Boops boops: argument is of length zero 
+2026-12-02 16:58:55 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-02 16:58:55 IST | Spatial CV SDM | source= gbif  | species= Boops boops 
+2026-12-02 16:59:01 IST | Env layers: gebco_bathy, gebco_slope 
+2026-12-02 16:59:01 IST | GBIF PO SDM start: Boops boops 
+2026-12-02 16:59:14 IST | ERROR gbif Boops boops : argument is of length zero 
+2026-12-02 16:59:14 IST | Finished. OK: 0 | errors: 1 
+2026-12-02 16:59:14 IST | gbif:Boops boops: argument is of length zero 
+2026-12-02 17:01:02 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-02 17:01:02 IST | Spatial CV SDM | source= gbif  | species= Boops boops 
+2026-12-02 17:01:09 IST | Env layers: gebco_bathy, gebco_slope 
+2026-12-02 17:01:09 IST | GBIF PO SDM start: Boops boops 
+2026-12-02 17:01:28 IST | ERROR gbif Boops boops : argument is of length zero 
+2026-12-02 17:01:28 IST | Finished. OK: 0 | errors: 1 
+2026-12-02 17:01:28 IST | gbif:Boops boops: argument is of length zero 
+2026-12-02 17:01:51 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-02 17:01:51 IST | Spatial CV SDM | source= gbif  | species= Boops boops 
+2026-12-02 17:01:57 IST | Env layers: gebco_bathy, gebco_slope 
+2026-12-02 17:01:57 IST | GBIF PO SDM start: Boops boops 
+2026-12-02 17:02:18 IST | Finished. OK: 1 | errors: 0 
+2026-12-02 17:02:23 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-02 17:02:23 IST | Spatial CV SDM | source= medits  | species= Boops boops 
+2026-12-02 17:02:30 IST | Env layers: gebco_bathy, gebco_slope 
+2026-12-02 17:02:30 IST | MEDITS PA SDM start: Boops boops 
+2026-12-02 17:03:04 IST | Finished. OK: 1 | errors: 0 
