@@ -31,11 +31,19 @@
 <h2>1. Data</h2>
 <ul>
   <li><strong>Species:</strong> <em>Boops boops</em>, <em>Sparus aurata</em>, <em>Mullus surmuletus</em>.</li>
-  <li><strong>GBIF</strong> — presence-only (PO); raster pseudo-background with block-matched <code>fold_id</code>.</li>
-  <li><strong>MEDITS</strong> — presence–absence (PA) from haul presences and true absences.</li>
-  <li><strong>Extent:</strong> lon −6°–37°, lat 30°–46° (Mediterranean study bbox).</li>
+  <li><strong>GBIF</strong> — presence-only (PO); pseudo-background from the env raster (block-matched <code>fold_id</code>), not confirmed absences.</li>
+  <li><strong>MEDITS</strong> — presence–absence (PA) at haul locations: presences where the species was caught (<code>nbtot &gt; 0</code>), absences on valid demersal hauls without the species.</li>
+  <li><strong>Extent:</strong> lon −6°–37°, lat 30°–46° (Mediterranean study bbox; <code>GBIF_LIMIT_TO_STUDY_BBOX = TRUE</code> in spatial CV runs).</li>
   <li><strong>Folds:</strong> k = 5, 100&nbsp;km blocks in EPSG:3035; one block→fold map per source.</li>
 </ul>
+<p>Counts below match the tables passed to biomod2 in <code>R/run_spatial_cv_sdm_gbif_medits.R</code> (presences/absences with non-missing <code>fold_id</code>).</p>
+<table>
+  <tr><th>Species</th><th>GBIF presences</th><th>GBIF pseudo-bg</th><th>MEDITS presences</th><th>MEDITS absences</th><th>MEDITS total (PA)</th></tr>
+  <tr><td><em>Boops boops</em></td><td>8&nbsp;000<sup>†</sup></td><td>10&nbsp;000</td><td>11&nbsp;119</td><td>2&nbsp;428</td><td>13&nbsp;547</td></tr>
+  <tr><td><em>Sparus aurata</em></td><td>6&nbsp;486</td><td>10&nbsp;000</td><td>484</td><td>684</td><td>1&nbsp;168</td></tr>
+  <tr><td><em>Mullus surmuletus</em></td><td>5&nbsp;581</td><td>10&nbsp;000</td><td>7&nbsp;456</td><td>4&nbsp;852</td><td>12&nbsp;308</td></tr>
+</table>
+<p class="meta"><sup>†</sup> GBIF presences subsampled from 10&nbsp;916 in-bbox records with folds (<code>MAX_RECORDS = 8000</code>). MEDITS absences capped at <code>min(10&nbsp;000, max(2×presences, 500))</code> per species. Fold maps use occurrence-level MEDITS rows in <code>spatial_cv_folds_medits.csv</code> (19&nbsp;198 presence points total) for block balancing only; SDM fits use haul-level PA above.</p>
 
 <h2>2. Methods</h2>
 <ul>

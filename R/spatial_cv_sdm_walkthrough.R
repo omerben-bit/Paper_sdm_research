@@ -127,6 +127,46 @@ summarize_folds_csv <- function(path, label) {
 gbif_folds <- if (RUN_GBIF) summarize_folds_csv(GBIF_FOLDS_CSV, "GBIF") else NULL
 medits_folds <- if (RUN_MEDITS) summarize_folds_csv(MEDITS_FOLDS_CSV, "MEDITS") else NULL
 
+print_sdm_observation_counts <- function() {
+  cat("\n--- SDM observation counts (spatial CV inputs) ---\n")
+  cat(sprintf(
+    "  Filters: study bbox; GBIF_LIMIT_TO_STUDY_BBOX=%s; MAX_RECORDS=%d; SDM_BACKGROUND_POINTS=%d\n",
+    GBIF_LIMIT_TO_STUDY_BBOX, MAX_RECORDS, SDM_BACKGROUND_POINTS
+  ))
+  hdr <- sprintf(
+    "  %-22s %10s %10s %10s %10s %10s\n",
+    "Species", "GBIF_pres", "GBIF_bg", "MED_pres", "MED_abs", "MED_total"
+  )
+  cat(hdr)
+  cat(paste(rep("-", nchar(hdr) - 1), collapse = ""), "\n", sep = "")
+  for (sp in SPECIES) {
+    gbif_n <- NA_integer_
+    if (RUN_GBIF) {
+      gbif_n <- nrow(load_gbif_presence_folds(sp))
+    }
+    med_p <- med_a <- med_t <- NA_integer_
+    if (RUN_MEDITS) {
+      pa <- build_medits_pa_table(sp)
+      med_p <- sum(pa$presence == 1L)
+      med_a <- sum(pa$presence == 0L)
+      med_t <- nrow(pa)
+    }
+    cat(sprintf(
+      "  %-22s %10s %10s %10s %10s %10s\n",
+      sp,
+      if (is.na(gbif_n)) "—" else format(gbif_n, big.mark = ","),
+      if (!RUN_GBIF) "—" else format(SDM_BACKGROUND_POINTS, big.mark = ","),
+      if (is.na(med_p)) "—" else format(med_p, big.mark = ","),
+      if (is.na(med_a)) "—" else format(med_a, big.mark = ","),
+      if (is.na(med_t)) "—" else format(med_t, big.mark = ",")
+    ))
+  }
+  cat("  (GBIF_bg = pseudo-background pixels per species, not presences.)\n")
+  invisible(NULL)
+}
+
+print_sdm_observation_counts()
+
 sample_gbif_parquet <- function(species, n = 5L) {
   cat("\n--- GBIF parquet sample:", species, "---\n")
   pat <- gsub(" ", "_", species)
