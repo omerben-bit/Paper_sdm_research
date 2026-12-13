@@ -22,6 +22,9 @@ RUN_MEDITS <- TRUE    # inspect / model MEDITS presence-absence path
 SMOKE_TEST <- FALSE   # if TRUE and RUN_MODELS: smaller n, 1 species unless SPECIES set
 RUN_MODELS <- FALSE # FALSE = stop after Sections A–C (+ E from disk if CSVs exist)
 
+# Extra spatial-CV algorithms: PA + RF/XGBOOST/GAM; PO + RF/GAM (needs randomForest, xgboost, mgcv)
+SPATIAL_CV_EXTRA_MODELS <- TRUE
+
 SPECIES <- c(        # WoRMS names; NULL uses DATASET_SPECIES from config.R
   "Boops boops",
   "Sparus aurata",

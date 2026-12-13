@@ -294,8 +294,44 @@ spatial_cv_metric_set <- function(presence_only) {
   if (isTRUE(presence_only)) c("BOYCE", "ROC") else c("TSS", "ROC")
 }
 
-spatial_cv_models <- function(presence_only) {
-  if (isTRUE(presence_only)) c("MAXNET") else c("GLM", "MAXNET")
+spatial_cv_algo_package_available <- function(algo) {
+  switch(
+    algo,
+    RF = requireNamespace("randomForest", quietly = TRUE),
+    XGBOOST = requireNamespace("xgboost", quietly = TRUE),
+    GAM = requireNamespace("mgcv", quietly = TRUE) || requireNamespace("gam", quietly = TRUE),
+    TRUE
+  )
+}
+
+spatial_cv_filter_available_models <- function(models) {
+  ok <- vapply(models, spatial_cv_algo_package_available, logical(1L))
+  if (any(!ok)) {
+    message(
+      "Spatial CV: skipping models (install optional packages): ",
+      paste(models[!ok], collapse = ", ")
+    )
+  }
+  models[ok]
+}
+
+#' Model IDs for spatial block CV (biomod2 short names).
+#' @param presence_only GBIF-style PO (1/0 with pseudo-background) vs PA.
+#' @param extra If NULL, reads option `SPATIAL_CV_EXTRA_MODELS` (default FALSE when unset).
+spatial_cv_models <- function(presence_only, extra = NULL) {
+  if (is.null(extra)) {
+    extra <- isTRUE(get0("SPATIAL_CV_EXTRA_MODELS", ifnotfound = FALSE))
+  }
+  if (!isTRUE(extra)) {
+    return(if (isTRUE(presence_only)) c("MAXNET") else c("GLM", "MAXNET"))
+  }
+  models <- if (isTRUE(presence_only)) {
+    # XGBOOST omitted on PO path (heavier; same binary type as PA in biomod2).
+    c("MAXNET", "RF", "GAM")
+  } else {
+    c("GLM", "MAXNET", "RF", "XGBOOST", "GAM")
+  }
+  spatial_cv_filter_available_models(models)
 }
 
 biomod2_run_spatial_cv <- function(
@@ -445,9 +481,19 @@ spatial_cv_maybe_view_dfs <- function(named_dfs, max_views = 3L) {
 
 spatial_cv_metric_key_order <- function(keys, source = NULL) {
   pref <- if (identical(source, "gbif")) {
-    c("MAXNET_BOYCE", "MAXNET_ROC")
+    c(
+      "MAXNET_BOYCE", "MAXNET_ROC",
+      "RF_BOYCE", "RF_ROC",
+      "GAM_BOYCE", "GAM_ROC"
+    )
   } else if (identical(source, "medits")) {
-    c("GLM_TSS", "GLM_ROC", "MAXNET_TSS", "MAXNET_ROC")
+    c(
+      "GLM_TSS", "GLM_ROC",
+      "MAXNET_TSS", "MAXNET_ROC",
+      "RF_TSS", "RF_ROC",
+      "XGBOOST_TSS", "XGBOOST_ROC",
+      "GAM_TSS", "GAM_ROC"
+    )
   } else {
     character()
   }
@@ -844,7 +890,8 @@ spatial_cv_load_single_model <- function(sp_id, mid, mn) {
 }
 
 spatial_cv_variable_importance_one <- function(bm.mod, source, species, sp_name, modeling.id) {
-  configs_alg <- if (source == "gbif") "MAXNET" else c("GLM", "MAXNET")
+  presence_only <- identical(source, "gbif")
+  configs_alg <- spatial_cv_models(presence_only)
   rows <- list()
   for (alg in configs_alg) {
     pat <- paste0("_", alg, "$")
@@ -872,8 +919,10 @@ spatial_cv_variable_importance_one <- function(bm.mod, source, species, sp_name,
       if (is.null(obj)) next
       tab <- if (alg == "MAXNET") {
         spatial_cv_maxnet_layer_importance(obj)
-      } else {
+      } else if (alg == "GLM") {
         spatial_cv_glm_layer_importance(obj)
+      } else {
+        data.frame()
       }
       if (!nrow(tab)) next
       for (j in seq_len(nrow(tab))) {
