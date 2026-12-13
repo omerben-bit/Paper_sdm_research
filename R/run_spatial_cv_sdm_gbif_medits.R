@@ -102,6 +102,12 @@ cli <- parse_spatial_cv_args()
 source("R/config.R")
 setwd(PROJECT_ROOT)
 
+env_extra <- Sys.getenv("SPATIAL_CV_EXTRA_MODELS", unset = "")
+if (nzchar(env_extra)) {
+  SPATIAL_CV_EXTRA_MODELS <- tolower(env_extra) %in% c("true", "1", "yes")
+  log_ts("SPATIAL_CV_EXTRA_MODELS from env:", SPATIAL_CV_EXTRA_MODELS)
+}
+
 if (isTRUE(cli$smoke)) {
   SPATIAL_CV_SMOKE <- TRUE
   MAX_RECORDS <- 400L

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spatial block CV — SDM summary</title>
+<style>
+  :root { font-family: "Segoe UI", system-ui, sans-serif; font-size: 10pt; line-height: 1.35; color: #1a1a1a; }
+  body { max-width: 52rem; margin: 1rem auto; padding: 0 0.75rem; }
+  h1 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.35rem; border-bottom: 1px solid #ccc; padding-bottom: 0.25rem; }
+  h2 { font-size: 0.95rem; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+  h3 { font-size: 0.88rem; margin: 0.5rem 0 0.15rem; font-weight: 600; }
+  p, ul { margin: 0.25rem 0; }
+  ul { padding-left: 1.2rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.35rem 0 0.5rem; font-size: 9pt; }
+  th, td { border: 1px solid #bbb; padding: 0.15rem 0.35rem; text-align: right; }
+  th { background: #f0f0f0; text-align: center; font-weight: 600; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.mean td { font-weight: 600; background: #f8f8f8; }
+  .meta { font-size: 8.5pt; color: #444; margin-bottom: 0.5rem; }
+  figure { margin: 0.5rem 0; }
+  figure img { max-width: 100%; height: auto; display: block; border: 1px solid #ccc; }
+  figcaption { font-size: 8.5pt; color: #444; margin-top: 0.2rem; }
+  @media print { body { margin: 0; max-width: none; } h2 { break-after: avoid; } table { break-inside: avoid; } figure { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<h1>Spatial block cross-validation — species distribution models</h1>
+<p class="meta">Master's thesis &middot; Mediterranean fishes &middot; Reports updated <strong>2026-12-13 13:50 IST</strong> &middot; Env stack: <strong>7/7</strong> CMEMS + GEBCO layers (<code>data/env/sdm_env_stack.tif</code>) &middot; Algorithms in CSV: GBIF [MAXNET, RF, GAM]; MEDITS [GLM, MAXNET, RF, XGBOOST, GAM]</p>
+
+<h2>1. Data</h2>
+<ul>
+  <li><strong>Species:</strong> <em>Boops boops</em>, <em>Sparus aurata</em>, <em>Mullus surmuletus</em>.</li>
+  <li><strong>GBIF</strong> — presence-only (PO); pseudo-background from the env raster (block-matched <code>fold_id</code>), not confirmed absences.</li>
+  <li><strong>MEDITS</strong> — presence–absence (PA) at haul locations: presences where the species was caught (<code>nbtot &gt; 0</code>), absences on valid demersal hauls without the species.</li>
+  <li><strong>Extent:</strong> lon −6°–37°, lat 30°–46° (Mediterranean study bbox; <code>GBIF_LIMIT_TO_STUDY_BBOX = TRUE</code> in spatial CV runs).</li>
+  <li><strong>Folds:</strong> k = 5, 100&nbsp;km blocks in EPSG:3035; one block→fold map per source.</li>
+</ul>
+<p>Counts below match the tables passed to biomod2 in <code>R/run_spatial_cv_sdm_gbif_medits.R</code> (presences/absences with non-missing <code>fold_id</code>).</p>
+<table>
+  <tr><th>Species</th><th>GBIF presences</th><th>GBIF pseudo-bg</th><th>MEDITS presences</th><th>MEDITS absences</th><th>MEDITS total (PA)</th></tr>
+  <tr><td><em>Boops boops</em></td><td>8&nbsp;000<sup>†</sup></td><td>10&nbsp;000</td><td>11&nbsp;119</td><td>2&nbsp;428</td><td>13&nbsp;547</td></tr>
+  <tr><td><em>Sparus aurata</em></td><td>6&nbsp;486</td><td>10&nbsp;000</td><td>484</td><td>684</td><td>1&nbsp;168</td></tr>
+  <tr><td><em>Mullus surmuletus</em></td><td>5&nbsp;581</td><td>10&nbsp;000</td><td>7&nbsp;456</td><td>4&nbsp;852</td><td>12&nbsp;308</td></tr>
+</table>
+<p class="meta"><sup>†</sup> GBIF presences subsampled from in-bbox records with folds (<code>MAX_RECORDS = 8000</code>). MEDITS absences capped at <code>min(10&nbsp;000, max(2×presences, 500))</code> per species.</p>
+
+<h2>2. Methods</h2>
+<ul>
+  <li><strong>Software:</strong> biomod2 v4 (R 4.3.2); <code>CV.strategy = user.defined</code> with <code>fold_id</code> 1–5.</li>
+<li><strong>Models (extra):</strong> GBIF — MAXNET + RF + GAM (XGBOOST omitted on presence-only path by design.); MEDITS — GLM + MAXNET + RF + XGBOOST + GAM. Enabled when <code>SPATIAL_CV_EXTRA_MODELS=TRUE</code>.</li>
+
+  <li><strong>Predictors:</strong> seven raster layers (see below); occurrence-record depth is <strong>not</strong> used as a predictor (<code>SDM_USE_OCCURRENCE_DEPTH = FALSE</code>).</li>
+  <li><strong>Metrics:</strong> GBIF validation — BOYCE + ROC; MEDITS — TSS + ROC. Tables: fold hold-out <strong>validation</strong> scores.</li>
+  <li><strong>Variable importance:</strong> biomod2 <code>var.import = 3</code>; CSV also includes MAXNET β and GLM deviance metrics per fold.</li>
+</ul>
+
+<h3>Environmental predictors</h3>
+<p>Stack: <code>data/env/sdm_env_stack.tif</code> (CMEMS time-mean + GEBCO).</p>
+<table>
+  <tr><th>Code</th><th>Meaning</th><th>Source</th></tr>
+  <tr><td><code>thetao</code></td><td>Sea water potential temperature, near surface (~0.5&nbsp;m), time-mean</td><td>CMEMS PHY_001_024</td></tr>
+  <tr><td><code>tob</code></td><td>Bottom temperature (2D bottom field), time-mean</td><td>CMEMS PHY_001_024</td></tr>
+  <tr><td><code>nppv</code></td><td>Net primary production (phytoplankton), time-mean</td><td>CMEMS BGC_001_028</td></tr>
+  <tr><td><code>mlotst</code></td><td>Ocean mixed-layer thickness, time-mean</td><td>CMEMS PHY_001_024</td></tr>
+  <tr><td><code>o2</code></td><td>Dissolved oxygen, surface-ish level, time-mean</td><td>CMEMS BGC_001_028</td></tr>
+  <tr><td><code>gebco_bathy</code></td><td>Water depth below sea surface (bathymetry)</td><td>GEBCO</td></tr>
+  <tr><td><code>gebco_slope</code></td><td>Seafloor slope derived from bathymetry</td><td>GEBCO (derived)</td></tr>
+</table>
+
+<h2>3. Spatial cross-validation folds</h2>
+<p>Study extent: Mediterranean bbox (lon −6°–37°, lat 30°–46°). The sea is tiled into <strong>100&nbsp;km</strong> square blocks in <strong>EPSG:3035</strong>; each block is assigned to fold 1–5 once per data source. GBIF and MEDITS use <strong>separate</strong> block→fold maps.</p>
+<figure>
+  <img src="media/spatial_cv_folds_gbif.png" alt="GBIF spatial CV folds map" width="900">
+  <figcaption><strong>GBIF</strong> — spatial blocks with presences/background; fold colors 1–5.</figcaption>
+</figure>
+<figure>
+  <img src="media/spatial_cv_folds_medits.png" alt="MEDITS spatial CV folds map" width="900">
+  <figcaption><strong>MEDITS</strong> — spatial blocks with haul presences/absences; fold colors 1–5.</figcaption>
+</figure>
+
+<h2>4. Results</h2>
+<p>Per-fold validation from <code>outputs/reports/spatial_cv_*_per_fold.csv</code>.</p>
+<h3>GBIF · <em>Boops boops</em></h3>
+<table>
+<tr><th>Fold</th><th>MAXNET BOYCE</th><th>MAXNET ROC</th><th>RF BOYCE</th><th>RF ROC</th><th>GAM BOYCE</th><th>GAM ROC</th></tr>
+<tr><td>1</td><td>0.941</td><td>0.824</td><td>0.919</td><td>0.833</td><td>0.948</td><td>0.795</td></tr>
+<tr><td>2</td><td>0.978</td><td>0.839</td><td>0.979</td><td>0.883</td><td>0.902</td><td>0.796</td></tr>
+<tr><td>3</td><td>0.810</td><td>0.746</td><td>0.967</td><td>0.829</td><td>0.798</td><td>0.713</td></tr>
+<tr><td>4</td><td>0.537</td><td>0.731</td><td>0.841</td><td>0.873</td><td>0.321</td><td>0.625</td></tr>
+<tr><td>5</td><td>0.983</td><td>0.832</td><td>0.931</td><td>0.853</td><td>0.903</td><td>0.781</td></tr>
+<tr class="mean"><td>Mean</td><td>0.850</td><td>0.794</td><td>0.927</td><td>0.854</td><td>0.774</td><td>0.742</td></tr>
+</table>
+<h3>GBIF · <em>Sparus aurata</em></h3>
+<table>
+<tr><th>Fold</th><th>MAXNET BOYCE</th><th>MAXNET ROC</th><th>RF BOYCE</th><th>RF ROC</th><th>GAM BOYCE</th><th>GAM ROC</th></tr>
+<tr><td>1</td><td>0.941</td><td>0.841</td><td>0.607</td><td>0.841</td><td>0.943</td><td>0.811</td></tr>
+<tr><td>2</td><td>0.981</td><td>0.859</td><td>0.914</td><td>0.899</td><td>0.928</td><td>0.818</td></tr>
+<tr><td>3</td><td>0.973</td><td>0.869</td><td>0.895</td><td>0.904</td><td>0.885</td><td>0.829</td></tr>
+<tr><td>4</td><td>0.876</td><td>0.789</td><td>0.968</td><td>0.897</td><td>0.757</td><td>0.737</td></tr>
+<tr><td>5</td><td>0.943</td><td>0.892</td><td>0.803</td><td>0.892</td><td>0.973</td><td>0.889</td></tr>
+<tr class="mean"><td>Mean</td><td>0.943</td><td>0.850</td><td>0.837</td><td>0.887</td><td>0.897</td><td>0.817</td></tr>
+</table>
+<h3>GBIF · <em>Mullus surmuletus</em></h3>
+<table>
+<tr><th>Fold</th><th>MAXNET BOYCE</th><th>MAXNET ROC</th><th>RF BOYCE</th><th>RF ROC</th><th>GAM BOYCE</th><th>GAM ROC</th></tr>
+<tr><td>1</td><td>0.970</td><td>0.878</td><td>0.837</td><td>0.902</td><td>0.956</td><td>0.839</td></tr>
+<tr><td>2</td><td>0.980</td><td>0.900</td><td>0.929</td><td>0.897</td><td>0.942</td><td>0.870</td></tr>
+<tr><td>3</td><td>0.917</td><td>0.897</td><td>0.906</td><td>0.931</td><td>0.960</td><td>0.811</td></tr>
+<tr><td>4</td><td>0.726</td><td>0.834</td><td>0.752</td><td>0.884</td><td>0.921</td><td>0.818</td></tr>
+<tr><td>5</td><td>0.839</td><td>0.826</td><td>0.332</td><td>0.853</td><td>0.959</td><td>0.826</td></tr>
+<tr class="mean"><td>Mean</td><td>0.886</td><td>0.867</td><td>0.751</td><td>0.893</td><td>0.948</td><td>0.833</td></tr>
+</table>
+<h3>MEDITS · <em>Boops boops</em></h3>
+<table>
+<tr><th>Fold</th><th>GLM TSS</th><th>GLM ROC</th><th>MAXNET TSS</th><th>MAXNET ROC</th><th>RF TSS</th><th>RF ROC</th><th>XGBOOST TSS</th><th>XGBOOST ROC</th><th>GAM TSS</th><th>GAM ROC</th></tr>
+<tr><td>1</td><td>0.470</td><td>0.797</td><td>0.495</td><td>0.794</td><td>0.528</td><td>0.834</td><td>0.458</td><td>0.805</td><td>0.492</td><td>0.790</td></tr>
+<tr><td>2</td><td>0.367</td><td>0.730</td><td>0.295</td><td>0.711</td><td>0.375</td><td>0.769</td><td>0.361</td><td>0.725</td><td>0.345</td><td>0.707</td></tr>
+<tr><td>3</td><td>0.382</td><td>0.757</td><td>0.359</td><td>0.753</td><td>0.487</td><td>0.823</td><td>0.401</td><td>0.772</td><td>0.260</td><td>0.746</td></tr>
+<tr><td>4</td><td>0.434</td><td>0.768</td><td>0.464</td><td>0.787</td><td>0.405</td><td>0.772</td><td>0.346</td><td>0.756</td><td>0.421</td><td>0.757</td></tr>
+<tr><td>5</td><td>0.604</td><td>0.849</td><td>0.576</td><td>0.845</td><td>0.544</td><td>0.832</td><td>0.438</td><td>0.827</td><td>0.568</td><td>0.851</td></tr>
+<tr class="mean"><td>Mean</td><td>0.451</td><td>0.780</td><td>0.438</td><td>0.778</td><td>0.468</td><td>0.806</td><td>0.401</td><td>0.777</td><td>0.417</td><td>0.770</td></tr>
+</table>
+<h3>MEDITS · <em>Sparus aurata</em></h3>
+<table>
+<tr><th>Fold</th><th>GLM TSS</th><th>GLM ROC</th><th>MAXNET TSS</th><th>MAXNET ROC</th><th>RF TSS</th><th>RF ROC</th><th>XGBOOST TSS</th><th>XGBOOST ROC</th><th>GAM TSS</th><th>GAM ROC</th></tr>
+<tr><td>1</td><td>0.310</td><td>0.702</td><td>0.431</td><td>0.765</td><td>0.398</td><td>0.824</td><td>0.587</td><td>0.805</td><td>0.407</td><td>0.761</td></tr>
+<tr><td>2</td><td>0.369</td><td>0.687</td><td>0.352</td><td>0.774</td><td>0.292</td><td>0.815</td><td>0.361</td><td>0.859</td><td>0.378</td><td>0.771</td></tr>
+<tr><td>3</td><td>0.707</td><td>0.879</td><td>0.606</td><td>0.892</td><td>0.387</td><td>0.861</td><td>0.463</td><td>0.851</td><td>0.606</td><td>0.882</td></tr>
+<tr><td>4</td><td>0.497</td><td>0.843</td><td>0.627</td><td>0.897</td><td>0.568</td><td>0.902</td><td>0.475</td><td>0.838</td><td>0.468</td><td>0.833</td></tr>
+<tr><td>5</td><td>0.552</td><td>0.852</td><td>0.557</td><td>0.858</td><td>0.230</td><td>0.859</td><td>0.543</td><td>0.875</td><td>0.580</td><td>0.859</td></tr>
+<tr class="mean"><td>Mean</td><td>0.487</td><td>0.793</td><td>0.515</td><td>0.837</td><td>0.375</td><td>0.852</td><td>0.486</td><td>0.846</td><td>0.488</td><td>0.821</td></tr>
+</table>
+<h3>MEDITS · <em>Mullus surmuletus</em></h3>
+<table>
+<tr><th>Fold</th><th>GLM TSS</th><th>GLM ROC</th><th>MAXNET TSS</th><th>MAXNET ROC</th><th>RF TSS</th><th>RF ROC</th><th>XGBOOST TSS</th><th>XGBOOST ROC</th><th>GAM TSS</th><th>GAM ROC</th></tr>
+<tr><td>1</td><td>0.259</td><td>0.664</td><td>0.293</td><td>0.689</td><td>0.273</td><td>0.711</td><td>0.144</td><td>0.593</td><td>0.263</td><td>0.655</td></tr>
+<tr><td>2</td><td>0.273</td><td>0.646</td><td>0.193</td><td>0.659</td><td>0.354</td><td>0.720</td><td>0.199</td><td>0.648</td><td>0.119</td><td>0.559</td></tr>
+<tr><td>3</td><td>0.252</td><td>0.673</td><td>0.322</td><td>0.702</td><td>0.394</td><td>0.777</td><td>0.334</td><td>0.677</td><td>0.179</td><td>0.669</td></tr>
+<tr><td>4</td><td>0.299</td><td>0.659</td><td>0.210</td><td>0.633</td><td>0.267</td><td>0.697</td><td>0.166</td><td>0.631</td><td>0.170</td><td>0.589</td></tr>
+<tr><td>5</td><td>0.348</td><td>0.715</td><td>0.313</td><td>0.722</td><td>0.290</td><td>0.712</td><td>0.266</td><td>0.694</td><td>0.251</td><td>0.611</td></tr>
+<tr class="mean"><td>Mean</td><td>0.286</td><td>0.671</td><td>0.266</td><td>0.681</td><td>0.316</td><td>0.723</td><td>0.222</td><td>0.649</td><td>0.196</td><td>0.617</td></tr>
+</table>
+
+<h2>5. Variable importance</h2>
+<p>Mean across folds (<code>biomod2_var_imp</code>) from <code>outputs/reports/spatial_cv_variable_importance.csv</code> — 168 pooled rows, 7 predictors. Full export: 1386 rows (per-fold + pooled; biomod2 + algorithm-specific metrics).</p>
+<h3>GBIF · GAM · <em>Boops boops</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>thetao</code></td><td>0.9260</td></tr>
+  <tr><td>2</td><td><code>o2</code></td><td>0.4741</td></tr>
+  <tr><td>3</td><td><code>tob</code></td><td>0.4230</td></tr>
+  <tr><td>4</td><td><code>mlotst</code></td><td>0.0489</td></tr>
+  <tr><td>5</td><td><code>nppv</code></td><td>0.0130</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0004</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0003</td></tr>
+</table>
+<h3>GBIF · MAXNET · <em>Boops boops</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.4536</td></tr>
+  <tr><td>2</td><td><code>o2</code></td><td>0.2994</td></tr>
+  <tr><td>3</td><td><code>thetao</code></td><td>0.2430</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.1865</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0192</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0041</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0007</td></tr>
+</table>
+<h3>GBIF · RF · <em>Boops boops</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.4074</td></tr>
+  <tr><td>2</td><td><code>thetao</code></td><td>0.2617</td></tr>
+  <tr><td>3</td><td><code>nppv</code></td><td>0.2551</td></tr>
+  <tr><td>4</td><td><code>o2</code></td><td>0.2511</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0907</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0214</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0186</td></tr>
+</table>
+<h3>GBIF · GAM · <em>Mullus surmuletus</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>thetao</code></td><td>0.8403</td></tr>
+  <tr><td>2</td><td><code>tob</code></td><td>0.6538</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.3359</td></tr>
+  <tr><td>4</td><td><code>mlotst</code></td><td>0.0047</td></tr>
+  <tr><td>5</td><td><code>nppv</code></td><td>0.0042</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0004</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0002</td></tr>
+</table>
+<h3>GBIF · MAXNET · <em>Mullus surmuletus</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.6802</td></tr>
+  <tr><td>2</td><td><code>thetao</code></td><td>0.3988</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.2663</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.0506</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0322</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0032</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0006</td></tr>
+</table>
+<h3>GBIF · RF · <em>Mullus surmuletus</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.5650</td></tr>
+  <tr><td>2</td><td><code>o2</code></td><td>0.2767</td></tr>
+  <tr><td>3</td><td><code>thetao</code></td><td>0.2520</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.1651</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0753</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0246</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0206</td></tr>
+</table>
+<h3>GBIF · GAM · <em>Sparus aurata</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>thetao</code></td><td>0.7184</td></tr>
+  <tr><td>2</td><td><code>tob</code></td><td>0.7153</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.3019</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.0240</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0047</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0017</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0010</td></tr>
+</table>
+<h3>GBIF · MAXNET · <em>Sparus aurata</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.7554</td></tr>
+  <tr><td>2</td><td><code>thetao</code></td><td>0.2741</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.1370</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.0849</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0080</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0023</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0011</td></tr>
+</table>
+<h3>GBIF · RF · <em>Sparus aurata</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.6203</td></tr>
+  <tr><td>2</td><td><code>o2</code></td><td>0.2355</td></tr>
+  <tr><td>3</td><td><code>thetao</code></td><td>0.2154</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.2003</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0954</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0204</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0169</td></tr>
+</table>
+<h3>MEDITS · GAM · <em>Boops boops</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.7047</td></tr>
+  <tr><td>2</td><td><code>thetao</code></td><td>0.5876</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.1079</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.0220</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0187</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0004</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0002</td></tr>
+</table>
+<h3>MEDITS · GLM · <em>Boops boops</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.6867</td></tr>
+  <tr><td>2</td><td><code>nppv</code></td><td>0.3292</td></tr>
+  <tr><td>3</td><td><code>thetao</code></td><td>0.3117</td></tr>
+  <tr><td>4</td><td><code>o2</code></td><td>0.1817</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0218</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0087</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0017</td></tr>
+</table>
+<h3>MEDITS · MAXNET · <em>Boops boops</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.7109</td></tr>
+  <tr><td>2</td><td><code>thetao</code></td><td>0.2139</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.0881</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.0838</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0330</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0016</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0007</td></tr>
+</table>
+<h3>MEDITS · RF · <em>Boops boops</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.5327</td></tr>
+  <tr><td>2</td><td><code>o2</code></td><td>0.1654</td></tr>
+  <tr><td>3</td><td><code>thetao</code></td><td>0.1551</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.0770</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0744</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0277</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0217</td></tr>
+</table>
+<h3>MEDITS · XGBOOST · <em>Boops boops</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.7313</td></tr>
+  <tr><td>2</td><td><code>o2</code></td><td>0.3347</td></tr>
+  <tr><td>3</td><td><code>thetao</code></td><td>0.0438</td></tr>
+  <tr><td>4</td><td><code>mlotst</code></td><td>0.0259</td></tr>
+  <tr><td>5</td><td><code>gebco_slope</code></td><td>0.0138</td></tr>
+  <tr><td>6</td><td><code>nppv</code></td><td>0.0131</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0000</td></tr>
+</table>
+<h3>MEDITS · GAM · <em>Mullus surmuletus</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>o2</code></td><td>0.7436</td></tr>
+  <tr><td>2</td><td><code>tob</code></td><td>0.5928</td></tr>
+  <tr><td>3</td><td><code>nppv</code></td><td>0.4986</td></tr>
+  <tr><td>4</td><td><code>thetao</code></td><td>0.4364</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0970</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0209</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0127</td></tr>
+</table>
+<h3>MEDITS · GLM · <em>Mullus surmuletus</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>nppv</code></td><td>0.6277</td></tr>
+  <tr><td>2</td><td><code>o2</code></td><td>0.6172</td></tr>
+  <tr><td>3</td><td><code>tob</code></td><td>0.5081</td></tr>
+  <tr><td>4</td><td><code>thetao</code></td><td>0.2425</td></tr>
+  <tr><td>5</td><td><code>gebco_slope</code></td><td>0.1245</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0588</td></tr>
+  <tr><td>7</td><td><code>mlotst</code></td><td>0.0211</td></tr>
+</table>
+<h3>MEDITS · MAXNET · <em>Mullus surmuletus</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>nppv</code></td><td>0.7215</td></tr>
+  <tr><td>2</td><td><code>o2</code></td><td>0.4979</td></tr>
+  <tr><td>3</td><td><code>tob</code></td><td>0.4892</td></tr>
+  <tr><td>4</td><td><code>thetao</code></td><td>0.1876</td></tr>
+  <tr><td>5</td><td><code>gebco_slope</code></td><td>0.0410</td></tr>
+  <tr><td>6</td><td><code>mlotst</code></td><td>0.0379</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0155</td></tr>
+</table>
+<h3>MEDITS · RF · <em>Mullus surmuletus</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.4276</td></tr>
+  <tr><td>2</td><td><code>nppv</code></td><td>0.2295</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.1918</td></tr>
+  <tr><td>4</td><td><code>thetao</code></td><td>0.1327</td></tr>
+  <tr><td>5</td><td><code>mlotst</code></td><td>0.0782</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0536</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0365</td></tr>
+</table>
+<h3>MEDITS · XGBOOST · <em>Mullus surmuletus</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.5634</td></tr>
+  <tr><td>2</td><td><code>nppv</code></td><td>0.4229</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.2217</td></tr>
+  <tr><td>4</td><td><code>thetao</code></td><td>0.1365</td></tr>
+  <tr><td>5</td><td><code>gebco_slope</code></td><td>0.0221</td></tr>
+  <tr><td>6</td><td><code>mlotst</code></td><td>0.0217</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0000</td></tr>
+</table>
+<h3>MEDITS · GAM · <em>Sparus aurata</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.5262</td></tr>
+  <tr><td>2</td><td><code>mlotst</code></td><td>0.1430</td></tr>
+  <tr><td>3</td><td><code>thetao</code></td><td>0.0731</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.0621</td></tr>
+  <tr><td>5</td><td><code>o2</code></td><td>0.0343</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0124</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0090</td></tr>
+</table>
+<h3>MEDITS · GLM · <em>Sparus aurata</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.5283</td></tr>
+  <tr><td>2</td><td><code>nppv</code></td><td>0.1345</td></tr>
+  <tr><td>3</td><td><code>o2</code></td><td>0.1161</td></tr>
+  <tr><td>4</td><td><code>mlotst</code></td><td>0.0885</td></tr>
+  <tr><td>5</td><td><code>thetao</code></td><td>0.0638</td></tr>
+  <tr><td>6</td><td><code>gebco_slope</code></td><td>0.0204</td></tr>
+  <tr><td>7</td><td><code>gebco_bathy</code></td><td>0.0134</td></tr>
+</table>
+<h3>MEDITS · MAXNET · <em>Sparus aurata</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.6151</td></tr>
+  <tr><td>2</td><td><code>thetao</code></td><td>0.1105</td></tr>
+  <tr><td>3</td><td><code>mlotst</code></td><td>0.1043</td></tr>
+  <tr><td>4</td><td><code>nppv</code></td><td>0.0694</td></tr>
+  <tr><td>5</td><td><code>gebco_bathy</code></td><td>0.0205</td></tr>
+  <tr><td>6</td><td><code>o2</code></td><td>0.0139</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0077</td></tr>
+</table>
+<h3>MEDITS · RF · <em>Sparus aurata</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.3687</td></tr>
+  <tr><td>2</td><td><code>mlotst</code></td><td>0.1000</td></tr>
+  <tr><td>3</td><td><code>nppv</code></td><td>0.0884</td></tr>
+  <tr><td>4</td><td><code>thetao</code></td><td>0.0747</td></tr>
+  <tr><td>5</td><td><code>o2</code></td><td>0.0660</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0186</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0155</td></tr>
+</table>
+<h3>MEDITS · XGBOOST · <em>Sparus aurata</em></h3>
+<table>
+  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>
+  <tr><td>1</td><td><code>tob</code></td><td>0.5276</td></tr>
+  <tr><td>2</td><td><code>nppv</code></td><td>0.1410</td></tr>
+  <tr><td>3</td><td><code>mlotst</code></td><td>0.1386</td></tr>
+  <tr><td>4</td><td><code>thetao</code></td><td>0.1018</td></tr>
+  <tr><td>5</td><td><code>o2</code></td><td>0.0654</td></tr>
+  <tr><td>6</td><td><code>gebco_bathy</code></td><td>0.0175</td></tr>
+  <tr><td>7</td><td><code>gebco_slope</code></td><td>0.0064</td></tr>
+</table>
+<h2>6. Notes</h2>
+<ul>
+  <li><strong>Run log:</strong> <code>spatial_cv_sdm_run.log</code> — latest: <code>2026-12-13 13:50:34 IST | Finished. OK: 6 | errors: 0 </code> with <code>SPATIAL_CV_EXTRA_MODELS=TRUE</code> (env or R option).</li>
+  <li><strong>GBIF PO path:</strong> XGBOOST is not fitted on presence-only runs (MAXNET + RF + GAM only; see <code>spatial_cv_models()</code>).</li>
+  <li><strong>MEDITS PA path:</strong> GLM + MAXNET + RF + XGBOOST + GAM when extra models are enabled and packages are installed.</li>
+</ul>
+
+</body>
+</html>
