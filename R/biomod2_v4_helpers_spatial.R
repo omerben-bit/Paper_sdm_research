@@ -101,7 +101,7 @@ assign_fold_from_blocks <- function(x, y, blocks_geojson) {
 
 #' GBIF presence-only points with fold_id (Med bbox).
 load_gbif_presence_folds <- function(
-    species,
+    target_species,
     folds_path = project_path("data/processed/spatial_cv_folds_gbif.csv")
 ) {
   if (!requireNamespace("arrow", quietly = TRUE)) {
@@ -126,8 +126,9 @@ load_gbif_presence_folds <- function(
     }
     x
   }
+  # Avoid column name `species` in filter (parquet has species col → shadows target arg).
   df <- dplyr::bind_rows(lapply(gbif_paths, read_one)) %>%
-    dplyr::filter(.data$scientificName == species) %>%
+    dplyr::filter(.data$scientificName == .env$target_species) %>%
     dplyr::filter(is.finite(.data$decimalLongitude), is.finite(.data$decimalLatitude))
 
   if (isTRUE(GBIF_LIMIT_TO_STUDY_BBOX)) {
@@ -142,7 +143,7 @@ load_gbif_presence_folds <- function(
 
   pts <- df %>%
     dplyr::transmute(
-      scientificName = species,
+      scientificName = .env$target_species,
       x = .data$decimalLongitude,
       y = .data$decimalLatitude
     )
@@ -151,7 +152,7 @@ load_gbif_presence_folds <- function(
     dplyr::filter(!is.na(.data$fold_id))
 
   if (nrow(pts) < MIN_RECORDS) {
-    stop("Too few GBIF presences with folds for ", species, ": ", nrow(pts), call. = FALSE)
+    stop("Too few GBIF presences with folds for ", target_species, ": ", nrow(pts), call. = FALSE)
   }
   if (nrow(pts) > MAX_RECORDS) {
     set.seed(42)
@@ -303,7 +304,7 @@ biomod2_run_spatial_cv <- function(
     modeling.id,
     presence_only = TRUE,
     k = SPATIAL_CV_K,
-    var.import = 0L,
+    var.import = 3L,
     blocks_geojson = NULL
 ) {
   cv_tab <- spatial_cv_user_table(
@@ -356,6 +357,321 @@ spatial_cv_eval_to_long <- function(bm.mod, source, species, sp_name) {
   ev
 }
 
+spatial_cv_validation_value_col <- function(d) {
+  intersect(c("validation", "Testing.data", "testing.data"), names(d))[1L]
+}
+
+spatial_cv_validation_algo_col <- function(d) {
+  if ("algo" %in% names(d)) {
+    return("algo")
+  }
+  if ("Model" %in% names(d)) {
+    return("Model")
+  }
+  NULL
+}
+
+spatial_cv_validation_metric_col <- function(d) {
+  if ("metric.eval" %in% names(d)) {
+    return("metric.eval")
+  }
+  if ("Metric" %in% names(d)) {
+    return("Metric")
+  }
+  if ("metric" %in% names(d)) {
+    return("metric")
+  }
+  NULL
+}
+
+spatial_cv_validation_run_col <- function(d) {
+  if ("run" %in% names(d)) {
+    return("run")
+  }
+  if ("Eval.event" %in% names(d)) {
+    return("Eval.event")
+  }
+  NULL
+}
+
+spatial_cv_is_rstudio <- function() {
+  if (!interactive()) {
+    return(FALSE)
+  }
+  if (identical(Sys.getenv("RSTUDIO"), "1")) {
+    return(TRUE)
+  }
+  requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()
+}
+
+spatial_cv_console_table <- function(x, title = NULL) {
+  if (!is.null(title) && nzchar(title)) {
+    cat("\n", title, "\n", sep = "")
+  }
+  if (is.null(x) || !nrow(x)) {
+    message("(no rows)")
+    return(invisible(NULL))
+  }
+  rownames(x) <- NULL
+  num_cols <- vapply(x, is.numeric, logical(1L))
+  if (any(num_cols)) {
+    x[num_cols] <- lapply(x[num_cols], function(v) round(v, 3))
+  }
+  if (requireNamespace("knitr", quietly = TRUE)) {
+    print(knitr::kable(x, format = "simple"))
+  } else {
+    print(x, row.names = FALSE)
+  }
+  invisible(x)
+}
+
+spatial_cv_maybe_view_dfs <- function(named_dfs, max_views = 3L) {
+  if (!spatial_cv_is_rstudio() || !length(named_dfs)) {
+    return(invisible(NULL))
+  }
+  if (!requireNamespace("rstudioapi", quietly = TRUE)) {
+    return(invisible(NULL))
+  }
+  i <- 0L
+  for (nm in names(named_dfs)) {
+    df <- named_dfs[[nm]]
+    if (is.null(df) || !is.data.frame(df) || !nrow(df)) next
+    rstudioapi::View(df, title = nm)
+    i <- i + 1L
+    if (i >= max_views) break
+  }
+  invisible(NULL)
+}
+
+spatial_cv_metric_key_order <- function(keys, source = NULL) {
+  pref <- if (identical(source, "gbif")) {
+    c("MAXNET_BOYCE", "MAXNET_ROC")
+  } else if (identical(source, "medits")) {
+    c("GLM_TSS", "GLM_ROC", "MAXNET_TSS", "MAXNET_ROC")
+  } else {
+    character()
+  }
+  c(intersect(pref, keys), setdiff(sort(keys), pref))
+}
+
+#' Wide per-fold validation (validation metric only) + mean row for console.
+spatial_cv_fold_validation_wide <- function(long, source = NULL) {
+  if (is.null(long) || !nrow(long)) {
+    return(NULL)
+  }
+  val_col <- spatial_cv_validation_value_col(long)
+  algo_col <- spatial_cv_validation_algo_col(long)
+  metric_col <- spatial_cv_validation_metric_col(long)
+  run_col <- spatial_cv_validation_run_col(long)
+  if (is.null(val_col) || !length(val_col) || is.null(algo_col) || is.null(metric_col) || is.null(run_col)) {
+    return(NULL)
+  }
+  d <- long
+  d$.fold <- gsub("^RUN", "", as.character(d[[run_col]]))
+  d$.key <- paste(d[[algo_col]], d[[metric_col]], sep = "_")
+  d$.val <- as.numeric(d[[val_col]])
+  keys <- spatial_cv_metric_key_order(unique(d$.key), source)
+  folds <- sort(unique(d$.fold))
+  mat <- matrix(NA_real_, nrow = length(folds), ncol = length(keys), dimnames = list(folds, keys))
+  for (i in seq_len(nrow(d))) {
+    r <- match(d$.fold[i], folds)
+    c <- match(d$.key[i], keys)
+    if (!is.na(r) && !is.na(c)) mat[r, c] <- d$.val[i]
+  }
+  out <- as.data.frame(mat, stringsAsFactors = FALSE)
+  out$fold <- rownames(out)
+  out <- out[, c("fold", keys), drop = FALSE]
+  mean_row <- c(list(fold = "mean"), as.list(colMeans(out[, keys, drop = FALSE], na.rm = TRUE)))
+  out <- rbind(out, as.data.frame(mean_row, stringsAsFactors = FALSE))
+  out
+}
+
+spatial_cv_print_species_fold_validation <- function(long, source, species) {
+  wide <- spatial_cv_fold_validation_wide(long, source = source)
+  if (is.null(wide)) {
+    return(invisible(NULL))
+  }
+  spatial_cv_console_table(
+    wide,
+    title = paste0("Spatial CV validation | ", source, " | ", species)
+  )
+}
+
+spatial_cv_merged_summary_compact <- function(merged) {
+  if (is.null(merged) || !nrow(merged)) {
+    return(NULL)
+  }
+  val_col <- spatial_cv_validation_value_col(merged)
+  algo_col <- spatial_cv_validation_algo_col(merged)
+  metric_col <- spatial_cv_validation_metric_col(merged)
+  if (is.null(val_col) || is.null(algo_col) || is.null(metric_col)) {
+    return(NULL)
+  }
+  if (!requireNamespace("dplyr", quietly = TRUE)) {
+    return(NULL)
+  }
+  suppressPackageStartupMessages(library(dplyr))
+  merged %>%
+    dplyr::group_by(.data$species, .data$source, .data[[algo_col]], .data[[metric_col]]) %>%
+    dplyr::summarise(
+      mean_val = mean(as.numeric(.data[[val_col]]), na.rm = TRUE),
+      sd_val = stats::sd(as.numeric(.data[[val_col]]), na.rm = TRUE),
+      n_folds = dplyr::n(),
+      .groups = "drop"
+    ) %>%
+    dplyr::arrange(.data$species, .data[[algo_col]], .data[[metric_col]])
+}
+
+spatial_cv_print_merged_source_summary <- function(merged, source) {
+  compact <- spatial_cv_merged_summary_compact(merged)
+  if (is.null(compact) || !nrow(compact)) {
+    return(invisible(NULL))
+  }
+  spatial_cv_console_table(
+    compact,
+    title = paste0("Spatial CV merged summary (mean per fold) | ", source)
+  )
+  invisible(compact)
+}
+
+spatial_cv_vi_pick_metric <- function(d) {
+  pref <- c("maxnet_abs_beta_sum_pct", "glm_abs_coef_sum_pct", "biomod2_var_imp")
+  for (m in pref) {
+    if (m %in% d$importance_metric) {
+      return(m)
+    }
+  }
+  d$importance_metric[1L]
+}
+
+spatial_cv_vi_top_for_chunk <- function(vi_df, top_n = 5L) {
+  d <- vi_df[vi_df$fold == "mean_across_folds", , drop = FALSE]
+  if (!nrow(d)) {
+    return(NULL)
+  }
+  pieces <- list()
+  comb <- unique(d[, c("source", "species", "model"), drop = FALSE])
+  for (i in seq_len(nrow(comb))) {
+    sub <- d[
+      d$source == comb$source[i] &
+        d$species == comb$species[i] &
+        d$model == comb$model[i],
+      ,
+      drop = FALSE
+    ]
+    met <- spatial_cv_vi_pick_metric(sub)
+    sub <- sub[sub$importance_metric == met, , drop = FALSE]
+    if (!nrow(sub)) next
+    sub <- sub[order(-sub$value), , drop = FALSE]
+    n_show <- if (nrow(sub) <= 7L) nrow(sub) else top_n
+    sub <- utils::head(sub, n_show)
+    sub <- sub[, c("variable", "value", "importance_metric"), drop = FALSE]
+    sub$source <- comb$source[i]
+    sub$species <- comb$species[i]
+    sub$model <- comb$model[i]
+    pieces[[length(pieces) + 1L]] <- sub
+  }
+  if (!length(pieces)) {
+    return(NULL)
+  }
+  out <- do.call(rbind, pieces)
+  out[, c("source", "species", "model", "variable", "value", "importance_metric")]
+}
+
+spatial_cv_print_variable_importance_top <- function(vi_df, title = "Spatial CV variable importance (mean across folds)") {
+  top <- spatial_cv_vi_top_for_chunk(vi_df)
+  if (is.null(top) || !nrow(top)) {
+    return(invisible(NULL))
+  }
+  comb <- unique(top[, c("source", "species", "model"), drop = FALSE])
+  for (i in seq_len(nrow(comb))) {
+    sub <- top[
+      top$source == comb$source[i] &
+        top$species == comb$species[i] &
+        top$model == comb$model[i],
+      ,
+      drop = FALSE
+    ]
+    spatial_cv_console_table(
+      sub[, c("variable", "value", "importance_metric"), drop = FALSE],
+      title = paste0(
+        title, " | ", comb$source[i], " | ", comb$species[i], " | ", comb$model[i]
+      )
+    )
+  }
+  invisible(top)
+}
+
+spatial_cv_vi_summary_one_row_per_species <- function(vi_df) {
+  top <- spatial_cv_vi_top_for_chunk(vi_df, top_n = 1L)
+  if (is.null(top) || !nrow(top)) {
+    return(NULL)
+  }
+  top[, c("source", "species", "model", "variable", "value"), drop = FALSE]
+}
+
+#' Dry-run console output from saved CSVs (no biomod2 fit).
+spatial_cv_demo_console_from_reports <- function(
+    reports_dir = project_path("outputs/reports"),
+    species_id = "Boops.boops"
+) {
+  per_gbif <- file.path(reports_dir, paste0("spatial_cv_gbif_", species_id, "_per_fold.csv"))
+  if (file.exists(per_gbif)) {
+    long <- utils::read.csv(per_gbif, stringsAsFactors = FALSE)
+    spatial_cv_print_species_fold_validation(long, "gbif", long$species[1L])
+  }
+  per_med <- file.path(reports_dir, paste0("spatial_cv_medits_", species_id, "_per_fold.csv"))
+  if (file.exists(per_med)) {
+    long <- utils::read.csv(per_med, stringsAsFactors = FALSE)
+    spatial_cv_print_species_fold_validation(long, "medits", long$species[1L])
+  }
+  for (src in c("gbif", "medits")) {
+    merged_path <- file.path(reports_dir, paste0("spatial_cv_", src, "_all_species.csv"))
+    if (file.exists(merged_path)) {
+      spatial_cv_print_merged_source_summary(utils::read.csv(merged_path, stringsAsFactors = FALSE), src)
+    }
+  }
+  vi_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
+  if (file.exists(vi_path)) {
+    spatial_cv_print_variable_importance_top(utils::read.csv(vi_path, stringsAsFactors = FALSE))
+  }
+  invisible(TRUE)
+}
+
+spatial_cv_console_finish <- function(
+    reports_dir = project_path("outputs/reports"),
+    merged_gbif = NULL,
+    merged_medits = NULL
+) {
+  views <- list()
+  if (!is.null(merged_gbif) && nrow(merged_gbif)) {
+    compact_g <- spatial_cv_merged_summary_compact(merged_gbif)
+    if (!is.null(compact_g) && nrow(compact_g)) {
+      views$spatial_cv_validation_summary <- compact_g
+    }
+  }
+  if (!is.null(merged_medits) && nrow(merged_medits)) {
+    compact_m <- spatial_cv_merged_summary_compact(merged_medits)
+    if (!is.null(compact_m) && nrow(compact_m)) {
+      if (is.null(views$spatial_cv_validation_summary)) {
+        views$spatial_cv_validation_summary <- compact_m
+      } else {
+        views$spatial_cv_validation_summary <- rbind(views$spatial_cv_validation_summary, compact_m)
+      }
+    }
+  }
+  vi_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
+  if (file.exists(vi_path)) {
+    vi <- utils::read.csv(vi_path, stringsAsFactors = FALSE)
+    vi_sum <- spatial_cv_vi_summary_one_row_per_species(vi)
+    if (!is.null(vi_sum) && nrow(vi_sum)) {
+      views$spatial_cv_vi_top_predictor <- vi_sum
+    }
+  }
+  spatial_cv_maybe_view_dfs(views, max_views = 3L)
+  invisible(views)
+}
+
 spatial_cv_merge_species_reports <- function(source, species_list = NULL, reports_dir = project_path("outputs/reports")) {
   paths <- list.files(
     reports_dir,
@@ -374,6 +690,7 @@ spatial_cv_merge_species_reports <- function(source, species_list = NULL, report
   out <- file.path(reports_dir, paste0("spatial_cv_", source, "_all_species.csv"))
   utils::write.csv(merged, out, row.names = FALSE)
   message("Wrote ", out)
+  spatial_cv_print_merged_source_summary(merged, source)
   invisible(merged)
 }
 
@@ -423,5 +740,250 @@ spatial_cv_write_reports <- function(
     message("Wrote ", per_fold)
   }
 
+  spatial_cv_print_species_fold_validation(long, source, species)
+  spatial_cv_append_variable_importance(
+    bm.mod, source, species, reports_dir = reports_dir, console = TRUE
+  )
+
   invisible(long)
+}
+
+spatial_cv_stack_layers <- function() {
+  c("thetao", "tob", "nppv", "mlotst", "o2", "gebco_bathy", "gebco_slope")
+}
+
+spatial_cv_term_layer_weights <- function(term, stack_layers = spatial_cv_stack_layers()) {
+  hits <- stack_layers[vapply(
+    stack_layers,
+    function(L) grepl(L, term, fixed = TRUE),
+    logical(1L)
+  )]
+  if (!length(hits)) {
+    return(stats::setNames(numeric(), character()))
+  }
+  w <- rep(1 / length(hits), length(hits))
+  stats::setNames(w, hits)
+}
+
+spatial_cv_aggregate_term_importance <- function(terms, values, metric_name) {
+  stack_layers <- spatial_cv_stack_layers()
+  if (!length(terms)) {
+    return(data.frame())
+  }
+  layer_sums <- stats::setNames(rep(0, length(stack_layers)), stack_layers)
+  for (i in seq_along(terms)) {
+    w <- spatial_cv_term_layer_weights(terms[i], stack_layers)
+    if (!length(w)) next
+    v <- abs(as.numeric(values[i]))
+    for (nm in names(w)) {
+      layer_sums[[nm]] <- layer_sums[[nm]] + v * w[nm]
+    }
+  }
+  layer_sums <- layer_sums[layer_sums > 0]
+  if (!length(layer_sums)) {
+    return(data.frame())
+  }
+  data.frame(
+    variable = names(layer_sums),
+    value = 100 * as.numeric(layer_sums) / sum(layer_sums),
+    importance_metric = metric_name,
+    stringsAsFactors = FALSE
+  )
+}
+
+spatial_cv_run_fold_from_name <- function(full.name) {
+  m <- regexpr("RUN([0-9]+)", full.name, perl = TRUE)
+  if (m[1L] == -1L) return(NA_integer_)
+  as.integer(substr(full.name, m[1L] + 3L, m[1L] + attr(m, "match.length") - 1L))
+}
+
+spatial_cv_maxnet_layer_importance <- function(maxnet_obj) {
+  fit <- tryCatch(biomod2::get_formal_model(maxnet_obj), error = function(e) NULL)
+  if (is.null(fit) || is.null(fit$betas) || !length(fit$betas)) {
+    return(data.frame())
+  }
+  spatial_cv_aggregate_term_importance(names(fit$betas), fit$betas, "maxnet_abs_beta_sum_pct")
+}
+
+spatial_cv_glm_layer_importance <- function(glm_obj) {
+  fit <- tryCatch(biomod2::get_formal_model(glm_obj), error = function(e) NULL)
+  if (is.null(fit)) return(data.frame())
+  cf <- tryCatch(summary(fit)$coefficients, error = function(e) NULL)
+  if (is.null(cf) || !nrow(cf)) {
+    cf <- tryCatch(coef(summary(fit)), error = function(e) NULL)
+  }
+  if (is.null(cf) || !nrow(cf)) return(data.frame())
+  rn <- rownames(cf)
+  env_rows <- which(!grepl("^\\(Intercept\\)$", rn))
+  if (!length(env_rows)) return(data.frame())
+  spatial_cv_aggregate_term_importance(rn[env_rows], cf[env_rows, 1L], "glm_abs_coef_sum_pct")
+}
+
+spatial_cv_vi_from_biomod <- function(bm, model_pat) {
+  vi <- tryCatch(
+    as.data.frame(biomod2::get_variables_importance(bm)),
+    error = function(e) data.frame()
+  )
+  if (!nrow(vi)) return(vi)
+  vi <- vi[vi$rand == 1L & grepl(model_pat, vi$full.name), , drop = FALSE]
+  if (!nrow(vi)) return(vi)
+  vi$fold <- vapply(vi$full.name, spatial_cv_run_fold_from_name, integer(1L))
+  vi$importance_metric <- "biomod2_var_imp"
+  vi$value <- vi$var.imp
+  vi$variable <- vi$expl.var
+  vi
+}
+
+spatial_cv_load_single_model <- function(sp_id, mid, mn) {
+  run_dir <- project_path("outputs/models", sp_id, mid)
+  fpath <- file.path(run_dir, sp_id, "models", mid, mn)
+  if (!file.exists(fpath)) return(NULL)
+  env <- new.env(parent = emptyenv())
+  load(fpath, envir = env)
+  get(mn, envir = env)
+}
+
+spatial_cv_variable_importance_one <- function(bm.mod, source, species, sp_name, modeling.id) {
+  configs_alg <- if (source == "gbif") "MAXNET" else c("GLM", "MAXNET")
+  rows <- list()
+  for (alg in configs_alg) {
+    pat <- paste0("_", alg, "$")
+    vi <- spatial_cv_vi_from_biomod(bm.mod, pat)
+    if (nrow(vi)) {
+      for (i in seq_len(nrow(vi))) {
+        rows[[length(rows) + 1L]] <- data.frame(
+          source = source,
+          species = species,
+          model = alg,
+          variable = vi$variable[i],
+          importance_metric = vi$importance_metric[i],
+          value = vi$value[i],
+          fold = ifelse(is.na(vi$fold[i]), "pooled", as.character(vi$fold[i])),
+          stringsAsFactors = FALSE
+        )
+      }
+    }
+    model_names <- biomod2::get_built_models(bm.mod)
+    model_names <- model_names[grepl(pat, model_names)]
+    for (mn in model_names) {
+      fold <- spatial_cv_run_fold_from_name(mn)
+      fold_lab <- ifelse(is.na(fold), "pooled", as.character(fold))
+      obj <- spatial_cv_load_single_model(sp_name, modeling.id, mn)
+      if (is.null(obj)) next
+      tab <- if (alg == "MAXNET") {
+        spatial_cv_maxnet_layer_importance(obj)
+      } else {
+        spatial_cv_glm_layer_importance(obj)
+      }
+      if (!nrow(tab)) next
+      for (j in seq_len(nrow(tab))) {
+        rows[[length(rows) + 1L]] <- data.frame(
+          source = source,
+          species = species,
+          model = alg,
+          variable = tab$variable[j],
+          importance_metric = tab$importance_metric[j],
+          value = tab$value[j],
+          fold = fold_lab,
+          stringsAsFactors = FALSE
+        )
+      }
+    }
+  }
+  if (!length(rows)) return(data.frame())
+  out <- do.call(rbind, rows)
+  out <- out[out$variable %in% spatial_cv_stack_layers(), , drop = FALSE]
+  out
+}
+
+spatial_cv_append_variable_importance <- function(
+    bm.mod,
+    source,
+    species,
+    reports_dir = project_path("outputs/reports"),
+    console = FALSE
+) {
+  sp_name <- gsub(" ", ".", species)
+  mid <- paste0("spatial_cv_", source)
+  chunk <- spatial_cv_variable_importance_one(bm.mod, source, species, sp_name, mid)
+  if (!nrow(chunk)) {
+    return(invisible(NULL))
+  }
+  out_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
+  existing <- if (file.exists(out_path)) {
+    utils::read.csv(out_path, stringsAsFactors = FALSE)
+  } else {
+    data.frame()
+  }
+  key <- function(d) paste(d$source, d$species, sep = "|")
+  if (nrow(existing)) {
+    existing <- existing[!key(existing) %in% key(chunk), , drop = FALSE]
+  }
+  out <- rbind(existing, chunk)
+  out <- out[order(out$source, out$species, out$model, out$fold, out$variable), ]
+  fold_rows <- out[!is.na(suppressWarnings(as.integer(out$fold))), , drop = FALSE]
+  out <- out[out$fold != "mean_across_folds", , drop = FALSE]
+  if (nrow(fold_rows)) {
+    if (!requireNamespace("dplyr", quietly = TRUE)) {
+      utils::install.packages("dplyr", repos = "https://cloud.r-project.org")
+    }
+    suppressPackageStartupMessages(library(dplyr))
+    pooled <- fold_rows %>%
+      dplyr::group_by(.data$source, .data$species, .data$model, .data$variable, .data$importance_metric) %>%
+      dplyr::summarise(value = mean(.data$value, na.rm = TRUE), .groups = "drop")
+    pooled$fold <- "mean_across_folds"
+    out <- rbind(out, as.data.frame(pooled))
+  }
+  utils::write.csv(out, out_path, row.names = FALSE)
+  message("Updated variable importance (", nrow(chunk), " rows) -> ", out_path)
+  if (isTRUE(console) && nrow(chunk)) {
+    vi_show <- out[out$source == source & out$species == species & out$fold == "mean_across_folds", , drop = FALSE]
+    spatial_cv_print_variable_importance_top(
+      vi_show,
+      title = paste0("Variable importance (mean across folds) | ", source, " | ", species)
+    )
+  }
+  invisible(out)
+}
+
+#' Rebuild variable-importance CSV from all saved spatial_cv_* model outputs.
+spatial_cv_export_all_variable_importance <- function(
+    species = DATASET_SPECIES,
+    reports_dir = project_path("outputs/reports")
+) {
+  species_ids <- vapply(species, function(s) gsub(" ", ".", s), character(1L))
+  species_map <- setNames(species, species_ids)
+  configs <- list(
+    list(source = "gbif", mid = "spatial_cv_gbif"),
+    list(source = "medits", mid = "spatial_cv_medits")
+  )
+  out_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
+  if (file.exists(out_path)) {
+    file.remove(out_path)
+  }
+  owd_top <- getwd()
+  on.exit(setwd(owd_top), add = TRUE)
+  for (cfg in configs) {
+    for (sp_id in species_ids) {
+      run_dir <- project_path("outputs/models", sp_id, cfg$mid)
+      obj_file <- file.path(run_dir, sp_id, paste0(sp_id, ".", cfg$mid, ".models.out"))
+      if (!file.exists(obj_file)) next
+      setwd(run_dir)
+      bm <- get(load(file.path(sp_id, paste0(sp_id, ".", cfg$mid, ".models.out"))))
+      spatial_cv_append_variable_importance(
+        bm,
+        cfg$source,
+        species_map[[sp_id]],
+        reports_dir = reports_dir,
+        console = FALSE
+      )
+    }
+  }
+  if (file.exists(out_path)) {
+    spatial_cv_print_variable_importance_top(
+      utils::read.csv(out_path, stringsAsFactors = FALSE),
+      title = "Spatial CV top predictors (mean across folds, all species)"
+    )
+  }
+  invisible(out_path)
 }

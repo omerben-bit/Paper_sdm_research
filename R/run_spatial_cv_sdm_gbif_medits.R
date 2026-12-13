@@ -169,12 +169,21 @@ if (src %in% c("medits", "both")) {
 }
 
 reports_dir <- file.path(PROJECT_ROOT, "outputs/reports")
+merged_gbif <- NULL
+merged_medits <- NULL
 if (src %in% c("gbif", "both")) {
-  spatial_cv_merge_species_reports("gbif", reports_dir = reports_dir)
+  merged_gbif <- spatial_cv_merge_species_reports("gbif", reports_dir = reports_dir)
 }
 if (src %in% c("medits", "both")) {
-  spatial_cv_merge_species_reports("medits", reports_dir = reports_dir)
+  merged_medits <- spatial_cv_merge_species_reports("medits", reports_dir = reports_dir)
 }
+
+spatial_cv_export_all_variable_importance(cli$species, reports_dir = reports_dir)
+spatial_cv_console_finish(
+  reports_dir = reports_dir,
+  merged_gbif = merged_gbif,
+  merged_medits = merged_medits
+)
 
 log_ts("Finished. OK:", length(ok), "| errors:", length(errs))
 if (length(errs)) {
