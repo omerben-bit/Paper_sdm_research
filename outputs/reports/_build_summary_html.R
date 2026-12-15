@@ -33,6 +33,62 @@ run_ts <- if (file.exists(file.path(reports_dir, "spatial_cv_sdm_run.log"))) {
   format(Sys.time(), "%Y-%m-%d %H:%M Asia/Jerusalem")
 }
 
+build_env_predictor_correlation <- function() {
+  suppressPackageStartupMessages(library(terra))
+  env <- load_sdm_env_stack(bbox = STUDY_BBOX)
+  n_samp <- min(25000L, max(5000L, terra::ncell(env)))
+  set.seed(42L)
+  samp <- terra::spatSample(env, size = n_samp, method = "random", df = TRUE, na.rm = TRUE)
+  vars <- intersect(SDM_PREDICTOR_LAYERS, names(samp))
+  mat <- as.matrix(samp[, vars, drop = FALSE])
+  cor_mat <- stats::cor(mat, use = "pairwise.complete.obs")
+  cor_csv <- file.path(reports_dir, "env_predictor_correlation.csv")
+  utils::write.csv(round(cor_mat, 4), cor_csv)
+
+  png_paths <- c(
+    file.path(media_dir, "env_predictor_correlation.png"),
+    file.path(store_media, "env_predictor_correlation.png")
+  )
+  n <- nrow(cor_mat)
+  pal <- grDevices::colorRampPalette(c("#2166ac", "#f7f7f7", "#b2182b"))(101)
+  png(png_paths[1], width = 720, height = 640, res = 120)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  par(mar = c(8, 8, 3, 6))
+  graphics::image(
+    1:n, 1:n, t(cor_mat[n:1, , drop = FALSE]),
+    col = pal, zlim = c(-1, 1),
+    axes = FALSE, xlab = "", ylab = "",
+    main = paste0("Pearson r — Mediterranean bbox (n=", nrow(mat), " cells)")
+  )
+  graphics::axis(1, at = seq_len(n), labels = vars, las = 2, cex.axis = 0.75)
+  graphics::axis(2, at = seq_len(n), labels = rev(vars), las = 2, cex.axis = 0.75)
+  for (i in seq_len(n)) {
+    for (j in seq_len(n)) {
+      graphics::text(i, j, sprintf("%.2f", cor_mat[i, j]), cex = 0.65)
+    }
+  }
+  legend_vals <- seq(-1, 1, length.out = 5)
+  graphics::par(xpd = NA)
+  graphics::legend(
+    x = n + 0.65, y = n / 2,
+    legend = sprintf("%.1f", legend_vals), fill = pal[seq(1, 101, length.out = 5)],
+    title = "r", bty = "n", cex = 0.7
+  )
+  for (dest in png_paths[-1]) {
+    file.copy(png_paths[1], dest, overwrite = TRUE)
+  }
+  list(
+    variables = vars,
+    n_cells = nrow(mat),
+    cor = round(cor_mat, 3)
+  )
+}
+
+env_cor <- tryCatch(build_env_predictor_correlation(), error = function(e) {
+  message("env predictor correlation skipped: ", conditionMessage(e))
+  NULL
+})
+
 sp_slug <- function(sp) gsub(" ", ".", sp)
 
 safe_counts <- function(expr) {
@@ -261,7 +317,18 @@ data_bundle <- list(
   sources = sources,
   counts = list(),
   validation = list(),
-  variable_importance = list()
+  variable_importance = list(),
+  env_correlation = if (!is.null(env_cor)) {
+    list(
+      n_cells = env_cor$n_cells,
+      variables = env_cor$variables,
+      matrix = lapply(seq_len(nrow(env_cor$cor)), function(i) {
+        as.list(as.numeric(env_cor$cor[i, ]))
+      })
+    )
+  } else {
+    NULL
+  }
 )
 
 for (sp in DATASET_SPECIES) {
@@ -347,8 +414,14 @@ html_head <- '<!DOCTYPE html>
   <motion id="vi-blurb"></p>
   <div id="vi-table"></div>
 </section>
+<section id="panel-env-cor">
+  <h2>5. Environmental predictor correlation</h2>
+  <p>Pearson <em>r</em> among the seven SDM layers on <code>data/env/sdm_env_stack.tif</code>, Mediterranean study bbox, random raster cells (pairwise complete).</p>
+  <figure><img src="media/env_predictor_correlation.png" alt="Env predictor correlation heatmap" width="640"><figcaption id="env-cor-cap"></figcaption></figure>
+  <div id="env-cor-table"></div>
+</section>
 <section>
-  <h2>5. Methods (all sources)</h2>
+  <h2>6. Methods (all sources)</h2>
   <ul>
     <li><strong>GBIF</strong> — presence-only; pseudo-background from env raster (not confirmed absences).</li>
     <li><strong>MEDITS</strong> — haul-level PA (species caught vs demersal hauls without species).</li>
@@ -466,6 +539,32 @@ function renderValidation() {
   html += "</table>";
   el.innerHTML = html;
 }
+function renderEnvCor() {
+  const panel = document.getElementById("panel-env-cor");
+  if (!DATA.env_correlation) {
+    panel.style.display = "none";
+    return;
+  }
+  panel.style.display = "block";
+  const ec = DATA.env_correlation;
+  document.getElementById("env-cor-cap").textContent =
+    "Sampled " + ec.n_cells.toLocaleString("en-US") + " cells · layers: " + ec.variables.join(", ");
+  let html = "<table><caption class=\\"meta\\">Pearson r</caption><tr><th></th>";
+  ec.variables.forEach(v => { html += `<th><code>${v}</code></th>`; });
+  html += "</tr>";
+  ec.variables.forEach((rowName, i) => {
+    html += `<tr><th><code>${rowName}</code></th>`;
+  const row = ec.matrix[i];
+  ec.variables.forEach((_, j) => {
+      const key = String(j);
+      const v = row[key] !== undefined ? row[key] : row[j];
+      html += `<td>${Number(v).toFixed(3)}</td>`;
+    });
+    html += "</tr>";
+  });
+  html += "</table>";
+  document.getElementById("env-cor-table").innerHTML = html;
+}
 function renderVI() {
   const src = selSource.value;
   const sp = selSpecies.value;
@@ -489,6 +588,7 @@ function refresh() {
   renderFoldMap();
   renderValidation();
   renderVI();
+  renderEnvCor();
 }
 document.getElementById("meta-line").textContent =
   `Ten study species · Reports updated ${DATA.updated} · CMEMS + GEBCO env stack`;
@@ -541,9 +641,18 @@ copy_media <- function(src_name) {
 }
 for (png in c(
   "spatial_cv_folds_gbif.png", "spatial_cv_folds_medits.png", "spatial_cv_folds_obis.png",
-  "spatial_cv_folds_israel_trawl_day.png", "spatial_cv_folds_israel_trawl_night.png"
+  "spatial_cv_folds_israel_trawl_day.png", "spatial_cv_folds_israel_trawl_night.png",
+  "env_predictor_correlation.png"
 )) {
   copy_media(png)
+}
+
+cor_csv <- file.path(reports_dir, "env_predictor_correlation.csv")
+if (file.exists(cor_csv)) {
+  for (d in c(store_docs, file.path(dirname(PROJECT_ROOT), "media"))) {
+    dir.create(d, recursive = TRUE, showWarnings = FALSE)
+    file.copy(cor_csv, file.path(d, basename(cor_csv)), overwrite = TRUE)
+  }
 }
 
 dests <- c(

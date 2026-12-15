@@ -89,6 +89,9 @@ ISRAEL_TRAWL_WIDE = {
     "israel_trawl_night": ISRAEL_TRAWL_DIR / "tau_iolr_cm_night.csv",
 }
 ISRAEL_EEZ = dict(xmin=32, xmax=36.5, ymin=31.2, ymax=34.9)
+# Padding around georeferenced haul lon/lat for Israel trawl fold-map zoom (degrees).
+ISRAEL_TRAWL_MAP_PADDING_DEG = 0.15
+REPO_MEDIA = PROJECT_ROOT / "outputs/reports/media"
 
 
 def obis_pa_paths() -> dict[str, Path]:
@@ -234,6 +237,42 @@ def load_medits_all() -> pd.DataFrame:
     med = med.loc[med["scientificName"].isin(SPECIES)].copy()
     med = clip_bbox(med, "decimalLongitude", "decimalLatitude")
     return med[["scientificName", "decimalLongitude", "decimalLatitude"]]
+
+
+def load_israel_trawl_haul_coords(source_key: str) -> pd.DataFrame:
+    """All georeferenced hauls for a day/night source (map extent)."""
+    if not ISRAEL_TRAWL_COORDS.exists():
+        raise FileNotFoundError(
+            f"Missing {ISRAEL_TRAWL_COORDS}. Run scripts/build_israel_trawl_haul_meta.py"
+        )
+    meta = pd.read_csv(ISRAEL_TRAWL_COORDS)
+    meta = meta[
+        (meta["source"] == source_key)
+        & meta["in_study_bbox"].astype(bool)
+        & meta["decimalLatitude"].notna()
+        & meta["decimalLongitude"].notna()
+    ]
+    if meta.empty:
+        raise RuntimeError(f"No georeferenced hauls for {source_key}")
+    return meta[["decimalLongitude", "decimalLatitude"]].copy()
+
+
+def haul_bbox_with_padding(
+    points: pd.DataFrame,
+    lon_col: str = "decimalLongitude",
+    lat_col: str = "decimalLatitude",
+    pad: float = ISRAEL_TRAWL_MAP_PADDING_DEG,
+) -> dict[str, float]:
+    xmin = float(points[lon_col].min()) - pad
+    xmax = float(points[lon_col].max()) + pad
+    ymin = float(points[lat_col].min()) - pad
+    ymax = float(points[lat_col].max()) + pad
+    return dict(
+        xmin=max(xmin, ISRAEL_EEZ["xmin"]),
+        xmax=min(xmax, ISRAEL_EEZ["xmax"]),
+        ymin=max(ymin, ISRAEL_EEZ["ymin"]),
+        ymax=min(ymax, ISRAEL_EEZ["ymax"]),
+    )
 
 
 def load_israel_trawl_presences(source_key: str) -> pd.DataFrame:
@@ -476,8 +515,9 @@ def plot_fold_map(
     block_to_fold: dict[str, int],
     title: str,
     out_path: Path,
+    extent: dict[str, float] | None = None,
 ) -> None:
-    """Mediterranean map: blocks colored by fold_id, faint presence points."""
+    """Map: blocks colored by fold_id, faint presence points."""
     fig, ax = plt.subplots(figsize=(12, 8), dpi=100)
 
     for block_id, fold_id in block_to_fold.items():
@@ -509,8 +549,9 @@ def plot_fold_map(
             rasterized=True,
         )
 
-    ax.set_xlim(STUDY_BBOX["xmin"], STUDY_BBOX["xmax"])
-    ax.set_ylim(STUDY_BBOX["ymin"], STUDY_BBOX["ymax"])
+    view = extent if extent is not None else STUDY_BBOX
+    ax.set_xlim(view["xmin"], view["xmax"])
+    ax.set_ylim(view["ymin"], view["ymax"])
     ax.set_xlabel("Longitude (°E)")
     ax.set_ylabel("Latitude (°N)")
     ax.set_title(title)
@@ -528,6 +569,13 @@ def plot_fold_map(
     plt.close(fig)
 
 
+def mirror_fold_map_png(src: Path, *extra_dest: Path) -> None:
+    for dest in extra_dest:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if dest.resolve() != src.resolve():
+            dest.write_bytes(src.read_bytes())
+
+
 def process_source(
     raw: pd.DataFrame,
     source_name: str,
@@ -535,6 +583,8 @@ def process_source(
     blocks_geojson: Path,
     map_png: Path,
     map_points: pd.DataFrame | None = None,
+    map_extent: dict[str, float] | None = None,
+    map_png_mirror: Path | None = None,
 ) -> tuple[pd.DataFrame, dict[str, int]]:
     pts = add_blocks(raw, "decimalLongitude", "decimalLatitude")
     block_counts = pts.groupby("block_id").size()
@@ -556,7 +606,10 @@ def process_source(
         block_to_fold,
         f"Spatial CV folds (k=5) — {source_name}",
         map_png,
+        extent=map_extent,
     )
+    if map_png_mirror is not None:
+        mirror_fold_map_png(map_png, map_png_mirror)
 
     return out_points, block_to_fold
 
@@ -604,20 +657,30 @@ def main() -> None:
     israel_day_points = None
     israel_night_points = None
     if ISRAEL_TRAWL_WIDE["israel_trawl_day"].exists():
+        day_extent = haul_bbox_with_padding(
+            load_israel_trawl_haul_coords("israel_trawl_day")
+        )
         israel_day_points, _ = process_source(
             load_israel_trawl_presences("israel_trawl_day"),
             "Israel trawl (day)",
             PROCESSED / "spatial_cv_folds_israel_trawl_day.csv",
             PROCESSED / "spatial_cv_blocks_israel_trawl_day.geojson",
             STORE_MEDIA / "spatial_cv_folds_israel_trawl_day.png",
+            map_extent=day_extent,
+            map_png_mirror=REPO_MEDIA / "spatial_cv_folds_israel_trawl_day.png",
         )
     if ISRAEL_TRAWL_WIDE["israel_trawl_night"].exists():
+        night_extent = haul_bbox_with_padding(
+            load_israel_trawl_haul_coords("israel_trawl_night")
+        )
         israel_night_points, _ = process_source(
             load_israel_trawl_presences("israel_trawl_night"),
             "Israel trawl (night)",
             PROCESSED / "spatial_cv_folds_israel_trawl_night.csv",
             PROCESSED / "spatial_cv_blocks_israel_trawl_night.geojson",
             STORE_MEDIA / "spatial_cv_folds_israel_trawl_night.png",
+            map_extent=night_extent,
+            map_png_mirror=REPO_MEDIA / "spatial_cv_folds_israel_trawl_night.png",
         )
 
     gbif_loads = [
