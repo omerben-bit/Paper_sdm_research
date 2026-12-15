@@ -82,3 +82,326 @@
 2026-12-13 13:47:18 IST | MEDITS PA SDM start: Sparus aurata 
 2026-12-13 13:48:13 IST | MEDITS PA SDM start: Mullus surmuletus 
 2026-12-13 13:50:34 IST | Finished. OK: 6 | errors: 0 
+2026-12-15 15:37:54 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-15 15:37:55 IST | Spatial CV SDM | source= obis  | species= Boops boops 
+2026-12-15 15:38:11 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 15:38:11 IST | OBIS PA SDM start: Boops boops 
+2026-12-15 15:38:18 IST | ERROR obis Boops boops : argument is of length zero 
+2026-12-15 15:38:21 IST | Finished. OK: 0 | errors: 1 
+2026-12-15 15:38:21 IST | obis:Boops boops: argument is of length zero 
+2026-12-15 15:38:31 IST | Spatial CV SDM | source= obis  | species= Engraulis encrasicolus 
+2026-12-15 15:38:40 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 15:38:40 IST | OBIS PA SDM start: Engraulis encrasicolus 
+2026-12-15 15:38:45 IST | ERROR obis Engraulis encrasicolus : argument is of length zero 
+2026-12-15 15:38:45 IST | Finished. OK: 0 | errors: 1 
+2026-12-15 15:38:45 IST | obis:Engraulis encrasicolus: argument is of length zero 
+2026-12-15 15:39:34 IST | Spatial CV SDM | source= obis  | species= Engraulis encrasicolus 
+2026-12-15 15:39:42 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 15:39:42 IST | OBIS PA SDM start: Engraulis encrasicolus 
+2026-12-15 15:39:46 IST | ERROR obis Engraulis encrasicolus : argument is of length zero 
+2026-12-15 15:39:47 IST | Finished. OK: 0 | errors: 1 
+2026-12-15 15:39:47 IST | obis:Engraulis encrasicolus: argument is of length zero 
+2026-12-15 15:49:48 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-15 15:49:48 IST | Spatial CV SDM | source= obis  | species= Boops boops 
+2026-12-15 15:49:56 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 15:49:56 IST | OBIS PA SDM start: Boops boops 
+2026-12-15 15:50:01 IST | ERROR obis Boops boops : argument is of length zero 
+2026-12-15 15:50:03 IST | Finished. OK: 0 | errors: 1 
+2026-12-15 15:50:03 IST | obis:Boops boops: argument is of length zero 
+2026-12-15 16:45:09 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-15 16:45:09 IST | Spatial CV SDM | source= israel_trawl  | species= Boops boops 
+2026-12-15 16:47:51 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 16:47:51 IST | Israel trawl PA SDM start: israel_trawl_day Boops boops 
+2026-12-15 16:47:52 IST | Skip israel_trawl_day Boops boops — presences= 0  (MIN_RECORDS= 25 ) 
+2026-12-15 16:47:52 IST | Israel trawl PA SDM start: israel_trawl_night Boops boops 
+2026-12-15 16:47:53 IST | Skip israel_trawl_night Boops boops — presences= 0  (MIN_RECORDS= 25 ) 
+2026-12-15 16:47:53 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 16:47:54 IST | Finished. OK: 2 | errors: 0 
+2026-12-15 16:48:40 IST | Spatial CV SDM | source= israel_trawl  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 16:48:49 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 16:48:49 IST | Israel trawl PA SDM start: israel_trawl_day Boops boops 
+2026-12-15 16:48:50 IST | Israel trawl modeling skip israel_trawl_day Boops boops — No absences given and no pseudo-absences given or configured, at least one of these options is required. Please check. 
+2026-12-15 16:48:50 IST | Israel trawl PA SDM start: israel_trawl_day Sparus aurata 
+2026-12-15 16:48:51 IST | Skip israel_trawl_day Sparus aurata — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:51 IST | Israel trawl PA SDM start: israel_trawl_day Mullus surmuletus 
+2026-12-15 16:48:51 IST | Skip israel_trawl_day Mullus surmuletus — presences= 12  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:51 IST | Israel trawl PA SDM start: israel_trawl_day Pagrus pagrus 
+2026-12-15 16:48:52 IST | Skip israel_trawl_day Pagrus pagrus — presences= 2  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:52 IST | Israel trawl PA SDM start: israel_trawl_day Diplodus sargus 
+2026-12-15 16:48:52 IST | Skip israel_trawl_day Diplodus sargus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:52 IST | Israel trawl PA SDM start: israel_trawl_day Engraulis encrasicolus 
+2026-12-15 16:48:53 IST | Skip israel_trawl_day Engraulis encrasicolus — presences= 17  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:53 IST | Israel trawl PA SDM start: israel_trawl_day Sardina pilchardus 
+2026-12-15 16:48:53 IST | Skip israel_trawl_day Sardina pilchardus — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:53 IST | Israel trawl PA SDM start: israel_trawl_day Sardinella aurita 
+2026-12-15 16:48:55 IST | Israel trawl modeling skip israel_trawl_day Sardinella aurita — No absences given and no pseudo-absences given or configured, at least one of these options is required. Please check. 
+2026-12-15 16:48:55 IST | Israel trawl PA SDM start: israel_trawl_day Micromesistius poutassou 
+2026-12-15 16:48:55 IST | Skip israel_trawl_day Micromesistius poutassou — Species column not in wide matrix: Micromesistius poutassou 
+2026-12-15 16:48:55 IST | Israel trawl PA SDM start: israel_trawl_day Trachurus mediterraneus 
+2026-12-15 16:48:56 IST | Israel trawl modeling skip israel_trawl_day Trachurus mediterraneus — No absences given and no pseudo-absences given or configured, at least one of these options is required. Please check. 
+2026-12-15 16:48:56 IST | Israel trawl PA SDM start: israel_trawl_night Boops boops 
+2026-12-15 16:48:56 IST | Israel trawl modeling skip israel_trawl_night Boops boops — No absences given and no pseudo-absences given or configured, at least one of these options is required. Please check. 
+2026-12-15 16:48:56 IST | Israel trawl PA SDM start: israel_trawl_night Sparus aurata 
+2026-12-15 16:48:57 IST | Skip israel_trawl_night Sparus aurata — presences= 12  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:57 IST | Israel trawl PA SDM start: israel_trawl_night Mullus surmuletus 
+2026-12-15 16:48:57 IST | Skip israel_trawl_night Mullus surmuletus — presences= 16  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:57 IST | Israel trawl PA SDM start: israel_trawl_night Pagrus pagrus 
+2026-12-15 16:48:57 IST | Skip israel_trawl_night Pagrus pagrus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:57 IST | Israel trawl PA SDM start: israel_trawl_night Diplodus sargus 
+2026-12-15 16:48:58 IST | Skip israel_trawl_night Diplodus sargus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:58 IST | Israel trawl PA SDM start: israel_trawl_night Engraulis encrasicolus 
+2026-12-15 16:48:58 IST | Skip israel_trawl_night Engraulis encrasicolus — presences= 20  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:58 IST | Israel trawl PA SDM start: israel_trawl_night Sardina pilchardus 
+2026-12-15 16:48:59 IST | Skip israel_trawl_night Sardina pilchardus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:59 IST | Israel trawl PA SDM start: israel_trawl_night Sardinella aurita 
+2026-12-15 16:48:59 IST | Skip israel_trawl_night Sardinella aurita — presences= 14  (MIN_RECORDS= 25 ) 
+2026-12-15 16:48:59 IST | Israel trawl PA SDM start: israel_trawl_night Micromesistius poutassou 
+2026-12-15 16:48:59 IST | Skip israel_trawl_night Micromesistius poutassou — Species column not in wide matrix: Micromesistius poutassou 
+2026-12-15 16:48:59 IST | Israel trawl PA SDM start: israel_trawl_night Trachurus mediterraneus 
+2026-12-15 16:49:00 IST | Israel trawl modeling skip israel_trawl_night Trachurus mediterraneus — No absences given and no pseudo-absences given or configured, at least one of these options is required. Please check. 
+2026-12-15 16:49:06 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 16:49:08 IST | Finished. OK: 20 | errors: 0 
+2026-12-15 16:51:05 IST | Spatial CV SDM | source= israel_trawl  | species= Boops boops 
+2026-12-15 16:51:12 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 16:51:12 IST | Israel trawl PA SDM start: israel_trawl_day Boops boops 
+2026-12-15 16:51:12 IST | Skip israel_trawl_day Boops boops — presences= 14  (MIN_RECORDS= 25 ) 
+2026-12-15 16:51:12 IST | Israel trawl PA SDM start: israel_trawl_night Boops boops 
+2026-12-15 16:51:13 IST | Skip israel_trawl_night Boops boops — presences= 1  (MIN_RECORDS= 25 ) 
+2026-12-15 16:51:13 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 16:51:14 IST | Finished. OK: 2 | errors: 0 
+2026-12-15 16:51:21 IST | Spatial CV SDM | source= israel_trawl  | species= Boops boops 
+2026-12-15 16:51:27 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 16:51:27 IST | Israel trawl PA SDM start: israel_trawl_day Boops boops 
+2026-12-15 16:51:28 IST | Israel trawl modeling skip israel_trawl_day Boops boops — Package 'dismo' not found 
+2026-12-15 16:51:28 IST | Israel trawl PA SDM start: israel_trawl_night Boops boops 
+2026-12-15 16:51:29 IST | Israel trawl modeling skip israel_trawl_night Boops boops — Package 'dismo' not found 
+2026-12-15 16:51:29 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 16:51:30 IST | Finished. OK: 2 | errors: 0 
+2026-12-15 16:52:58 IST | Spatial CV SDM | source= israel_trawl  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 16:53:07 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 16:53:07 IST | Israel trawl PA SDM start: israel_trawl_day Boops boops 
+2026-12-15 16:53:10 IST | Israel trawl modeling skip israel_trawl_day Boops boops — metric.eval with binary data type must be 'TSS', 'KAPPA', 'ACCURACY', 'BIAS', 'POD', 'FAR', 'POFD', 'SR', 'CSI', 'ETS', 'HK', 'HSS', 'OR', 'ORSS', 'AUCroc', 'AUCprg', 'BOYCE' or 'MPA' 
+2026-12-15 16:53:10 IST | Israel trawl PA SDM start: israel_trawl_day Sparus aurata 
+2026-12-15 16:53:11 IST | Skip israel_trawl_day Sparus aurata — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:11 IST | Israel trawl PA SDM start: israel_trawl_day Mullus surmuletus 
+2026-12-15 16:53:11 IST | Skip israel_trawl_day Mullus surmuletus — presences= 12  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:11 IST | Israel trawl PA SDM start: israel_trawl_day Pagrus pagrus 
+2026-12-15 16:53:12 IST | Skip israel_trawl_day Pagrus pagrus — presences= 2  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:12 IST | Israel trawl PA SDM start: israel_trawl_day Diplodus sargus 
+2026-12-15 16:53:12 IST | Skip israel_trawl_day Diplodus sargus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:12 IST | Israel trawl PA SDM start: israel_trawl_day Engraulis encrasicolus 
+2026-12-15 16:53:13 IST | Skip israel_trawl_day Engraulis encrasicolus — presences= 17  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:13 IST | Israel trawl PA SDM start: israel_trawl_day Sardina pilchardus 
+2026-12-15 16:53:14 IST | Skip israel_trawl_day Sardina pilchardus — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:14 IST | Israel trawl PA SDM start: israel_trawl_day Sardinella aurita 
+2026-12-15 16:53:16 IST | Israel trawl modeling skip israel_trawl_day Sardinella aurita — metric.eval with binary data type must be 'TSS', 'KAPPA', 'ACCURACY', 'BIAS', 'POD', 'FAR', 'POFD', 'SR', 'CSI', 'ETS', 'HK', 'HSS', 'OR', 'ORSS', 'AUCroc', 'AUCprg', 'BOYCE' or 'MPA' 
+2026-12-15 16:53:16 IST | Israel trawl PA SDM start: israel_trawl_day Micromesistius poutassou 
+2026-12-15 16:53:16 IST | Skip israel_trawl_day Micromesistius poutassou — Species column not in wide matrix: Micromesistius poutassou 
+2026-12-15 16:53:16 IST | Israel trawl PA SDM start: israel_trawl_day Trachurus mediterraneus 
+2026-12-15 16:53:17 IST | Israel trawl modeling skip israel_trawl_day Trachurus mediterraneus — metric.eval with binary data type must be 'TSS', 'KAPPA', 'ACCURACY', 'BIAS', 'POD', 'FAR', 'POFD', 'SR', 'CSI', 'ETS', 'HK', 'HSS', 'OR', 'ORSS', 'AUCroc', 'AUCprg', 'BOYCE' or 'MPA' 
+2026-12-15 16:53:17 IST | Israel trawl PA SDM start: israel_trawl_night Boops boops 
+2026-12-15 16:53:18 IST | Israel trawl modeling skip israel_trawl_night Boops boops — metric.eval with binary data type must be 'TSS', 'KAPPA', 'ACCURACY', 'BIAS', 'POD', 'FAR', 'POFD', 'SR', 'CSI', 'ETS', 'HK', 'HSS', 'OR', 'ORSS', 'AUCroc', 'AUCprg', 'BOYCE' or 'MPA' 
+2026-12-15 16:53:18 IST | Israel trawl PA SDM start: israel_trawl_night Sparus aurata 
+2026-12-15 16:53:18 IST | Skip israel_trawl_night Sparus aurata — presences= 12  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:18 IST | Israel trawl PA SDM start: israel_trawl_night Mullus surmuletus 
+2026-12-15 16:53:22 IST | Skip israel_trawl_night Mullus surmuletus — presences= 16  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:22 IST | Israel trawl PA SDM start: israel_trawl_night Pagrus pagrus 
+2026-12-15 16:53:23 IST | Skip israel_trawl_night Pagrus pagrus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:23 IST | Israel trawl PA SDM start: israel_trawl_night Diplodus sargus 
+2026-12-15 16:53:24 IST | Skip israel_trawl_night Diplodus sargus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:24 IST | Israel trawl PA SDM start: israel_trawl_night Engraulis encrasicolus 
+2026-12-15 16:53:24 IST | Skip israel_trawl_night Engraulis encrasicolus — presences= 20  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:24 IST | Israel trawl PA SDM start: israel_trawl_night Sardina pilchardus 
+2026-12-15 16:53:25 IST | Skip israel_trawl_night Sardina pilchardus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:25 IST | Israel trawl PA SDM start: israel_trawl_night Sardinella aurita 
+2026-12-15 16:53:25 IST | Skip israel_trawl_night Sardinella aurita — presences= 14  (MIN_RECORDS= 25 ) 
+2026-12-15 16:53:25 IST | Israel trawl PA SDM start: israel_trawl_night Micromesistius poutassou 
+2026-12-15 16:53:26 IST | Skip israel_trawl_night Micromesistius poutassou — Species column not in wide matrix: Micromesistius poutassou 
+2026-12-15 16:53:26 IST | Israel trawl PA SDM start: israel_trawl_night Trachurus mediterraneus 
+2026-12-15 16:53:26 IST | Israel trawl modeling skip israel_trawl_night Trachurus mediterraneus — metric.eval with binary data type must be 'TSS', 'KAPPA', 'ACCURACY', 'BIAS', 'POD', 'FAR', 'POFD', 'SR', 'CSI', 'ETS', 'HK', 'HSS', 'OR', 'ORSS', 'AUCroc', 'AUCprg', 'BOYCE' or 'MPA' 
+2026-12-15 16:53:47 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 16:53:52 IST | Finished. OK: 20 | errors: 0 
+2026-12-15 16:54:16 IST | Spatial CV SDM | source= israel_trawl  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 16:54:28 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 16:54:28 IST | Israel trawl PA SDM start: israel_trawl_day Boops boops 
+2026-12-15 16:54:35 IST | Israel trawl PA SDM start: israel_trawl_day Sparus aurata 
+2026-12-15 16:54:36 IST | Skip israel_trawl_day Sparus aurata — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:36 IST | Israel trawl PA SDM start: israel_trawl_day Mullus surmuletus 
+2026-12-15 16:54:36 IST | Skip israel_trawl_day Mullus surmuletus — presences= 12  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:36 IST | Israel trawl PA SDM start: israel_trawl_day Pagrus pagrus 
+2026-12-15 16:54:37 IST | Skip israel_trawl_day Pagrus pagrus — presences= 2  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:37 IST | Israel trawl PA SDM start: israel_trawl_day Diplodus sargus 
+2026-12-15 16:54:37 IST | Skip israel_trawl_day Diplodus sargus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:37 IST | Israel trawl PA SDM start: israel_trawl_day Engraulis encrasicolus 
+2026-12-15 16:54:37 IST | Skip israel_trawl_day Engraulis encrasicolus — presences= 17  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:37 IST | Israel trawl PA SDM start: israel_trawl_day Sardina pilchardus 
+2026-12-15 16:54:38 IST | Skip israel_trawl_day Sardina pilchardus — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:38 IST | Israel trawl PA SDM start: israel_trawl_day Sardinella aurita 
+2026-12-15 16:54:41 IST | Israel trawl PA SDM start: israel_trawl_day Micromesistius poutassou 
+2026-12-15 16:54:41 IST | Skip israel_trawl_day Micromesistius poutassou — Species column not in wide matrix: Micromesistius poutassou 
+2026-12-15 16:54:41 IST | Israel trawl PA SDM start: israel_trawl_day Trachurus mediterraneus 
+2026-12-15 16:54:46 IST | Israel trawl PA SDM start: israel_trawl_night Boops boops 
+2026-12-15 16:54:47 IST | Israel trawl PA SDM start: israel_trawl_night Sparus aurata 
+2026-12-15 16:54:48 IST | Skip israel_trawl_night Sparus aurata — presences= 12  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:48 IST | Israel trawl PA SDM start: israel_trawl_night Mullus surmuletus 
+2026-12-15 16:54:48 IST | Skip israel_trawl_night Mullus surmuletus — presences= 16  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:48 IST | Israel trawl PA SDM start: israel_trawl_night Pagrus pagrus 
+2026-12-15 16:54:49 IST | Skip israel_trawl_night Pagrus pagrus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:49 IST | Israel trawl PA SDM start: israel_trawl_night Diplodus sargus 
+2026-12-15 16:54:49 IST | Skip israel_trawl_night Diplodus sargus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:49 IST | Israel trawl PA SDM start: israel_trawl_night Engraulis encrasicolus 
+2026-12-15 16:54:50 IST | Skip israel_trawl_night Engraulis encrasicolus — presences= 20  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:50 IST | Israel trawl PA SDM start: israel_trawl_night Sardina pilchardus 
+2026-12-15 16:54:50 IST | Skip israel_trawl_night Sardina pilchardus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:50 IST | Israel trawl PA SDM start: israel_trawl_night Sardinella aurita 
+2026-12-15 16:54:51 IST | Skip israel_trawl_night Sardinella aurita — presences= 14  (MIN_RECORDS= 25 ) 
+2026-12-15 16:54:51 IST | Israel trawl PA SDM start: israel_trawl_night Micromesistius poutassou 
+2026-12-15 16:54:51 IST | Skip israel_trawl_night Micromesistius poutassou — Species column not in wide matrix: Micromesistius poutassou 
+2026-12-15 16:54:51 IST | Israel trawl PA SDM start: israel_trawl_night Trachurus mediterraneus 
+2026-12-15 16:55:01 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 16:55:02 IST | Finished. OK: 20 | errors: 0 
+2026-12-15 18:33:06 IST | Spatial CV SDM | source= medits  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 18:33:30 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 18:33:31 IST | MEDITS PA SDM start: Boops boops 
+2026-12-15 18:33:50 IST | ERROR medits Boops boops : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:33:50 IST | MEDITS PA SDM start: Sparus aurata 
+2026-12-15 18:34:03 IST | ERROR medits Sparus aurata : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:34:03 IST | MEDITS PA SDM start: Mullus surmuletus 
+2026-12-15 18:34:18 IST | ERROR medits Mullus surmuletus : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:34:18 IST | MEDITS PA SDM start: Pagrus pagrus 
+2026-12-15 18:34:30 IST | ERROR medits Pagrus pagrus : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:34:30 IST | MEDITS PA SDM start: Diplodus sargus 
+2026-12-15 18:34:34 IST | ERROR medits Diplodus sargus : No MEDITS code for Diplodus sargus 
+2026-12-15 18:34:34 IST | MEDITS PA SDM start: Engraulis encrasicolus 
+2026-12-15 18:34:40 IST | Spatial CV SDM | source= medits  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 18:34:48 IST | ERROR medits Engraulis encrasicolus : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:34:48 IST | MEDITS PA SDM start: Sardina pilchardus 
+2026-12-15 18:34:51 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 18:34:51 IST | MEDITS PA SDM start: Boops boops 
+2026-12-15 18:35:05 IST | ERROR medits Sardina pilchardus : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:35:05 IST | MEDITS PA SDM start: Sardinella aurita 
+2026-12-15 18:35:18 IST | ERROR medits Sardinella aurita : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:35:18 IST | MEDITS PA SDM start: Micromesistius poutassou 
+2026-12-15 18:35:18 IST | Spatial CV SDM | source= israel_trawl  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 18:35:18 IST | Spatial CV SDM | source= obis  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 18:35:39 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 18:35:39 IST | OBIS PA SDM start: Boops boops 
+2026-12-15 18:35:39 IST | ERROR medits Micromesistius poutassou : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:35:39 IST | MEDITS PA SDM start: Trachurus mediterraneus 
+2026-12-15 18:35:44 IST | OBIS modeling skip Boops boops — argument is of length zero 
+2026-12-15 18:35:44 IST | OBIS PA SDM start: Sparus aurata 
+2026-12-15 18:35:51 IST | OBIS modeling skip Sparus aurata — argument is of length zero 
+2026-12-15 18:35:51 IST | OBIS PA SDM start: Mullus surmuletus 
+2026-12-15 18:35:57 IST | OBIS modeling skip Mullus surmuletus — argument is of length zero 
+2026-12-15 18:35:57 IST | OBIS PA SDM start: Pagrus pagrus 
+2026-12-15 18:35:58 IST | OBIS modeling skip Pagrus pagrus — argument is of length zero 
+2026-12-15 18:35:58 IST | OBIS PA SDM start: Diplodus sargus 
+2026-12-15 18:35:58 IST | OBIS modeling skip Diplodus sargus — argument is of length zero 
+2026-12-15 18:35:58 IST | OBIS PA SDM start: Engraulis encrasicolus 
+2026-12-15 18:36:07 IST | ERROR medits Trachurus mediterraneus : 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:17 IST | OBIS modeling skip Engraulis encrasicolus — argument is of length zero 
+2026-12-15 18:36:17 IST | OBIS PA SDM start: Sardina pilchardus 
+2026-12-15 18:36:24 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 18:36:24 IST | MEDITS PA SDM start: Sparus aurata 
+2026-12-15 18:36:27 IST | Finished. OK: 0 | errors: 10 
+2026-12-15 18:36:27 IST | medits:Boops boops: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:27 IST | medits:Sparus aurata: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:27 IST | medits:Mullus surmuletus: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:27 IST | medits:Pagrus pagrus: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:27 IST | medits:Diplodus sargus: No MEDITS code for Diplodus sargus 
+2026-12-15 18:36:27 IST | medits:Engraulis encrasicolus: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:27 IST | medits:Sardina pilchardus: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:27 IST | medits:Sardinella aurita: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:27 IST | medits:Micromesistius poutassou: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:27 IST | medits:Trachurus mediterraneus: 
+metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS', 'KAPPA', 'OR', 'ORSS', 'CSI', 'ETS', 'BOYCE' or 'MPA 
+2026-12-15 18:36:30 IST | OBIS modeling skip Sardina pilchardus — argument is of length zero 
+2026-12-15 18:36:30 IST | OBIS PA SDM start: Sardinella aurita 
+2026-12-15 18:36:34 IST | OBIS modeling skip Sardinella aurita — argument is of length zero 
+2026-12-15 18:36:34 IST | OBIS PA SDM start: Micromesistius poutassou 
+2026-12-15 18:36:34 IST | OBIS modeling skip Micromesistius poutassou — argument is of length zero 
+2026-12-15 18:36:34 IST | OBIS PA SDM start: Trachurus mediterraneus 
+2026-12-15 18:36:34 IST | Skip OBIS Trachurus mediterraneus — OBIS PA skip Trachurus mediterraneus: absences=7 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-15 18:36:42 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 18:36:45 IST | Finished. OK: 10 | errors: 0 
+2026-12-15 18:36:45 IST | MEDITS PA SDM start: Mullus surmuletus 
+2026-12-15 18:37:17 IST | Spatial CV SDM | source= obis  | species= Boops boops 
+2026-12-15 18:37:25 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 18:37:25 IST | OBIS PA SDM start: Boops boops 
+2026-12-15 18:37:29 IST | OBIS modeling skip Boops boops — argument is of length zero 
+2026-12-15 18:37:30 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 18:37:32 IST | Finished. OK: 1 | errors: 0 
+2026-12-15 18:37:34 IST | MEDITS PA SDM start: Pagrus pagrus 
+2026-12-15 18:38:03 IST | MEDITS PA SDM start: Diplodus sargus 
+2026-12-15 18:38:07 IST | ERROR medits Diplodus sargus : No MEDITS code for Diplodus sargus 
+2026-12-15 18:38:07 IST | MEDITS PA SDM start: Engraulis encrasicolus 
+2026-12-15 18:39:00 IST | MEDITS PA SDM start: Sardina pilchardus 
+2026-12-15 18:39:53 IST | MEDITS PA SDM start: Sardinella aurita 
+2026-12-15 18:40:18 IST | MEDITS PA SDM start: Micromesistius poutassou 
+2026-12-15 18:41:08 IST | MEDITS PA SDM start: Trachurus mediterraneus 
+2026-12-15 18:42:09 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 18:42:14 IST | Finished. OK: 9 | errors: 1 
+2026-12-15 18:42:14 IST | medits:Diplodus sargus: No MEDITS code for Diplodus sargus 
+2026-12-15 18:42:21 IST | Spatial CV SDM | source= obis  | species= Boops boops 
+2026-12-15 18:42:31 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 18:42:31 IST | OBIS PA SDM start: Boops boops 
+2026-12-15 18:42:35 IST | OBIS modeling skip Boops boops — argument is of length zero 
+2026-12-15 18:42:36 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 18:42:38 IST | Finished. OK: 1 | errors: 0 
+2026-12-15 18:42:53 IST | Spatial CV SDM | source= obis  | species= Boops boops 
+2026-12-15 18:43:01 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 18:43:01 IST | OBIS PA SDM start: Boops boops 
+2026-12-15 18:43:05 IST | OBIS modeling skip Boops boops — argument is of length zero 
+2026-12-15 18:43:06 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 18:43:08 IST | Finished. OK: 1 | errors: 0 
+2026-12-15 18:43:56 IST | Spatial CV SDM | source= obis  | species= Boops boops 
+2026-12-15 18:44:04 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 18:44:04 IST | OBIS PA SDM start: Boops boops 
+2026-12-15 18:44:08 IST | OBIS modeling skip Boops boops — argument is of length zero 
+2026-12-15 18:44:09 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 18:44:11 IST | Finished. OK: 1 | errors: 0 
+2026-12-15 18:44:39 IST | Spatial CV SDM | source= gbif  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 18:44:48 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 18:44:48 IST | GBIF PO SDM start: Boops boops 
+2026-12-15 18:47:49 IST | GBIF PO SDM start: Sparus aurata 
+2026-12-15 18:50:15 IST | GBIF PO SDM start: Mullus surmuletus 
+2026-12-15 18:52:46 IST | GBIF PO SDM start: Pagrus pagrus 
+2026-12-15 18:53:21 IST | ERROR gbif Pagrus pagrus : Too few GBIF presences with folds for Pagrus pagrus: 0 
+2026-12-15 18:53:21 IST | GBIF PO SDM start: Diplodus sargus 
+2026-12-15 18:54:00 IST | ERROR gbif Diplodus sargus : Too few GBIF presences with folds for Diplodus sargus: 0 
+2026-12-15 18:54:00 IST | GBIF PO SDM start: Engraulis encrasicolus 
+2026-12-15 18:54:34 IST | ERROR gbif Engraulis encrasicolus : Too few GBIF presences with folds for Engraulis encrasicolus: 0 
+2026-12-15 18:54:34 IST | GBIF PO SDM start: Sardina pilchardus 
+2026-12-15 18:55:11 IST | ERROR gbif Sardina pilchardus : Too few GBIF presences with folds for Sardina pilchardus: 0 
+2026-12-15 18:55:11 IST | GBIF PO SDM start: Sardinella aurita 
+2026-12-15 18:55:51 IST | ERROR gbif Sardinella aurita : Too few GBIF presences with folds for Sardinella aurita: 0 
+2026-12-15 18:55:51 IST | GBIF PO SDM start: Micromesistius poutassou 
+2026-12-15 18:56:31 IST | ERROR gbif Micromesistius poutassou : Too few GBIF presences with folds for Micromesistius poutassou: 0 
+2026-12-15 18:56:31 IST | GBIF PO SDM start: Trachurus mediterraneus 
+2026-12-15 18:57:06 IST | ERROR gbif Trachurus mediterraneus : Too few GBIF presences with folds for Trachurus mediterraneus: 0 
+2026-12-15 18:57:15 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 18:57:21 IST | Finished. OK: 3 | errors: 7 
+2026-12-15 18:57:21 IST | gbif:Pagrus pagrus: Too few GBIF presences with folds for Pagrus pagrus: 0 
+2026-12-15 18:57:21 IST | gbif:Diplodus sargus: Too few GBIF presences with folds for Diplodus sargus: 0 
+2026-12-15 18:57:21 IST | gbif:Engraulis encrasicolus: Too few GBIF presences with folds for Engraulis encrasicolus: 0 
+2026-12-15 18:57:21 IST | gbif:Sardina pilchardus: Too few GBIF presences with folds for Sardina pilchardus: 0 
+2026-12-15 18:57:21 IST | gbif:Sardinella aurita: Too few GBIF presences with folds for Sardinella aurita: 0 
+2026-12-15 18:57:21 IST | gbif:Micromesistius poutassou: Too few GBIF presences with folds for Micromesistius poutassou: 0 
+2026-12-15 18:57:21 IST | gbif:Trachurus mediterraneus: Too few GBIF presences with folds for Trachurus mediterraneus: 0 

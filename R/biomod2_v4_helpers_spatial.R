@@ -203,6 +203,19 @@ biomod2_format_po_data <- function(
   list(bm.format = bm, calib_pts = comb)
 }
 
+#' Subset PA rows to those retained in biomod2 formatted data (same join keys).
+align_pa_to_biomod_format <- function(bm.format, pa) {
+  sd <- biomod2::get_species_data(bm.format)
+  if (nrow(pa) == nrow(sd)) {
+    return(pa)
+  }
+  pa <- pa %>%
+    dplyr::mutate(.join_key = spatial_cv_join_key(.data$x, .data$y))
+  sd_keys <- spatial_cv_join_key(sd$x, sd$y)
+  pa[match(sd_keys, pa$.join_key), , drop = FALSE] %>%
+    dplyr::select(-.join_key)
+}
+
 biomod2_format_pa_data <- function(pa, env, sp_name, filter.raster = TRUE) {
   env <- sdm_filter_expl_var(env)
   biomod2::BIOMOD_FormatingData(
@@ -225,8 +238,20 @@ match_fold_ids_to_biomod <- function(
   sp_col <- setdiff(names(sd), c("x", "y", names(sd)[grepl("^PA", names(sd))]))
   resp_col <- sp_col[1L]
   pres_idx <- which(sd[[resp_col]] == 1)
+  abs_idx <- which(sd[[resp_col]] == 0)
   pa_col <- grep("^PA", names(sd), value = TRUE)[1L]
   if (is.na(pa_col)) pa_col <- "PA1"
+
+  if (nrow(pts_with_folds) == nrow(sd) && "fold_id" %in% names(pts_with_folds)) {
+    return(list(
+      fold_id = as.integer(pts_with_folds$fold_id),
+      pa_col = pa_col,
+      species_data = sd,
+      resp_col = resp_col,
+      pres_idx = pres_idx,
+      abs_idx = abs_idx
+    ))
+  }
 
   pts <- pts_with_folds %>%
     dplyr::mutate(.join_key = spatial_cv_join_key(x, y))
@@ -291,8 +316,14 @@ spatial_cv_user_table <- function(
 }
 
 spatial_cv_metric_set <- function(presence_only) {
-  # biomod2 4.3+ uses AUCroc (not ROC) for binary metrics
-  if (isTRUE(presence_only)) c("BOYCE", "AUCroc") else c("TSS", "AUCroc")
+  roc_metric <- "ROC"
+  if (requireNamespace("biomod2", quietly = TRUE)) {
+    v <- as.character(utils::packageVersion("biomod2"))
+    if (utils::compareVersion(v, "4.3.0") >= 0) {
+      roc_metric <- "AUCroc"
+    }
+  }
+  if (isTRUE(presence_only)) c("BOYCE", roc_metric) else c("TSS", roc_metric)
 }
 
 spatial_cv_algo_package_available <- function(algo) {

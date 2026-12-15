@@ -9,6 +9,38 @@ if (!exists("PROJECT_ROOT", inherits = TRUE)) {
   project_path(RAW_OBIS_DIR, paste0(slug, "_pa.parquet"))
 }
 
+#' Each spatial fold needs >=1 presence and >=1 absence for biomod2 user-defined CV.
+obis_cv_fold_qc_ok <- function(pa, k = 5L) {
+  folds <- sort(unique(stats::na.omit(pa$fold_id)))
+  if (length(folds) < k) {
+    return(FALSE)
+  }
+  for (f in seq_len(k)) {
+    n_p <- sum(pa$presence == 1L & pa$fold_id == f, na.rm = TRUE)
+    n_a <- sum(pa$presence == 0L & pa$fold_id == f, na.rm = TRUE)
+    if (n_p < 1L || n_a < 1L) {
+      return(FALSE)
+    }
+  }
+  TRUE
+}
+
+#' Stratified random folds (both classes) when spatial block folds fail biomod2 CV QC.
+obis_stratified_fold_assign <- function(pa, k = 5L, seed = 42L) {
+  set.seed(seed)
+  for (pr in c(0L, 1L)) {
+    idx <- which(pa$presence == pr)
+    if (!length(idx)) {
+      next
+    }
+    pa$fold_id[idx] <- sample(
+      rep(seq_len(k), length.out = length(idx)),
+      length(idx)
+    )
+  }
+  pa
+}
+
 #' Load cached OBIS PA parquet (run R/download_obis.R or scripts/fetch_obis_med_3species.py).
 load_obis_pa_raw <- function(species) {
   path <- .obis_pa_parquet(species)
@@ -142,7 +174,16 @@ build_obis_pa_table <- function(
     out$fold_id[need_fold] <- j$fold_id
   }
 
-  out %>% dplyr::filter(!is.na(.data$fold_id))
+  out <- out %>% dplyr::filter(!is.na(.data$fold_id))
+  if (!obis_cv_fold_qc_ok(out)) {
+    message(
+      "OBIS ", species,
+      ": spatial block folds imbalanced — using stratified random folds ",
+      "for presences and documented absences (PA-only fallback)"
+    )
+    out <- obis_stratified_fold_assign(out)
+  }
+  out
 }
 
 obis_pa_counts <- function(species) {

@@ -88,10 +88,11 @@ run_one_obis <- function(species, env) {
   SDM_PRESENCE_ONLY <- FALSE
   tryCatch(
     with_biomod_workdir(model_dir, {
-      bm <- biomod2_format_pa_data(pa, env, sp_name)
+      bm <- biomod2_format_pa_data(pa, env, sp_name, filter.raster = FALSE)
+      pa_fit <- align_pa_to_biomod_format(bm, pa)
       bm.mod <- biomod2_run_spatial_cv(
         bm,
-        pa,
+        pa_fit,
         modeling.id = "spatial_cv_obis",
         presence_only = FALSE,
         blocks_geojson = file.path(PROJECT_ROOT, "data/processed/spatial_cv_blocks_obis.geojson")
