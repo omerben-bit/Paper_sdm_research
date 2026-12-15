@@ -188,10 +188,13 @@ obis_algos <- detect_algos("obis")
 israel_day_algos <- detect_algos("israel_trawl_day")
 israel_night_algos <- detect_algos("israel_trawl_night")
 
-gbif_algo_order <- c("MAXNET", "RF", "GAM", "GLM")
-med_algo_order <- c("GLM", "MAXNET", "RF", "XGBOOST", "GAM")
-obis_algo_order <- med_algo_order
-israel_algo_order <- med_algo_order
+# Full pipeline lists when SPATIAL_CV_EXTRA_MODELS=TRUE (see spatial_cv_models()).
+gbif_comparison_algos <- c("MAXNET", "RF", "GAM")
+pa_comparison_algos <- c("GLM", "MAXNET", "RF", "XGBOOST", "GAM")
+gbif_algo_order <- gbif_comparison_algos
+med_algo_order <- pa_comparison_algos
+obis_algo_order <- pa_comparison_algos
+israel_algo_order <- pa_comparison_algos
 
 order_algos <- function(have, template) {
   x <- template[template %in% have]
@@ -242,6 +245,32 @@ metric_cols <- function(algos, metrics) {
   out
 }
 
+model_comparison_block <- function(path, algos, primary_metric, secondary_metric) {
+  if (!length(algos) || !file.exists(path)) {
+    return(NULL)
+  }
+  d <- read.csv(path, stringsAsFactors = FALSE)
+  d$validation <- suppressWarnings(as.numeric(d$validation))
+  d <- d[!is.na(d$validation), ]
+  if (!nrow(d)) {
+    return(NULL)
+  }
+  rows <- lapply(algos, function(algo) {
+    pri <- d[d$algo == algo & d$metric.eval == primary_metric, "validation", drop = TRUE]
+    sec <- d[d$algo == algo & d$metric.eval == secondary_metric, "validation", drop = TRUE]
+    list(
+      algo = algo,
+      primary = if (length(pri)) round(mean(pri), 3) else NA_real_,
+      secondary = if (length(sec)) round(mean(sec), 3) else NA_real_
+    )
+  })
+  list(
+    primary_metric = primary_metric,
+    secondary_metric = secondary_metric,
+    rows = rows
+  )
+}
+
 gbif_cols <- metric_cols(gbif_algos, c("BOYCE", "ROC"))
 med_cols <- metric_cols(med_algos, c("TSS", "ROC"))
 obis_cols <- metric_cols(obis_algos, c("TSS", "ROC"))
@@ -279,6 +308,9 @@ sources <- list(
     kind = "PO",
     fold_map = "media/spatial_cv_folds_gbif.png",
     metrics = "BOYCE, ROC",
+    primary_metric = "BOYCE",
+    secondary_metric = "ROC",
+    comparison_algos = gbif_comparison_algos,
     default_algos = gbif_algos
   ),
   medits = list(
@@ -286,6 +318,9 @@ sources <- list(
     kind = "PA",
     fold_map = "media/spatial_cv_folds_medits.png",
     metrics = "TSS, ROC",
+    primary_metric = "TSS",
+    secondary_metric = "ROC",
+    comparison_algos = pa_comparison_algos,
     default_algos = med_algos
   ),
   obis = list(
@@ -293,6 +328,9 @@ sources <- list(
     kind = "PA (documented absences)",
     fold_map = "media/spatial_cv_folds_obis.png",
     metrics = "TSS, ROC",
+    primary_metric = "TSS",
+    secondary_metric = "ROC",
+    comparison_algos = pa_comparison_algos,
     default_algos = obis_algos
   ),
   israel_trawl_day = list(
@@ -300,6 +338,9 @@ sources <- list(
     kind = "PA (haul counts)",
     fold_map = "media/spatial_cv_folds_israel_trawl_day.png",
     metrics = "TSS, ROC",
+    primary_metric = "TSS",
+    secondary_metric = "ROC",
+    comparison_algos = pa_comparison_algos,
     default_algos = israel_day_algos
   ),
   israel_trawl_night = list(
@@ -307,6 +348,9 @@ sources <- list(
     kind = "PA (haul counts)",
     fold_map = "media/spatial_cv_folds_israel_trawl_night.png",
     metrics = "TSS, ROC",
+    primary_metric = "TSS",
+    secondary_metric = "ROC",
+    comparison_algos = pa_comparison_algos,
     default_algos = israel_night_algos
   )
 )
@@ -317,6 +361,7 @@ data_bundle <- list(
   sources = sources,
   counts = list(),
   validation = list(),
+  model_comparison = list(),
   variable_importance = list(),
   env_correlation = if (!is.null(env_cor)) {
     list(
@@ -329,6 +374,17 @@ data_bundle <- list(
   } else {
     NULL
   }
+)
+
+comparison_csv <- data.frame(
+  source = character(),
+  species = character(),
+  algo = character(),
+  primary_metric = character(),
+  mean_primary = numeric(),
+  secondary_metric = character(),
+  mean_secondary = numeric(),
+  stringsAsFactors = FALSE
 )
 
 for (sp in DATASET_SPECIES) {
@@ -352,9 +408,38 @@ for (sp in DATASET_SPECIES) {
     )
     key <- paste(src, sp, sep = "|")
     data_bundle$validation[[key]] <- fold_block(path, cols)
+    info <- sources[[src]]
+    cmp <- model_comparison_block(
+      path,
+      info$comparison_algos,
+      info$primary_metric,
+      info$secondary_metric
+    )
+    data_bundle$model_comparison[[key]] <- cmp
+    if (!is.null(cmp)) {
+      for (row in cmp$rows) {
+        comparison_csv <- rbind(
+          comparison_csv,
+          data.frame(
+            source = src,
+            species = sp,
+            algo = row$algo,
+            primary_metric = cmp$primary_metric,
+            mean_primary = row$primary,
+            secondary_metric = cmp$secondary_metric,
+            mean_secondary = row$secondary,
+            stringsAsFactors = FALSE
+          )
+        )
+      }
+    }
     data_bundle$variable_importance[[key]] <- vi_for(src, sp)
   }
 }
+
+cmp_csv_path <- file.path(reports_dir, "model_comparison_summary.csv")
+utils::write.csv(comparison_csv, cmp_csv_path, row.names = FALSE)
+message("Wrote ", cmp_csv_path, " (", nrow(comparison_csv), " rows)")
 
 json_data <- jsonlite::toJSON(data_bundle, auto_unbox = TRUE, null = "null", na = "null")
 
@@ -380,6 +465,7 @@ html_head <- '<!DOCTYPE html>
   th { background: #f0f0f0; text-align: center; font-weight: 600; }
   td:first-child, th:first-child { text-align: left; }
   tr.mean td { font-weight: 600; background: #f8f8f8; }
+  td.best { font-weight: 600; background: #e8f5e9; }
   figure { margin: 0.5rem 0; }
   figure img { max-width: 100%; height: auto; display: block; border: 1px solid #ccc; }
   figcaption { font-size: 8.5pt; color: #444; margin-top: 0.2rem; }
@@ -408,6 +494,9 @@ html_head <- '<!DOCTYPE html>
 <section id="panel-results" class="panel active">
   <h2>3. Validation (hold-out folds)</h2>
   <div id="validation-table"></div>
+  <h3>Model comparison (mean hold-out)</h3>
+  <p class="meta" id="model-cmp-blurb">Algorithms from the spatial CV pipeline (<code>SPATIAL_CV_EXTRA_MODELS</code>); em dash if not fitted or missing from per-fold CSV.</p>
+  <div id="model-comparison-table"></div>
 </section>
 <section id="panel-vi" class="panel active">
   <h2>4. Variable importance</h2>
@@ -539,6 +628,48 @@ function renderValidation() {
   html += "</table>";
   el.innerHTML = html;
 }
+function renderModelComparison() {
+  const src = selSource.value;
+  const sp = selSpecies.value;
+  const key = src + "|" + sp;
+  const block = DATA.model_comparison[key];
+  const el = document.getElementById("model-comparison-table");
+  const info = DATA.sources[src];
+  if (!sp || !block || !block.rows || !block.rows.length) {
+    el.innerHTML = \'<p class="meta">No model comparison for this dataset × species.</p>\';
+    return;
+  }
+  const pri = block.primary_metric;
+  const sec = block.secondary_metric;
+  let bestPri = -Infinity;
+  let bestSec = -Infinity;
+  block.rows.forEach(r => {
+    if (r.primary !== null && r.primary !== undefined && !Number.isNaN(r.primary) && r.primary > bestPri) {
+      bestPri = r.primary;
+    }
+    if (r.secondary !== null && r.secondary !== undefined && !Number.isNaN(r.secondary) && r.secondary > bestSec) {
+      bestSec = r.secondary;
+    }
+  });
+  const hasBestPri = bestPri > -Infinity;
+  const hasBestSec = bestSec > -Infinity;
+  let html = "<table><tr><th>Algorithm</th><th>" + pri + " (mean)</th><th>" + sec + " (mean)</th></tr>";
+  block.rows.forEach(r => {
+    html += "<tr><td>" + r.algo + "</td>";
+    const pv = r.primary;
+    const sv = r.secondary;
+    const priCls = hasBestPri && pv === bestPri ? \' class="best"\' : "";
+    const secCls = hasBestSec && sv === bestSec ? \' class="best"\' : "";
+    html += "<td" + priCls + ">" + (pv === null || pv === undefined || Number.isNaN(pv) ? "—" : Number(pv).toFixed(3)) + "</td>";
+    html += "<td" + secCls + ">" + (sv === null || sv === undefined || Number.isNaN(sv) ? "—" : Number(sv).toFixed(3)) + "</td>";
+    html += "</tr>";
+  });
+  html += "</table>";
+  el.innerHTML = html;
+  document.getElementById("model-cmp-blurb").textContent =
+    info.label + " · mean validation across k=5 folds · " +
+    pri + " + " + sec + " · pipeline: " + (info.comparison_algos || []).join(", ");
+}
 function renderEnvCor() {
   const panel = document.getElementById("panel-env-cor");
   if (!DATA.env_correlation) {
@@ -587,6 +718,7 @@ function refresh() {
   renderCounts();
   renderFoldMap();
   renderValidation();
+  renderModelComparison();
   renderVI();
   renderEnvCor();
 }
@@ -594,7 +726,7 @@ document.getElementById("meta-line").textContent =
   `Ten study species · Reports updated ${DATA.updated} · CMEMS + GEBCO env stack`;
 renderSourceOptions();
 selSource.addEventListener("change", refresh);
-selSpecies.addEventListener("change", () => { renderCounts(); renderValidation(); renderVI(); });
+selSpecies.addEventListener("change", () => { renderCounts(); renderValidation(); renderModelComparison(); renderVI(); });
 refresh();
 </script>
 </body>
@@ -662,6 +794,9 @@ dests <- c(
 for (d in dests) {
   file.copy(out_path, d, overwrite = TRUE)
   message("Copied HTML -> ", d)
+}
+if (file.exists(cmp_csv_path)) {
+  file.copy(cmp_csv_path, file.path(store_docs, basename(cmp_csv_path)), overwrite = TRUE)
 }
 for (d in c(file.path(dirname(PROJECT_ROOT), "media"), store_docs)) {
   md <- if (grepl("docs$", d)) file.path(d, "media") else d
