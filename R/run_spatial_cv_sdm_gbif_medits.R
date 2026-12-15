@@ -13,6 +13,10 @@
 #            (default both; all = gbif+medits+obis+israel_trawl_day+israel_trawl_night)
 #   species = comma-separated WoRMS names (default DATASET_SPECIES)
 #   smoke = 1  — smaller sample / one species for quick test
+#
+# Env:
+#   SPATIAL_CV_EXTRA_MODELS = TRUE | 1 | yes  — fit extended model sets (see spatial_cv_models())
+#   (unset or FALSE) — GLM+MAXNET (PA) or MAXNET only (GBIF PO)
 
 parse_spatial_cv_args <- function() {
   args <- commandArgs(trailingOnly = TRUE)
@@ -201,10 +205,12 @@ source("R/config.R")
 setwd(PROJECT_ROOT)
 
 env_extra <- Sys.getenv("SPATIAL_CV_EXTRA_MODELS", unset = "")
-if (nzchar(env_extra)) {
-  SPATIAL_CV_EXTRA_MODELS <- tolower(env_extra) %in% c("true", "1", "yes")
-  log_ts("SPATIAL_CV_EXTRA_MODELS from env:", SPATIAL_CV_EXTRA_MODELS)
+SPATIAL_CV_EXTRA_MODELS <- if (nzchar(env_extra)) {
+  tolower(env_extra) %in% c("true", "1", "yes")
+} else {
+  FALSE
 }
+log_ts("SPATIAL_CV_EXTRA_MODELS:", SPATIAL_CV_EXTRA_MODELS)
 
 if (isTRUE(cli$smoke)) {
   SPATIAL_CV_SMOKE <- TRUE
@@ -244,7 +250,7 @@ src <- tolower(cli$source)
 ok <- character(0)
 errs <- character(0)
 
-if (src %in% c("gbif", "both")) {
+if (src %in% c("gbif", "both", "all")) {
   for (sp in cli$species) {
     tryCatch(
       {
@@ -320,7 +326,7 @@ merged_medits <- NULL
 merged_obis <- NULL
 merged_israel_day <- NULL
 merged_israel_night <- NULL
-if (src %in% c("gbif", "both")) {
+if (src %in% c("gbif", "both", "all")) {
   merged_gbif <- spatial_cv_merge_species_reports("gbif", reports_dir = reports_dir)
 }
 if (src %in% c("medits", "both", "all")) {
