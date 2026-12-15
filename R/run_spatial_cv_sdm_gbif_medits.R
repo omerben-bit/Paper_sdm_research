@@ -8,7 +8,9 @@
 #   Rscript R/run_spatial_cv_sdm_gbif_medits.R source=both smoke=1
 #
 # Args (key=value, optional):
-#   source = gbif | medits | obis | both | all  (default both; all = gbif+medits+obis)
+#   source = gbif | medits | obis | israel_trawl_day | israel_trawl_night |
+#            israel_trawl | both | all
+#            (default both; all = gbif+medits+obis+israel_trawl_day+israel_trawl_night)
 #   species = comma-separated WoRMS names (default DATASET_SPECIES)
 #   smoke = 1  — smaller sample / one species for quick test
 
@@ -111,6 +113,56 @@ run_one_obis <- function(species, env) {
   )
 }
 
+run_one_israel_trawl <- function(species, env, source) {
+  sp_name <- gsub(" ", ".", species)
+  log_ts("Israel trawl PA SDM start:", source, species)
+
+  pa <- tryCatch(
+    build_israel_trawl_pa_table(species, source = source),
+    error = function(e) {
+      log_ts("Skip", source, species, "—", conditionMessage(e))
+      NULL
+    }
+  )
+  if (is.null(pa) || sum(pa$presence == 1L) < MIN_RECORDS) {
+    if (!is.null(pa)) {
+      log_ts(
+        "Skip", source, species, "— presences=", sum(pa$presence == 1L),
+        " (MIN_RECORDS=", MIN_RECORDS, ")"
+      )
+    }
+    return(invisible(NULL))
+  }
+
+  model_dir <- file.path(OUT_MODELS, sp_name, paste0("spatial_cv_", source))
+  blocks_gj <- switch(
+    source,
+    israel_trawl_day = file.path(PROJECT_ROOT, "data/processed/spatial_cv_blocks_israel_trawl_day.geojson"),
+    israel_trawl_night = file.path(PROJECT_ROOT, "data/processed/spatial_cv_blocks_israel_trawl_night.geojson")
+  )
+  SDM_PRESENCE_ONLY <- FALSE
+  tryCatch(
+    with_biomod_workdir(model_dir, {
+      bm <- biomod2_format_pa_data(pa, env, sp_name, filter.raster = FALSE)
+      bm.mod <- biomod2_run_spatial_cv(
+        bm,
+        pa,
+        modeling.id = paste0("spatial_cv_", source),
+        presence_only = FALSE,
+        blocks_geojson = blocks_gj
+      )
+      spatial_cv_write_reports(
+        bm.mod, source, species, sp_name,
+        reports_dir = file.path(PROJECT_ROOT, "outputs/reports")
+      )
+      invisible(bm.mod)
+    }),
+    error = function(e) {
+      log_ts("Israel trawl modeling skip", source, species, "—", conditionMessage(e))
+    }
+  )
+}
+
 run_one_medits <- function(species, env) {
   sp_name <- gsub(" ", ".", species)
   log_ts("MEDITS PA SDM start:", species)
@@ -174,6 +226,7 @@ source("R/biomod2_v4_helpers.R")
 source("R/biomod2_v4_helpers_spatial.R")
 source("R/medits_pa_builder.R")
 source("R/obis_pa_builder.R")
+source("R/israel_trawl_pa_builder.R")
 
 ENV_SOURCE <- "copernicus"
 SDM_USE_OCCURRENCE_DEPTH <- FALSE
@@ -235,10 +288,37 @@ if (src %in% c("obis", "all")) {
   }
 }
 
+israel_sources <- ISRAEL_TRAWL_SOURCES
+if (src == "israel_trawl") {
+  israel_sources <- ISRAEL_TRAWL_SOURCES
+} else if (src %in% ISRAEL_TRAWL_SOURCES) {
+  israel_sources <- src
+} else if (!src %in% c("all")) {
+  israel_sources <- character(0)
+}
+if (length(israel_sources)) {
+  for (it_src in israel_sources) {
+    for (sp in cli$species) {
+      tryCatch(
+        {
+          run_one_israel_trawl(sp, env, it_src)
+          ok <<- c(ok, paste0(it_src, ":", sp))
+        },
+        error = function(e) {
+          errs <<- c(errs, paste0(it_src, ":", sp, ": ", conditionMessage(e)))
+          log_ts("ERROR", it_src, sp, ":", conditionMessage(e))
+        }
+      )
+    }
+  }
+}
+
 reports_dir <- file.path(PROJECT_ROOT, "outputs/reports")
 merged_gbif <- NULL
 merged_medits <- NULL
 merged_obis <- NULL
+merged_israel_day <- NULL
+merged_israel_night <- NULL
 if (src %in% c("gbif", "both")) {
   merged_gbif <- spatial_cv_merge_species_reports("gbif", reports_dir = reports_dir)
 }
@@ -247,6 +327,29 @@ if (src %in% c("medits", "both", "all")) {
 }
 if (src %in% c("obis", "all")) {
   merged_obis <- spatial_cv_merge_species_reports("obis", reports_dir = reports_dir)
+}
+if (src %in% c("israel_trawl_day", "israel_trawl", "all")) {
+  merged_israel_day <- spatial_cv_merge_species_reports(
+    "israel_trawl_day", reports_dir = reports_dir
+  )
+}
+if (src %in% c("israel_trawl_night", "israel_trawl", "all")) {
+  merged_israel_night <- spatial_cv_merge_species_reports(
+    "israel_trawl_night", reports_dir = reports_dir
+  )
+}
+
+count_rows <- list()
+for (sp in cli$species) {
+  count_rows <- c(count_rows, israel_trawl_counts_json(sp, reports_dir = reports_dir))
+}
+if (length(count_rows)) {
+  if (!requireNamespace("jsonlite", quietly = TRUE)) {
+    utils::install.packages("jsonlite", repos = "https://cloud.r-project.org")
+  }
+  counts_path <- file.path(reports_dir, "israel_trawl_spatial_cv_counts.json")
+  jsonlite::write_json(count_rows, counts_path, auto_unbox = TRUE, pretty = TRUE)
+  log_ts("Wrote counts", counts_path)
 }
 
 spatial_cv_export_all_variable_importance(cli$species, reports_dir = reports_dir)

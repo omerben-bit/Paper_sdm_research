@@ -12,6 +12,7 @@ suppressPackageStartupMessages({
 source("R/biomod2_v4_helpers_spatial.R")
 source("R/medits_pa_builder.R")
 source("R/obis_pa_builder.R")
+source("R/israel_trawl_pa_builder.R")
 
 reports_dir <- "outputs/reports"
 media_dir <- file.path(reports_dir, "media")
@@ -63,6 +64,41 @@ medits_counts <- function(sp) {
   )
 }
 
+israel_trawl_counts <- function(sp, source) {
+  pa <- tryCatch(
+    build_israel_trawl_pa_table(sp, source = source, assign_folds = TRUE),
+    error = function(e) NULL
+  )
+  if (is.null(pa) || !nrow(pa)) {
+    reason <- tryCatch(
+      build_israel_trawl_pa_table(sp, source = source, assign_folds = FALSE),
+      error = function(e) conditionMessage(e)
+    )
+    skip <- if (is.data.frame(reason)) {
+      np <- sum(reason$presence == 1L)
+      if (np < MIN_RECORDS) {
+        paste0("presences=", np, " < MIN_RECORDS=", MIN_RECORDS)
+      } else {
+        "Missing folds / coordinates"
+      }
+    } else {
+      as.character(reason)
+    }
+    return(list(available = FALSE, skip_reason = skip))
+  }
+  list(
+    available = sum(pa$presence == 1L) >= MIN_RECORDS,
+    presences = sum(pa$presence == 1L),
+    absences = sum(pa$presence == 0L),
+    total = nrow(pa),
+    skip_reason = if (sum(pa$presence == 1L) < MIN_RECORDS) {
+      paste0("presences=", sum(pa$presence == 1L), " < MIN_RECORDS=", MIN_RECORDS)
+    } else {
+      NA_character_
+    }
+  )
+}
+
 obis_counts <- function(sp) {
   path <- file.path(RAW_OBIS_DIR, paste0(gsub(" ", "_", sp), "_pa.parquet"))
   if (!file.exists(project_path(path))) {
@@ -93,10 +129,13 @@ detect_algos <- function(source) {
 gbif_algos <- detect_algos("gbif")
 med_algos <- detect_algos("medits")
 obis_algos <- detect_algos("obis")
+israel_day_algos <- detect_algos("israel_trawl_day")
+israel_night_algos <- detect_algos("israel_trawl_night")
 
 gbif_algo_order <- c("MAXNET", "RF", "GAM", "GLM")
 med_algo_order <- c("GLM", "MAXNET", "RF", "XGBOOST", "GAM")
 obis_algo_order <- med_algo_order
+israel_algo_order <- med_algo_order
 
 order_algos <- function(have, template) {
   x <- template[template %in% have]
@@ -106,6 +145,8 @@ order_algos <- function(have, template) {
 gbif_algos <- order_algos(gbif_algos, gbif_algo_order)
 med_algos <- order_algos(med_algos, med_algo_order)
 obis_algos <- order_algos(obis_algos, obis_algo_order)
+israel_day_algos <- order_algos(israel_day_algos, israel_algo_order)
+israel_night_algos <- order_algos(israel_night_algos, israel_algo_order)
 
 fold_block <- function(path, cols) {
   if (!file.exists(path)) return(NULL)
@@ -148,6 +189,8 @@ metric_cols <- function(algos, metrics) {
 gbif_cols <- metric_cols(gbif_algos, c("BOYCE", "ROC"))
 med_cols <- metric_cols(med_algos, c("TSS", "ROC"))
 obis_cols <- metric_cols(obis_algos, c("TSS", "ROC"))
+israel_day_cols <- metric_cols(israel_day_algos, c("TSS", "ROC"))
+israel_night_cols <- metric_cols(israel_night_algos, c("TSS", "ROC"))
 
 vi_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
 vi <- if (file.exists(vi_path)) read.csv(vi_path, stringsAsFactors = FALSE) else data.frame()
@@ -195,6 +238,20 @@ sources <- list(
     fold_map = "media/spatial_cv_folds_obis.png",
     metrics = "TSS, ROC",
     default_algos = obis_algos
+  ),
+  israel_trawl_day = list(
+    label = unname(ISRAEL_TRAWL_SOURCE_LABELS[["israel_trawl_day"]]),
+    kind = "PA (haul counts)",
+    fold_map = "media/spatial_cv_folds_israel_trawl_day.png",
+    metrics = "TSS, ROC",
+    default_algos = israel_day_algos
+  ),
+  israel_trawl_night = list(
+    label = unname(ISRAEL_TRAWL_SOURCE_LABELS[["israel_trawl_night"]]),
+    kind = "PA (haul counts)",
+    fold_map = "media/spatial_cv_folds_israel_trawl_night.png",
+    metrics = "TSS, ROC",
+    default_algos = israel_night_algos
   )
 )
 
@@ -212,7 +269,9 @@ for (sp in DATASET_SPECIES) {
   data_bundle$counts[[sp]] <- list(
     gbif = gbif_counts(sp),
     medits = medits_counts(sp),
-    obis = obis_counts(sp)
+    obis = obis_counts(sp),
+    israel_trawl_day = israel_trawl_counts(sp, "israel_trawl_day"),
+    israel_trawl_night = israel_trawl_counts(sp, "israel_trawl_night")
   )
   for (src in names(sources)) {
     path <- file.path(reports_dir, sprintf("spatial_cv_%s_%s_per_fold.csv", src, sid))
@@ -220,7 +279,9 @@ for (sp in DATASET_SPECIES) {
       src,
       gbif = gbif_cols,
       medits = med_cols,
-      obis = obis_cols
+      obis = obis_cols,
+      israel_trawl_day = israel_day_cols,
+      israel_trawl_night = israel_night_cols
     )
     key <- paste(src, sp, sep = "|")
     data_bundle$validation[[key]] <- fold_block(path, cols)
@@ -292,6 +353,7 @@ html_head <- '<!DOCTYPE html>
     <li><strong>GBIF</strong> — presence-only; pseudo-background from env raster (not confirmed absences).</li>
     <li><strong>MEDITS</strong> — haul-level PA (species caught vs demersal hauls without species).</li>
     <li><strong>OBIS</strong> — PA only; absences from OBIS <code>absence: true</code> rows (<code>robis</code> / API <code>absence=include</code>); no PO fallback.</li>
+    <li><strong>Israel trawl (TAU/IOLR)</strong> — haul-level PA from wide count matrices (<code>data/raw/israel_trawl/</code>); day vs night tows; absences = species not caught on sampled hauls with coordinates.</li>
     <li><strong>Predictors:</strong> seven layers on <code>data/env/sdm_env_stack.tif</code> (CMEMS + GEBCO).</li>
   </ul>
 </section>
@@ -310,7 +372,7 @@ function fmt(n) {
 function speciesOptionsForSource(src) {
   return DATA.species.filter(sp => {
     const c = DATA.counts[sp.name][src];
-    return c && (c.available === true || c.obis_cv_ok === true || (c.raw_presences && c.raw_presences > 0));
+    return c && (c.available === true || c.obis_cv_ok === true || (c.raw_presences && c.raw_presences > 0) || (c.presences && c.presences > 0));
   });
 }
 function renderSourceOptions() {
@@ -356,10 +418,11 @@ function renderCounts() {
   if (src === "gbif") {
     html += `<tr><td>Modeled presences (folded)</td><td>${fmt(c.presences)}</td></tr>`;
     html += `<tr><td>Pseudo-background</td><td>${fmt(c.pseudo_bg)}</td></tr>`;
-  } else if (src === "medits") {
+  } else if (src === "medits" || src === "israel_trawl_day" || src === "israel_trawl_night") {
     html += `<tr><td>Presences</td><td>${fmt(c.presences)}</td></tr>`;
     html += `<tr><td>Absences</td><td>${fmt(c.absences)}</td></tr>`;
     html += `<tr><td>Total PA</td><td>${fmt(c.total)}</td></tr>`;
+    if (c.skip_reason) html += `<tr><td>CV status</td><td>${c.skip_reason}</td></tr>`;
   } else {
     html += `<tr><td>Raw OBIS presences</td><td>${fmt(c.raw_presences)}</td></tr>`;
     html += `<tr><td>Raw OBIS absences</td><td>${fmt(c.raw_absences)}</td></tr>`;
@@ -476,7 +539,10 @@ copy_media <- function(src_name) {
   }
   invisible(TRUE)
 }
-for (png in c("spatial_cv_folds_gbif.png", "spatial_cv_folds_medits.png", "spatial_cv_folds_obis.png")) {
+for (png in c(
+  "spatial_cv_folds_gbif.png", "spatial_cv_folds_medits.png", "spatial_cv_folds_obis.png",
+  "spatial_cv_folds_israel_trawl_day.png", "spatial_cv_folds_israel_trawl_night.png"
+)) {
   copy_media(png)
 }
 

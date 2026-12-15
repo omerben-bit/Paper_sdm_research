@@ -82,6 +82,13 @@ def gbif_parquet_path(species: str) -> Path | None:
 
 MEDITS_PATH = PROJECT_ROOT / "data/processed/medits_sdm_3species.csv"
 OBIS_PA_GLOB = "data/raw/obis/*_pa.parquet"
+ISRAEL_TRAWL_DIR = PROJECT_ROOT / "data/raw/israel_trawl"
+ISRAEL_TRAWL_COORDS = ISRAEL_TRAWL_DIR / "israel_trawl_haul_coordinates.csv"
+ISRAEL_TRAWL_WIDE = {
+    "israel_trawl_day": ISRAEL_TRAWL_DIR / "tau_iolr_cm_day.csv",
+    "israel_trawl_night": ISRAEL_TRAWL_DIR / "tau_iolr_cm_night.csv",
+}
+ISRAEL_EEZ = dict(xmin=32, xmax=36.5, ymin=31.2, ymax=34.9)
 
 
 def obis_pa_paths() -> dict[str, Path]:
@@ -227,6 +234,48 @@ def load_medits_all() -> pd.DataFrame:
     med = med.loc[med["scientificName"].isin(SPECIES)].copy()
     med = clip_bbox(med, "decimalLongitude", "decimalLatitude")
     return med[["scientificName", "decimalLongitude", "decimalLatitude"]]
+
+
+def load_israel_trawl_presences(source_key: str) -> pd.DataFrame:
+    wide_path = ISRAEL_TRAWL_WIDE[source_key]
+    if not wide_path.exists():
+        raise FileNotFoundError(f"Missing {wide_path}")
+    if not ISRAEL_TRAWL_COORDS.exists():
+        raise FileNotFoundError(
+            f"Missing {ISRAEL_TRAWL_COORDS}. Run scripts/build_israel_trawl_haul_meta.py"
+        )
+    wide = pd.read_csv(wide_path)
+    meta = pd.read_csv(ISRAEL_TRAWL_COORDS)
+    meta = meta[
+        (meta["source"] == source_key)
+        & meta["in_study_bbox"].astype(bool)
+        & meta["decimalLatitude"].notna()
+    ]
+    parts: list[pd.DataFrame] = []
+    for species in SPECIES:
+        if species not in wide.columns:
+            continue
+        merged = wide.merge(
+            meta[["sample_id", "decimalLatitude", "decimalLongitude"]],
+            on="sample_id",
+            how="inner",
+        )
+        sub = merged[merged[species].fillna(0).astype(float) > 0].copy()
+        if sub.empty:
+            continue
+        sub["scientificName"] = species
+        parts.append(
+            sub[["scientificName", "decimalLatitude", "decimalLongitude"]]
+        )
+    if not parts:
+        raise RuntimeError(f"No presence points for {source_key}")
+    out = pd.concat(parts, ignore_index=True)
+    out = clip_bbox(out, "decimalLongitude", "decimalLatitude")
+    m = (
+        out["decimalLongitude"].between(ISRAEL_EEZ["xmin"], ISRAEL_EEZ["xmax"])
+        & out["decimalLatitude"].between(ISRAEL_EEZ["ymin"], ISRAEL_EEZ["ymax"])
+    )
+    return out.loc[m].copy()
 
 
 def load_obis_presence_all() -> pd.DataFrame:
@@ -552,6 +601,25 @@ def main() -> None:
             int((obis_points["fold_id"] == i).sum()) for i in range(1, K_FOLDS + 1)
         ]
 
+    israel_day_points = None
+    israel_night_points = None
+    if ISRAEL_TRAWL_WIDE["israel_trawl_day"].exists():
+        israel_day_points, _ = process_source(
+            load_israel_trawl_presences("israel_trawl_day"),
+            "Israel trawl (day)",
+            PROCESSED / "spatial_cv_folds_israel_trawl_day.csv",
+            PROCESSED / "spatial_cv_blocks_israel_trawl_day.geojson",
+            STORE_MEDIA / "spatial_cv_folds_israel_trawl_day.png",
+        )
+    if ISRAEL_TRAWL_WIDE["israel_trawl_night"].exists():
+        israel_night_points, _ = process_source(
+            load_israel_trawl_presences("israel_trawl_night"),
+            "Israel trawl (night)",
+            PROCESSED / "spatial_cv_folds_israel_trawl_night.csv",
+            PROCESSED / "spatial_cv_blocks_israel_trawl_night.geojson",
+            STORE_MEDIA / "spatial_cv_folds_israel_trawl_night.png",
+        )
+
     gbif_loads = [
         int((gbif_points["fold_id"] == i).sum()) for i in range(1, K_FOLDS + 1)
     ]
@@ -565,6 +633,20 @@ def main() -> None:
     ]
     if obis_points is not None and obis_folds is not None:
         count_parts.append(per_species_fold_table(obis_points, "OBIS", len(obis_folds)))
+    if israel_day_points is not None:
+        count_parts.append(
+            per_species_fold_table(
+                israel_day_points, "Israel trawl day", len(israel_day_points["fold_id"].unique())
+            )
+        )
+    if israel_night_points is not None:
+        count_parts.append(
+            per_species_fold_table(
+                israel_night_points,
+                "Israel trawl night",
+                len(israel_night_points["fold_id"].unique()),
+            )
+        )
     counts = pd.concat(count_parts, ignore_index=True)
 
     counts.to_csv(STORE_DOCS / "spatial-fold-counts.csv", index=False)

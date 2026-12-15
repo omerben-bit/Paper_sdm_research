@@ -203,14 +203,14 @@ biomod2_format_po_data <- function(
   list(bm.format = bm, calib_pts = comb)
 }
 
-biomod2_format_pa_data <- function(pa, env, sp_name) {
+biomod2_format_pa_data <- function(pa, env, sp_name, filter.raster = TRUE) {
   env <- sdm_filter_expl_var(env)
   biomod2::BIOMOD_FormatingData(
     resp.var = as.integer(pa$presence),
     expl.var = env,
     resp.xy = pa[, c("x", "y")],
     resp.name = sp_name,
-    filter.raster = TRUE
+    filter.raster = filter.raster
   )
 }
 
@@ -291,7 +291,8 @@ spatial_cv_user_table <- function(
 }
 
 spatial_cv_metric_set <- function(presence_only) {
-  if (isTRUE(presence_only)) c("BOYCE", "ROC") else c("TSS", "ROC")
+  # biomod2 4.3+ uses AUCroc (not ROC) for binary metrics
+  if (isTRUE(presence_only)) c("BOYCE", "AUCroc") else c("TSS", "AUCroc")
 }
 
 spatial_cv_algo_package_available <- function(algo) {
@@ -379,6 +380,10 @@ spatial_cv_eval_to_long <- function(bm.mod, source, species, sp_name) {
   )
   if (is.null(ev) || !nrow(ev)) {
     return(data.frame())
+  }
+  mcol <- intersect("metric.eval", names(ev))
+  if (length(mcol)) {
+    ev$metric.eval <- sub("^AUCroc$", "ROC", ev$metric.eval)
   }
   ev$source <- source
   ev$species <- species

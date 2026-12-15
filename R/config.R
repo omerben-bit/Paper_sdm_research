@@ -51,6 +51,18 @@ RAW_OBIS_DIR <- "data/raw/obis"
 OBIS_LIMIT_TO_STUDY_BBOX <- TRUE
 OBIS_MIN_ABSENCES <- 25L # skip species below this; no PO fallback
 
+# Israel trawl (TAU / IOLR wide matrices — haul PA, day vs night)
+ISRAEL_TRAWL_DAY_CSV <- "data/raw/israel_trawl/tau_iolr_cm_day.csv"
+ISRAEL_TRAWL_NIGHT_CSV <- "data/raw/israel_trawl/tau_iolr_cm_night.csv"
+ISRAEL_TRAWL_HAUL_COORDS <- "data/raw/israel_trawl/israel_trawl_haul_coordinates.csv"
+ISRAEL_TRAWL_SOURCES <- c("israel_trawl_day", "israel_trawl_night")
+ISRAEL_TRAWL_SOURCE_LABELS <- c(
+  israel_trawl_day = "Israel trawl — TAU/IOLR (day)",
+  israel_trawl_night = "Israel trawl — TAU/IOLR (night)"
+)
+ISRAEL_TRAWL_LIMIT_BBOX <- TRUE
+ISRAEL_TRAWL_BBOX <- list(xmin = 32, xmax = 36.5, ymin = 31.2, ymax = 34.9)
+
 # Mediterranean extent (lon/lat); set NULL for global
 STUDY_BBOX <- list(
   xmin = -6, xmax = 37,

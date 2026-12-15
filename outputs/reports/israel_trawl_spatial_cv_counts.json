@@ -1,0 +1,171 @@
+[
+  {
+    "source": "israel_trawl_day",
+    "species": "Boops boops",
+    "available": true,
+    "presences": 44,
+    "absences": 17,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Boops boops",
+    "available": true,
+    "presences": 48,
+    "absences": 8,
+    "total": 56
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sparus aurata",
+    "available": false,
+    "presences": 11,
+    "absences": 50,
+    "total": 61,
+    "skip_reason": "presences=11 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sparus aurata",
+    "available": false,
+    "presences": 12,
+    "absences": 44,
+    "total": 56,
+    "skip_reason": "presences=12 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Mullus surmuletus",
+    "available": false,
+    "presences": 12,
+    "absences": 49,
+    "total": 61,
+    "skip_reason": "presences=12 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Mullus surmuletus",
+    "available": false,
+    "presences": 16,
+    "absences": 40,
+    "total": 56,
+    "skip_reason": "presences=16 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pagrus pagrus",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pagrus pagrus",
+    "available": false,
+    "presences": 4,
+    "absences": 52,
+    "total": 56,
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplodus sargus",
+    "available": false,
+    "presences": 4,
+    "absences": 57,
+    "total": 61,
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplodus sargus",
+    "available": false,
+    "presences": 4,
+    "absences": 52,
+    "total": 56,
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Engraulis encrasicolus",
+    "available": false,
+    "presences": 17,
+    "absences": 44,
+    "total": 61,
+    "skip_reason": "presences=17 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Engraulis encrasicolus",
+    "available": false,
+    "presences": 20,
+    "absences": 36,
+    "total": 56,
+    "skip_reason": "presences=20 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sardina pilchardus",
+    "available": false,
+    "presences": 11,
+    "absences": 50,
+    "total": 61,
+    "skip_reason": "presences=11 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sardina pilchardus",
+    "available": false,
+    "presences": 4,
+    "absences": 52,
+    "total": 56,
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sardinella aurita",
+    "available": true,
+    "presences": 45,
+    "absences": 16,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sardinella aurita",
+    "available": false,
+    "presences": 14,
+    "absences": 42,
+    "total": 56,
+    "skip_reason": "presences=14 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Micromesistius poutassou",
+    "skip_reason": "Species column not in wide matrix: Micromesistius poutassou",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Micromesistius poutassou",
+    "skip_reason": "Species column not in wide matrix: Micromesistius poutassou",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachurus mediterraneus",
+    "available": true,
+    "presences": 39,
+    "absences": 22,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachurus mediterraneus",
+    "available": true,
+    "presences": 35,
+    "absences": 21,
+    "total": 56
+  }
+]
