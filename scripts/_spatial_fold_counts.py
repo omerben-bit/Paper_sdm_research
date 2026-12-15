@@ -1,6 +1,6 @@
 """Permanent k=5 spatial-block CV division for Mediterranean SDM (EPSG:3035).
 
-One fixed block→fold assignment per data source (GBIF, MEDITS); all species in
+One fixed block→fold assignment per data source (GBIF, MEDITS, OBIS PA); all species in
 a source share the same fold polygon for a given block. Points inherit fold_id
 from their block. Greedy load balancing on total presences per block per source.
 
@@ -9,11 +9,13 @@ Outputs (repo):
   data/processed/spatial_cv_folds_medits.csv
   data/processed/spatial_cv_blocks_gbif.geojson
   data/processed/spatial_cv_blocks_medits.geojson
+  data/processed/spatial_cv_folds_obis.csv
+  data/processed/spatial_cv_blocks_obis.geojson
 
 Outputs (project store docs/ + media/):
   spatial-fold-counts.csv, spatial-fold-counts.md (per-species counts)
   spatial-cv-division.md
-  spatial_cv_folds_gbif.png, spatial_cv_folds_medits.png
+  spatial_cv_folds_gbif.png, spatial_cv_folds_medits.png, spatial_cv_folds_obis.png
 """
 from __future__ import annotations
 
@@ -42,20 +44,55 @@ K_FOLDS = 5
 CRS_WGS84 = "EPSG:4326"
 CRS_METRIC = "EPSG:3035"
 
-SPECIES = [
-    "Boops boops",
-    "Sparus aurata",
-    "Mullus surmuletus",
-]
+def dataset_species_from_config() -> list[str]:
+    import re
 
-GBIF_FILES = {
-    "Boops boops": PROJECT_ROOT / "data/raw/gbif/Boops_boops.parquet",
-    "Sparus aurata": PROJECT_ROOT / "data/raw/gbif/Sparus_aurata.parquet",
-    "Mullus surmuletus": PROJECT_ROOT
-    / "data/raw/gbif/Mullus_surmuletus_partial.parquet",
-}
+    text = (PROJECT_ROOT / "R" / "config.R").read_text(encoding="utf-8")
+
+    def names_in_block(var: str) -> list[str]:
+        m = re.search(rf"{var}\s*<-\s*c\((.*?)\)", text, re.DOTALL)
+        if not m:
+            return []
+        return re.findall(r'"([^"]+)"', m.group(1))
+
+    dem = names_in_block("DATASET_SPECIES_DEMERSAL")
+    pel = names_in_block("DATASET_SPECIES_PELAGIC")
+    if dem or pel:
+        return dem + pel
+    m = re.search(r"DATASET_SPECIES\s*<-\s*c\((.*?)\)", text, re.DOTALL)
+    if m:
+        names = re.findall(r'"([^"]+)"', m.group(1))
+        if names:
+            return names
+    raise RuntimeError("Could not parse study species from R/config.R")
+
+
+SPECIES = dataset_species_from_config()
+
+def gbif_parquet_path(species: str) -> Path | None:
+    slug = species.replace(" ", "_")
+    candidates = [
+        PROJECT_ROOT / "data/raw/gbif" / f"{slug}.parquet",
+        PROJECT_ROOT / "data/raw/gbif" / f"{slug}_partial.parquet",
+    ]
+    for p in candidates:
+        if p.exists():
+            return p
+    return None
 
 MEDITS_PATH = PROJECT_ROOT / "data/processed/medits_sdm_3species.csv"
+OBIS_PA_GLOB = "data/raw/obis/*_pa.parquet"
+
+
+def obis_pa_paths() -> dict[str, Path]:
+    out: dict[str, Path] = {}
+    for species in SPECIES:
+        slug = species.replace(" ", "_")
+        p = PROJECT_ROOT / "data/raw/obis" / f"{slug}_pa.parquet"
+        if p.exists():
+            out[species] = p
+    return out
+
 
 TRANSFORMER_TO_METRIC = pyproj.Transformer.from_crs(
     CRS_WGS84, CRS_METRIC, always_xy=True
@@ -129,6 +166,7 @@ def reproject_polygon(poly: Polygon) -> Polygon:
 def blocks_to_geojson(
     block_to_fold: dict[str, int], use_wgs84: bool = True
 ) -> dict:
+    crs_name = CRS_WGS84 if use_wgs84 else CRS_METRIC
     features = []
     for block_id, fold_id in sorted(block_to_fold.items()):
         poly = block_polygon_metric(block_id)
@@ -163,7 +201,10 @@ def write_geojson(path: Path, fc: dict) -> None:
 def load_gbif_all() -> pd.DataFrame:
     parts = []
     for species in SPECIES:
-        path = GBIF_FILES[species]
+        path = gbif_parquet_path(species)
+        if path is None:
+            print(f"  GBIF skip (no parquet): {species}")
+            continue
         df = pd.read_parquet(path)
         df = df.dropna(subset=["decimalLongitude", "decimalLatitude"])
         df = clip_bbox(df, "decimalLongitude", "decimalLatitude")
@@ -176,10 +217,55 @@ def load_gbif_all() -> pd.DataFrame:
 
 
 def load_medits_all() -> pd.DataFrame:
+    if not MEDITS_PATH.exists():
+        raise FileNotFoundError(
+            f"Missing {MEDITS_PATH}. Run Rscript R/_build_medits_sdm_3species.R first."
+        )
     med = pd.read_csv(MEDITS_PATH)
+    if "presence" in med.columns:
+        med = med.loc[med["presence"] == 1]
     med = med.loc[med["scientificName"].isin(SPECIES)].copy()
     med = clip_bbox(med, "decimalLongitude", "decimalLatitude")
     return med[["scientificName", "decimalLongitude", "decimalLatitude"]]
+
+
+def load_obis_presence_all() -> pd.DataFrame:
+    """Presence coordinates only (fold assignment; absences inherit folds via blocks)."""
+    paths = obis_pa_paths()
+    if not paths:
+        raise FileNotFoundError(
+            f"No OBIS PA parquet under {PROJECT_ROOT / 'data/raw/obis'}. "
+            "Run scripts/fetch_obis_med_3species.py first."
+        )
+    parts = []
+    for species, path in paths.items():
+        df = pd.read_parquet(path)
+        df = df.loc[df["presence"] == 1].dropna(
+            subset=["decimalLongitude", "decimalLatitude"]
+        )
+        df = clip_bbox(df, "decimalLongitude", "decimalLatitude")
+        df = df.copy()
+        df["scientificName"] = species
+        parts.append(
+            df[["scientificName", "decimalLongitude", "decimalLatitude"]]
+        )
+    return pd.concat(parts, ignore_index=True)
+
+
+def load_obis_pa_map_points() -> pd.DataFrame:
+    """All PA rows for fold map scatter (pres + abs)."""
+    paths = obis_pa_paths()
+    parts = []
+    for species, path in paths.items():
+        df = pd.read_parquet(path)
+        df = df.dropna(subset=["decimalLongitude", "decimalLatitude"])
+        df = clip_bbox(df, "decimalLongitude", "decimalLatitude")
+        df = df.copy()
+        df["scientificName"] = species
+        parts.append(
+            df[["scientificName", "decimalLongitude", "decimalLatitude"]]
+        )
+    return pd.concat(parts, ignore_index=True)
 
 
 def apply_fold_assignment(
@@ -247,7 +333,7 @@ def write_markdown_counts(df: pd.DataFrame, path: Path) -> None:
         "",
         f"**Block width:** {BLOCK_WIDTH_M / 1000:.0f} km square cells in {CRS_METRIC}.",
         "",
-        "**Method:** One **shared** block→fold assignment per data source (GBIF, MEDITS). "
+        "**Method:** One **shared** block→fold assignment per data source (GBIF, MEDITS, OBIS PA presences). "
         "Blocks allocated to **k=5** folds with greedy load balancing on **total** "
         "presences per block summed across all three species in that source. Points "
         "inherit `fold_id` from their block.",
@@ -273,6 +359,8 @@ def write_division_doc(
     medits_blocks: int,
     gbif_loads: list[int],
     medits_loads: list[int],
+    obis_blocks: int | None = None,
+    obis_loads: list[int] | None = None,
 ) -> None:
     rel = lambda p: p.relative_to(PROJECT_ROOT).as_posix()
     lines = [
@@ -282,7 +370,7 @@ def write_division_doc(
         "",
         "- Mediterranean bbox: lon −6–37°, lat 30–46°.",
         f"- Grid: {BLOCK_WIDTH_M / 1000:.0f} km squares in **{CRS_METRIC}** (metric floor on x/y).",
-        "- **One** block→fold map per source; all species share folds within GBIF and within MEDITS.",
+        "- **One** block→fold map per source; species share folds within GBIF, MEDITS, and OBIS PA.",
         "- Assignment: greedy balancing on total presence count per block (all species pooled per source).",
         "",
         "## Repo artifacts",
@@ -293,6 +381,16 @@ def write_division_doc(
         f"`{rel(PROCESSED / 'spatial_cv_blocks_gbif.geojson')}` |",
         f"| MEDITS | `{rel(PROCESSED / 'spatial_cv_folds_medits.csv')}` | "
         f"`{rel(PROCESSED / 'spatial_cv_blocks_medits.geojson')}` |",
+    ]
+    if obis_blocks is not None:
+        lines.extend(
+            [
+                f"| OBIS PA | `{rel(PROCESSED / 'spatial_cv_folds_obis.csv')}` | "
+                f"`{rel(PROCESSED / 'spatial_cv_blocks_obis.geojson')}` |",
+            ]
+        )
+    lines.extend(
+        [
         "",
         "Point CSV columns: `scientificName`, `decimalLongitude`, `decimalLatitude`, "
         "`block_id`, `fold_id` (1–5).",
@@ -303,6 +401,14 @@ def write_division_doc(
         "",
         f"- GBIF: {gbif_blocks} blocks, fold totals {gbif_loads} (N={sum(gbif_loads)}).",
         f"- MEDITS: {medits_blocks} blocks, fold totals {medits_loads} (N={sum(medits_loads)}).",
+    ])
+    if obis_loads is not None and obis_blocks is not None:
+        lines.append(
+            f"- OBIS PA (presence coords): {obis_blocks} blocks, fold totals {obis_loads} "
+            f"(N={sum(obis_loads)}). True-absence rows inherit `fold_id` via block polygons."
+        )
+    lines.extend(
+        [
         "",
         "## Re-run",
         "",
@@ -311,7 +417,8 @@ def write_division_doc(
         "```",
         "",
         "Refreshes repo `data/processed/spatial_cv_*` and project store docs/maps.",
-    ]
+        ]
+    )
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -378,6 +485,7 @@ def process_source(
     folds_csv: Path,
     blocks_geojson: Path,
     map_png: Path,
+    map_points: pd.DataFrame | None = None,
 ) -> tuple[pd.DataFrame, dict[str, int]]:
     pts = add_blocks(raw, "decimalLongitude", "decimalLatitude")
     block_counts = pts.groupby("block_id").size()
@@ -390,8 +498,12 @@ def process_source(
     fc = blocks_to_geojson(block_to_fold, use_wgs84=True)
     write_geojson(blocks_geojson, fc)
 
+    map_df = map_points if map_points is not None else out_points
+    if map_points is not None:
+        map_df = add_blocks(map_df, "decimalLongitude", "decimalLatitude")
+        map_df = apply_fold_assignment(map_df, block_to_fold)
     plot_fold_map(
-        out_points,
+        map_df,
         block_to_fold,
         f"Spatial CV folds (k=5) — {source_name}",
         map_png,
@@ -422,6 +534,24 @@ def main() -> None:
         STORE_MEDIA / "spatial_cv_folds_medits.png",
     )
 
+    obis_points = None
+    obis_folds: dict[str, int] | None = None
+    obis_loads: list[int] | None = None
+    if obis_pa_paths():
+        # Greedy balancing on total PA points per block (plan: pres + abs pooled).
+        obis_pa_map = load_obis_pa_map_points()
+        obis_points, obis_folds = process_source(
+            obis_pa_map,
+            "OBIS PA",
+            PROCESSED / "spatial_cv_folds_obis.csv",
+            PROCESSED / "spatial_cv_blocks_obis.geojson",
+            STORE_MEDIA / "spatial_cv_folds_obis.png",
+            map_points=obis_pa_map,
+        )
+        obis_loads = [
+            int((obis_points["fold_id"] == i).sum()) for i in range(1, K_FOLDS + 1)
+        ]
+
     gbif_loads = [
         int((gbif_points["fold_id"] == i).sum()) for i in range(1, K_FOLDS + 1)
     ]
@@ -429,13 +559,13 @@ def main() -> None:
         int((medits_points["fold_id"] == i).sum()) for i in range(1, K_FOLDS + 1)
     ]
 
-    counts = pd.concat(
-        [
-            per_species_fold_table(gbif_points, "GBIF", len(gbif_folds)),
-            per_species_fold_table(medits_points, "MEDITS", len(medits_folds)),
-        ],
-        ignore_index=True,
-    )
+    count_parts = [
+        per_species_fold_table(gbif_points, "GBIF", len(gbif_folds)),
+        per_species_fold_table(medits_points, "MEDITS", len(medits_folds)),
+    ]
+    if obis_points is not None and obis_folds is not None:
+        count_parts.append(per_species_fold_table(obis_points, "OBIS", len(obis_folds)))
+    counts = pd.concat(count_parts, ignore_index=True)
 
     counts.to_csv(STORE_DOCS / "spatial-fold-counts.csv", index=False)
     write_markdown_counts(counts, STORE_DOCS / "spatial-fold-counts.md")
@@ -445,6 +575,8 @@ def main() -> None:
         len(medits_folds),
         gbif_loads,
         medits_loads,
+        obis_blocks=len(obis_folds) if obis_folds else None,
+        obis_loads=obis_loads,
     )
 
     print(counts.to_string(index=False))

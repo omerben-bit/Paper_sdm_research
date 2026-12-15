@@ -1,278 +1,497 @@
-# Regenerate spatial-cv-sdm-summary.html from per-fold CSVs + variable importance.
+# Regenerate spatial-cv-sdm-summary.html (interactive dataset × species UI).
 # Run from PROJECT_ROOT: Rscript outputs/reports/_build_summary_html.R
 
 source("R/config.R")
 setwd(PROJECT_ROOT)
+`%||%` <- function(a, b) if (is.null(a)) b else a
 
-vi <- read.csv("outputs/reports/spatial_cv_variable_importance.csv", stringsAsFactors = FALSE)
+suppressPackageStartupMessages({
+  library(jsonlite)
+})
+
+source("R/biomod2_v4_helpers_spatial.R")
+source("R/medits_pa_builder.R")
+source("R/obis_pa_builder.R")
+
 reports_dir <- "outputs/reports"
+media_dir <- file.path(reports_dir, "media")
+dir.create(media_dir, recursive = TRUE, showWarnings = FALSE)
 
-run_ts <- format(file.info(file.path(reports_dir, "spatial_cv_sdm_run.log"))$mtime, "%Y-%m-%d %H:%M IST")
+store_root <- Sys.getenv(
+  "SPATIAL_CV_STORE_ROOT",
+  unset = "C:/Users/omerb/AppData/Local/Cursor/AgentStores/cursor_agent_stores/bc-90874986-9bef-494a-b3e6-b5cc1b9c7cc0/files"
+)
+store_docs <- file.path(store_root, "docs")
+store_media <- file.path(store_root, "media")
+dir.create(store_docs, recursive = TRUE, showWarnings = FALSE)
+dir.create(store_media, recursive = TRUE, showWarnings = FALSE)
+
+run_ts <- if (file.exists(file.path(reports_dir, "spatial_cv_sdm_run.log"))) {
+  format(file.info(file.path(reports_dir, "spatial_cv_sdm_run.log"))$mtime, "%Y-%m-%d %H:%M Asia/Jerusalem")
+} else {
+  format(Sys.time(), "%Y-%m-%d %H:%M Asia/Jerusalem")
+}
+
+sp_slug <- function(sp) gsub(" ", ".", sp)
+
+safe_counts <- function(expr) {
+  tryCatch(expr, error = function(e) list(error = conditionMessage(e)))
+}
+
+gbif_counts <- function(sp) {
+  if (!file.exists(project_path("data/processed/spatial_cv_folds_gbif.csv"))) {
+    return(list(available = FALSE))
+  }
+  pres <- tryCatch(load_gbif_presence_folds(sp), error = function(e) NULL)
+  if (is.null(pres) || !nrow(pres)) {
+    return(list(available = FALSE, presences = 0L, pseudo_bg = NA_integer_))
+  }
+  n_pres <- nrow(pres)
+  list(available = TRUE, presences = n_pres, pseudo_bg = as.integer(SDM_BACKGROUND_POINTS))
+}
+
+medits_counts <- function(sp) {
+  pa <- tryCatch(build_medits_pa_table(sp), error = function(e) NULL)
+  if (is.null(pa) || !nrow(pa)) {
+    return(list(available = FALSE))
+  }
+  list(
+    available = TRUE,
+    presences = sum(pa$presence == 1L),
+    absences = sum(pa$presence == 0L),
+    total = nrow(pa)
+  )
+}
+
+obis_counts <- function(sp) {
+  path <- file.path(RAW_OBIS_DIR, paste0(gsub(" ", "_", sp), "_pa.parquet"))
+  if (!file.exists(project_path(path))) {
+    return(list(available = FALSE))
+  }
+  raw <- tryCatch(load_obis_pa_raw(sp), error = function(e) NULL)
+  if (is.null(raw)) {
+    return(list(available = FALSE))
+  }
+  pa <- tryCatch(build_obis_pa_table(sp), error = function(e) NULL)
+  list(
+    available = !is.null(pa) && nrow(pa) > 0,
+    raw_presences = sum(raw$presence == 1L),
+    raw_absences = sum(raw$presence == 0L),
+    modeled_presences = if (!is.null(pa)) sum(pa$presence == 1L) else NA_integer_,
+    modeled_absences = if (!is.null(pa)) sum(pa$presence == 0L) else NA_integer_,
+    obis_cv_ok = !is.null(pa) && nrow(pa) > 0,
+    skip_reason = if (is.null(pa) || !nrow(pa)) "Below MIN_RECORDS or OBIS_MIN_ABSENCES / missing folds" else NA_character_
+  )
+}
 
 detect_algos <- function(source) {
   path <- file.path(reports_dir, sprintf("spatial_cv_%s_all_species.csv", source))
   if (!file.exists(path)) return(character())
-  d <- read.csv(path, stringsAsFactors = FALSE)
-  unique(d$algo)
+  unique(read.csv(path, stringsAsFactors = FALSE)$algo)
 }
 
 gbif_algos <- detect_algos("gbif")
 med_algos <- detect_algos("medits")
-extra_models <- length(setdiff(c(gbif_algos, med_algos), c("MAXNET", "GLM"))) > 0
+obis_algos <- detect_algos("obis")
 
-gbif_algo_order <- c("MAXNET", "RF", "GAM")
-gbif_algos <- gbif_algo_order[gbif_algo_order %in% gbif_algos]
-if (!length(gbif_algos)) gbif_algos <- "MAXNET"
-
+gbif_algo_order <- c("MAXNET", "RF", "GAM", "GLM")
 med_algo_order <- c("GLM", "MAXNET", "RF", "XGBOOST", "GAM")
-med_algos <- med_algo_order[med_algo_order %in% med_algos]
-if (!length(med_algos)) med_algos <- c("GLM", "MAXNET")
+obis_algo_order <- med_algo_order
 
-vi_tables <- function() {
-  p <- vi[vi$fold == "mean_across_folds" & vi$importance_metric == "biomod2_var_imp", ]
-  p <- p[order(p$source, p$species, p$model, -p$value), ]
-  chunks <- character()
-  combos <- unique(p[, c("source", "species", "model")])
-  for (i in seq_len(nrow(combos))) {
-    src <- combos$source[i]
-    sp <- combos$species[i]
-    mod <- combos$model[i]
-    sub <- p[p$source == src & p$species == sp & p$model == mod, ]
-    sp_em <- paste0("<em>", sp, "</em>")
-    label <- sprintf("%s · %s · %s", toupper(src), mod, sp_em)
-    chunks <- c(
-      chunks,
-      sprintf("<h3>%s</h3>\n<table>\n  <tr><th>Rank</th><th>Variable</th><th>biomod2 var.imp (mean folds)</th></tr>", label)
-    )
-    for (j in seq_len(nrow(sub))) {
-      chunks <- c(
-        chunks,
-        sprintf(
-          "  <tr><td>%d</td><td><code>%s</code></td><td>%.4f</td></tr>",
-          j, sub$variable[j], sub$value[j]
-        )
-      )
-    }
-    chunks <- c(chunks, "</table>")
-  }
-  list(html = paste(chunks, collapse = "\n"), pooled = nrow(p), n_vi = nrow(vi))
+order_algos <- function(have, template) {
+  x <- template[template %in% have]
+  if (!length(x) && length(have)) x <- sort(have)
+  x
 }
+gbif_algos <- order_algos(gbif_algos, gbif_algo_order)
+med_algos <- order_algos(med_algos, med_algo_order)
+obis_algos <- order_algos(obis_algos, obis_algo_order)
 
 fold_block <- function(path, cols) {
-  if (!file.exists(path)) return(list(rows = list(), header = c("Fold")))
+  if (!file.exists(path)) return(NULL)
   d <- read.csv(path, stringsAsFactors = FALSE)
   d$validation <- suppressWarnings(as.numeric(d$validation))
   d <- d[!is.na(d$validation), ]
   d$fold <- as.integer(sub("RUN", "", d$run))
-  header <- c("Fold")
-  for (col in cols) {
-    algo <- col[[1]]
-    met <- col[[2]]
-    header <- c(header, sprintf("%s %s", algo, met))
-  }
   rows <- list()
   for (f in 1:5) {
-    row <- c(f)
+    row <- list(fold = f)
     for (col in cols) {
       algo <- col[[1]]
       met <- col[[2]]
       hit <- d[d$fold == f & d$algo == algo & d$metric.eval == met, ]
-      row <- c(row, if (nrow(hit)) sprintf("%.3f", hit$validation[1]) else "—")
+      row[[paste(algo, met, sep = "_")]] <- if (nrow(hit)) round(hit$validation[1], 3) else NA_real_
     }
     rows[[length(rows) + 1]] <- row
   }
-  mean_row <- c("Mean")
+  mean_row <- list(fold = "Mean")
   for (col in cols) {
     algo <- col[[1]]
     met <- col[[2]]
     vals <- d[d$algo == algo & d$metric.eval == met, "validation"]
-    mean_row <- c(mean_row, if (length(vals) >= 1) sprintf("%.3f", mean(vals)) else "—")
+    mean_row[[paste(algo, met, sep = "_")]] <- if (length(vals)) round(mean(vals), 3) else NA_real_
   }
   rows[[length(rows) + 1]] <- mean_row
-  list(rows = rows, header = header)
+  list(columns = vapply(cols, function(c) paste(c[[1]], c[[2]]), character(1)), rows = rows)
 }
 
-fmt_table <- function(block) {
-  hdr <- paste0("<tr>", paste0("<th>", block$header, "</th>", collapse = ""), "</tr>")
-  body <- vapply(
-    block$rows,
-    function(r) {
-      cls <- if (r[1] == "Mean") ' class="mean"' else ""
-      paste0("<tr", cls, ">", paste0("<td>", r, "</td>", collapse = ""), "</tr>")
-    },
-    character(1)
+metric_cols <- function(algos, metrics) {
+  out <- list()
+  for (a in algos) {
+    for (m in metrics) {
+      out[[length(out) + 1]] <- list(a, m)
+    }
+  }
+  out
+}
+
+gbif_cols <- metric_cols(gbif_algos, c("BOYCE", "ROC"))
+med_cols <- metric_cols(med_algos, c("TSS", "ROC"))
+obis_cols <- metric_cols(obis_algos, c("TSS", "ROC"))
+
+vi_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
+vi <- if (file.exists(vi_path)) read.csv(vi_path, stringsAsFactors = FALSE) else data.frame()
+
+vi_for <- function(source, species, model = NULL) {
+  if (!nrow(vi)) return(list())
+  p <- vi[vi$fold == "mean_across_folds" & vi$importance_metric == "biomod2_var_imp", ]
+  p <- p[p$source == source & p$species == species, ]
+  if (!is.null(model) && nzchar(model)) {
+    p <- p[p$model == model, ]
+  }
+  p <- p[order(-p$value), ]
+  if (!nrow(p)) return(list())
+  lapply(seq_len(nrow(p)), function(i) {
+    list(variable = p$variable[i], value = round(p$value[i], 4), model = p$model[i])
+  })
+}
+
+species_meta <- lapply(DATASET_SPECIES, function(sp) {
+  list(
+    name = sp,
+    slug = sp_slug(sp),
+    habitat = unname(STUDY_SPECIES_HABITAT[[sp]])
   )
-  paste0("<table>\n", hdr, "\n", paste(body, collapse = "\n"), "\n</table>")
-}
+})
 
-gbif_cols <- unlist(
-  lapply(gbif_algos, function(a) list(c(a, "BOYCE"), c(a, "ROC"))),
-  recursive = FALSE
+sources <- list(
+  gbif = list(
+    label = "GBIF",
+    kind = "PO",
+    fold_map = "media/spatial_cv_folds_gbif.png",
+    metrics = "BOYCE, ROC",
+    default_algos = gbif_algos
+  ),
+  medits = list(
+    label = "MEDITS",
+    kind = "PA",
+    fold_map = "media/spatial_cv_folds_medits.png",
+    metrics = "TSS, ROC",
+    default_algos = med_algos
+  ),
+  obis = list(
+    label = "OBIS",
+    kind = "PA (documented absences)",
+    fold_map = "media/spatial_cv_folds_obis.png",
+    metrics = "TSS, ROC",
+    default_algos = obis_algos
+  )
 )
-med_cols <- unlist(
-  lapply(med_algos, function(a) list(c(a, "TSS"), c(a, "ROC"))),
-  recursive = FALSE
+
+data_bundle <- list(
+  updated = run_ts,
+  species = species_meta,
+  sources = sources,
+  counts = list(),
+  validation = list(),
+  variable_importance = list()
 )
 
-species_list <- c("Boops boops", "Sparus aurata", "Mullus surmuletus")
-sp_ids <- c("Boops.boops", "Sparus.aurata", "Mullus.surmuletus")
-
-vi_out <- vi_tables()
-
-gbif_models_txt <- paste(gbif_algos, collapse = " + ")
-med_models_txt <- paste(med_algos, collapse = " + ")
-if (!"XGBOOST" %in% gbif_algos) {
-  gbif_note <- " (XGBOOST omitted on presence-only path by design.)"
-} else {
-  gbif_note <- ""
-}
-
-methods_extra <- if (extra_models) {
-  sprintf(
-    "<li><strong>Models (extra):</strong> GBIF — %s%s; MEDITS — %s. Enabled when <code>SPATIAL_CV_EXTRA_MODELS=TRUE</code>.</li>",
-    gbif_models_txt, gbif_note, med_models_txt
+for (sp in DATASET_SPECIES) {
+  sid <- sp_slug(sp)
+  data_bundle$counts[[sp]] <- list(
+    gbif = gbif_counts(sp),
+    medits = medits_counts(sp),
+    obis = obis_counts(sp)
   )
-} else {
-  "<li><strong>Models:</strong> GBIF — MAXNET only; MEDITS — GLM + MAXNET.</li>"
+  for (src in names(sources)) {
+    path <- file.path(reports_dir, sprintf("spatial_cv_%s_%s_per_fold.csv", src, sid))
+    cols <- switch(
+      src,
+      gbif = gbif_cols,
+      medits = med_cols,
+      obis = obis_cols
+    )
+    key <- paste(src, sp, sep = "|")
+    data_bundle$validation[[key]] <- fold_block(path, cols)
+    data_bundle$variable_importance[[key]] <- vi_for(src, sp)
+  }
 }
 
-result_sections <- character()
-for (i in seq_along(species_list)) {
-  sp <- species_list[i]
-  sid <- sp_ids[i]
-  sp_em <- paste0("<em>", sp, "</em>")
-  path <- file.path(reports_dir, sprintf("spatial_cv_gbif_%s_per_fold.csv", sid))
-  result_sections <- c(
-    result_sections,
-    sprintf("<h3>GBIF · %s</h3>", sp_em),
-    fmt_table(fold_block(path, gbif_cols))
-  )
-}
-for (i in seq_along(species_list)) {
-  sp <- species_list[i]
-  sid <- sp_ids[i]
-  sp_em <- paste0("<em>", sp, "</em>")
-  path <- file.path(reports_dir, sprintf("spatial_cv_medits_%s_per_fold.csv", sid))
-  result_sections <- c(
-    result_sections,
-    sprintf("<h3>MEDITS · %s</h3>", sp_em),
-    fmt_table(fold_block(path, med_cols))
-  )
-}
+json_data <- jsonlite::toJSON(data_bundle, auto_unbox = TRUE, null = "null", na = "null")
 
-n_ok <- length(grep("Finished. OK:", readLines(file.path(reports_dir, "spatial_cv_sdm_run.log")), value = TRUE))
-last_ok <- tail(grep("Finished. OK:", readLines(file.path(reports_dir, "spatial_cv_sdm_run.log")), value = TRUE), 1)
-
-parts <- c(
-  '<!DOCTYPE html>
+html_head <- '<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Spatial block CV — SDM summary</title>
 <style>
   :root { font-family: "Segoe UI", system-ui, sans-serif; font-size: 10pt; line-height: 1.35; color: #1a1a1a; }
-  body { max-width: 52rem; margin: 1rem auto; padding: 0 0.75rem; }
+  body { max-width: 56rem; margin: 1rem auto; padding: 0 0.75rem; }
   h1 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.35rem; border-bottom: 1px solid #ccc; padding-bottom: 0.25rem; }
   h2 { font-size: 0.95rem; margin: 0.75rem 0 0.25rem; font-weight: 600; }
   h3 { font-size: 0.88rem; margin: 0.5rem 0 0.15rem; font-weight: 600; }
   p, ul { margin: 0.25rem 0; }
   ul { padding-left: 1.2rem; }
+  .meta { font-size: 8.5pt; color: #444; margin-bottom: 0.5rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0.5rem 0; }
+  label { font-size: 9pt; font-weight: 600; }
+  select { font-size: 9pt; min-width: 12rem; }
   table { width: 100%; border-collapse: collapse; margin: 0.35rem 0 0.5rem; font-size: 9pt; }
   th, td { border: 1px solid #bbb; padding: 0.15rem 0.35rem; text-align: right; }
   th { background: #f0f0f0; text-align: center; font-weight: 600; }
   td:first-child, th:first-child { text-align: left; }
   tr.mean td { font-weight: 600; background: #f8f8f8; }
-  .meta { font-size: 8.5pt; color: #444; margin-bottom: 0.5rem; }
   figure { margin: 0.5rem 0; }
   figure img { max-width: 100%; height: auto; display: block; border: 1px solid #ccc; }
   figcaption { font-size: 8.5pt; color: #444; margin-top: 0.2rem; }
-  @media print { body { margin: 0; max-width: none; } h2 { break-after: avoid; } table { break-inside: avoid; } figure { break-inside: avoid; } }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .badge { display: inline-block; font-size: 8pt; padding: 0.05rem 0.35rem; border-radius: 3px; background: #eee; margin-left: 0.25rem; }
 </style>
 </head>
 <body>
-
-<h1>Spatial block cross-validation — species distribution models</h1>',
-  sprintf(
-    "<p class=\"meta\">Master's thesis &middot; Mediterranean fishes &middot; Reports updated <strong>%s</strong> &middot; Env stack: <strong>7/7</strong> CMEMS + GEBCO layers (<code>data/env/sdm_env_stack.tif</code>) &middot; Algorithms in CSV: GBIF [%s]; MEDITS [%s]</p>",
-    run_ts, paste(gbif_algos, collapse = ", "), paste(med_algos, collapse = ", ")
-  ),
-  '
-<h2>1. Data</h2>
-<ul>
-  <li><strong>Species:</strong> <em>Boops boops</em>, <em>Sparus aurata</em>, <em>Mullus surmuletus</em>.</li>
-  <li><strong>GBIF</strong> — presence-only (PO); pseudo-background from the env raster (block-matched <code>fold_id</code>), not confirmed absences.</li>
-  <li><strong>MEDITS</strong> — presence–absence (PA) at haul locations: presences where the species was caught (<code>nbtot &gt; 0</code>), absences on valid demersal hauls without the species.</li>
-  <li><strong>Extent:</strong> lon −6°–37°, lat 30°–46° (Mediterranean study bbox; <code>GBIF_LIMIT_TO_STUDY_BBOX = TRUE</code> in spatial CV runs).</li>
-  <li><strong>Folds:</strong> k = 5, 100&nbsp;km blocks in EPSG:3035; one block→fold map per source.</li>
-</ul>
-<p>Counts below match the tables passed to biomod2 in <code>R/run_spatial_cv_sdm_gbif_medits.R</code> (presences/absences with non-missing <code>fold_id</code>).</p>
-<table>
-  <tr><th>Species</th><th>GBIF presences</th><th>GBIF pseudo-bg</th><th>MEDITS presences</th><th>MEDITS absences</th><th>MEDITS total (PA)</th></tr>
-  <tr><td><em>Boops boops</em></td><td>8&nbsp;000<sup>†</sup></td><td>10&nbsp;000</td><td>11&nbsp;119</td><td>2&nbsp;428</td><td>13&nbsp;547</td></tr>
-  <tr><td><em>Sparus aurata</em></td><td>6&nbsp;486</td><td>10&nbsp;000</td><td>484</td><td>684</td><td>1&nbsp;168</td></tr>
-  <tr><td><em>Mullus surmuletus</em></td><td>5&nbsp;581</td><td>10&nbsp;000</td><td>7&nbsp;456</td><td>4&nbsp;852</td><td>12&nbsp;308</td></tr>
-</table>
-<p class="meta"><sup>†</sup> GBIF presences subsampled from in-bbox records with folds (<code>MAX_RECORDS = 8000</code>). MEDITS absences capped at <code>min(10&nbsp;000, max(2×presences, 500))</code> per species.</p>
-
-<h2>2. Methods</h2>
-<ul>
-  <li><strong>Software:</strong> biomod2 v4 (R 4.3.2); <code>CV.strategy = user.defined</code> with <code>fold_id</code> 1–5.</li>',
-  methods_extra,
-  '
-  <li><strong>Predictors:</strong> seven raster layers (see below); occurrence-record depth is <strong>not</strong> used as a predictor (<code>SDM_USE_OCCURRENCE_DEPTH = FALSE</code>).</li>
-  <li><strong>Metrics:</strong> GBIF validation — BOYCE + ROC; MEDITS — TSS + ROC. Tables: fold hold-out <strong>validation</strong> scores.</li>
-  <li><strong>Variable importance:</strong> biomod2 <code>var.import = 3</code>; CSV also includes MAXNET β and GLM deviance metrics per fold.</li>
-</ul>
-
-<h3>Environmental predictors</h3>
-<p>Stack: <code>data/env/sdm_env_stack.tif</code> (CMEMS time-mean + GEBCO).</p>
-<table>
-  <tr><th>Code</th><th>Meaning</th><th>Source</th></tr>
-  <tr><td><code>thetao</code></td><td>Sea water potential temperature, near surface (~0.5&nbsp;m), time-mean</td><td>CMEMS PHY_001_024</td></tr>
-  <tr><td><code>tob</code></td><td>Bottom temperature (2D bottom field), time-mean</td><td>CMEMS PHY_001_024</td></tr>
-  <tr><td><code>nppv</code></td><td>Net primary production (phytoplankton), time-mean</td><td>CMEMS BGC_001_028</td></tr>
-  <tr><td><code>mlotst</code></td><td>Ocean mixed-layer thickness, time-mean</td><td>CMEMS PHY_001_024</td></tr>
-  <tr><td><code>o2</code></td><td>Dissolved oxygen, surface-ish level, time-mean</td><td>CMEMS BGC_001_028</td></tr>
-  <tr><td><code>gebco_bathy</code></td><td>Water depth below sea surface (bathymetry)</td><td>GEBCO</td></tr>
-  <tr><td><code>gebco_slope</code></td><td>Seafloor slope derived from bathymetry</td><td>GEBCO (derived)</td></tr>
-</table>
-
-<h2>3. Spatial cross-validation folds</h2>
-<p>Study extent: Mediterranean bbox (lon −6°–37°, lat 30°–46°). The sea is tiled into <strong>100&nbsp;km</strong> square blocks in <strong>EPSG:3035</strong>; each block is assigned to fold 1–5 once per data source. GBIF and MEDITS use <strong>separate</strong> block→fold maps.</p>
-<figure>
-  <img src="media/spatial_cv_folds_gbif.png" alt="GBIF spatial CV folds map" width="900">
-  <figcaption><strong>GBIF</strong> — spatial blocks with presences/background; fold colors 1–5.</figcaption>
-</figure>
-<figure>
-  <img src="media/spatial_cv_folds_medits.png" alt="MEDITS spatial CV folds map" width="900">
-  <figcaption><strong>MEDITS</strong> — spatial blocks with haul presences/absences; fold colors 1–5.</figcaption>
-</figure>
-
-<h2>4. Results</h2>
-<p>Per-fold validation from <code>outputs/reports/spatial_cv_*_per_fold.csv</code>.</p>',
-  result_sections,
-  '
-<h2>5. Variable importance</h2>',
-  sprintf(
-    '<p>Mean across folds (<code>biomod2_var_imp</code>) from <code>outputs/reports/spatial_cv_variable_importance.csv</code> — %d pooled rows, %d predictors. Full export: %d rows (per-fold + pooled; biomod2 + algorithm-specific metrics).</p>',
-    vi_out$pooled, length(unique(vi$variable)), vi_out$n_vi
-  ),
-  vi_out$html,
-  sprintf(
-    '<h2>6. Notes</h2>
-<ul>
-  <li><strong>Run log:</strong> <code>spatial_cv_sdm_run.log</code> — latest: <code>%s</code> with <code>SPATIAL_CV_EXTRA_MODELS=TRUE</code> (env or R option).</li>
-  <li><strong>GBIF PO path:</strong> XGBOOST is not fitted on presence-only runs (MAXNET + RF + GAM only; see <code>spatial_cv_models()</code>).</li>
-  <li><strong>MEDITS PA path:</strong> GLM + MAXNET + RF + XGBOOST + GAM when extra models are enabled and packages are installed.</li>
-</ul>
-
+<h1>Spatial block cross-validation — species distribution models</h1>
+<p class="meta" id="meta-line"></p>
+<div class="controls">
+  <div><label for="sel-source">Dataset</label><br><select id="sel-source"></select></div>
+  <div><label for="sel-species">Species</label><br><select id="sel-species"></select></div>
+</div>
+<section id="panel-data" class="panel active">
+  <h2>1. Data (selection)</h2>
+  <Scan id="data-blurb"></div>
+  <div id="counts-table"></div>
+</section>
+<section id="panel-folds" class="panel active">
+  <h2>2. Spatial CV folds</h2>
+  <p>k = 5 · 100&nbsp;km blocks · EPSG:3035 · one block→fold map per dataset.</p>
+  <figure><img id="fold-map" src="" alt="Fold map" width="900"><figcaption id="fold-cap"></figcaption></figure>
+</section>
+<section id="panel-results" class="panel active">
+  <h2>3. Validation (hold-out folds)</h2>
+  <div id="validation-table"></div>
+</section>
+<section id="panel-vi" class="panel active">
+  <h2>4. Variable importance</h2>
+  <motion id="vi-blurb"></p>
+  <div id="vi-table"></div>
+</section>
+<section>
+  <h2>5. Methods (all sources)</h2>
+  <ul>
+    <li><strong>GBIF</strong> — presence-only; pseudo-background from env raster (not confirmed absences).</li>
+    <li><strong>MEDITS</strong> — haul-level PA (species caught vs demersal hauls without species).</li>
+    <li><strong>OBIS</strong> — PA only; absences from OBIS <code>absence: true</code> rows (<code>robis</code> / API <code>absence=include</code>); no PO fallback.</li>
+    <li><strong>Predictors:</strong> seven layers on <code>data/env/sdm_env_stack.tif</code> (CMEMS + GEBCO).</li>
+  </ul>
+</section>
+<script type="application/json" id="cv-data"></script>
+<script>
+const DATA = JSON.parse(document.getElementById("cv-data").textContent);
+const selSource = document.getElementById("sel-source");
+const selSpecies = document.getElementById("sel-species");
+function habitatBadge(h) {
+  return `<span class="badge">${h}</span>`;
+}
+function fmt(n) {
+  if (n === null || n === undefined || Number.isNaN(n)) return "—";
+  return Number(n).toLocaleString("en-US");
+}
+function speciesOptionsForSource(src) {
+  return DATA.species.filter(sp => {
+    const c = DATA.counts[sp.name][src];
+    return c && (c.available === true || c.obis_cv_ok === true || (c.raw_presences && c.raw_presences > 0));
+  });
+}
+function renderSourceOptions() {
+  selSource.innerHTML = "";
+  Object.keys(DATA.sources).forEach(key => {
+    const o = document.createElement("option");
+    o.value = key;
+    o.textContent = DATA.sources[key].label + " (" + DATA.sources[key].kind + ")";
+    selSource.appendChild(o);
+  });
+}
+function renderSpeciesOptions() {
+  const src = selSource.value;
+  const opts = speciesOptionsForSource(src);
+  selSpecies.innerHTML = "";
+  opts.forEach(sp => {
+    const o = document.createElement("option");
+    o.value = sp.name;
+    o.textContent = sp.name + " " + sp.habitat;
+    selSpecies.appendChild(o);
+  });
+  if (!opts.length) {
+    const o = document.createElement("option");
+    o.value = "";
+    o.textContent = "(no data for this source)";
+    selSpecies.appendChild(o);
+  }
+}
+function renderCounts() {
+  const src = selSource.value;
+  const sp = selSpecies.value;
+  const blurb = document.getElementById("data-blurb");
+  const spMeta = DATA.species.find(s => s.name === sp);
+  const info = DATA.sources[src];
+  if (!sp) {
+    blurb.textContent = "No species with data for this dataset.";
+    document.getElementById("counts-table").innerHTML = "";
+    return;
+  }
+  blurb.innerHTML = `<em>${sp}</em>${habitatBadge(spMeta.habitat)} · <strong>${info.label}</strong> (${info.kind})`;
+  const c = DATA.counts[sp][src];
+  let html = "<table><tr><th>Metric</th><th>Value</th></tr>";
+  if (src === "gbif") {
+    html += `<tr><td>Modeled presences (folded)</td><td>${fmt(c.presences)}</td></tr>`;
+    html += `<tr><td>Pseudo-background</td><td>${fmt(c.pseudo_bg)}</td></tr>`;
+  } else if (src === "medits") {
+    html += `<tr><td>Presences</td><td>${fmt(c.presences)}</td></tr>`;
+    html += `<tr><td>Absences</td><td>${fmt(c.absences)}</td></tr>`;
+    html += `<tr><td>Total PA</td><td>${fmt(c.total)}</td></tr>`;
+  } else {
+    html += `<tr><td>Raw OBIS presences</td><td>${fmt(c.raw_presences)}</td></tr>`;
+    html += `<tr><td>Raw OBIS absences</td><td>${fmt(c.raw_absences)}</td></tr>`;
+    html += `<tr><td>Modeled PA (CV table)</td><td>${fmt(c.modeled_presences)} / ${fmt(c.modeled_absences)}</td></tr>`;
+    if (!c.obis_cv_ok && c.skip_reason) html += `<tr><td>OBIS CV</td><td>${c.skip_reason}</td></tr>`;
+  }
+  html += "</table>";
+  document.getElementById("counts-table").innerHTML = html;
+}
+function renderFoldMap() {
+  const src = selSource.value;
+  const info = DATA.sources[src];
+  const img = document.getElementById("fold-map");
+  img.src = info.fold_map;
+  img.alt = info.label + " spatial CV folds";
+  document.getElementById("fold-cap").textContent = info.label + " — shared block→fold assignment for all species in this source.";
+}
+function renderValidation() {
+  const src = selSource.value;
+  const sp = selSpecies.value;
+  const key = src + "|" + sp;
+  const block = DATA.validation[key];
+  const el = document.getElementById("validation-table");
+  if (!block || !block.rows) {
+    el.innerHTML = "<p class=\"meta\">No per-fold CSV for this dataset × species (not run or insufficient records).</p>";
+    return;
+  }
+  let html = "<table><tr><th>Fold</th>";
+  block.columns.forEach(col => { html += `<th>${col}</th>`; });
+  html += "</tr>";
+  block.rows.forEach(row => {
+    const cls = row.fold === "Mean" ? " class=\"mean\"" : "";
+    html += `<tr${cls}><td>${row.fold}</td>`;
+    block.columns.forEach(col => {
+      const k = col.replace(/ /g, "_");
+      const v = row[k];
+      html += `<td>${v === null || v === undefined ? "—" : Number(v).toFixed(3)}</td>`;
+    });
+    html += "</tr>";
+  });
+  html += "</table>";
+  el.innerHTML = html;
+}
+function renderVI() {
+  const src = selSource.value;
+  const sp = selSpecies.value;
+  const key = src + "|" + sp;
+  const rows = DATA.variable_importance[key] || [];
+  const el = document.getElementById("vi-table");
+  document.getElementById("vi-blurb").textContent = rows.length
+    ? "Mean across folds (biomod2_var_imp)."
+    : "No variable-importance rows for this selection.";
+  if (!rows.length) { el.innerHTML = ""; return; }
+  let html = "<table><tr><th>Rank</th><th>Model</th><th>Variable</th><th>Importance</th></tr>";
+  rows.forEach((r, i) => {
+    html += `<tr><td>${i+1}</td><td>${r.model}</td><td><code>${r.variable}</code></td><td>${r.value.toFixed(4)}</td></tr>`;
+  });
+  html += "</table>";
+  el.innerHTML = html;
+}
+function refresh() {
+  renderSpeciesOptions();
+  renderCounts();
+  renderFoldMap();
+  renderValidation();
+  renderVI();
+}
+document.getElementById("meta-line").textContent =
+  `Ten study species · Reports updated ${DATA.updated} · CMEMS + GEBCO env stack`;
+renderSourceOptions();
+selSource.addEventListener("change", refresh);
+selSpecies.addEventListener("change", () => { renderCounts(); renderValidation(); renderVI(); });
+refresh();
+</script>
 </body>
-</html>',
-    if (length(last_ok)) last_ok else "see spatial_cv_sdm_run.log"
-  )
+</html>'
+
+# Fix typos in template strings
+html_head <- gsub("<Scan id=\"data-blurb\"></div>", "<div id=\"data-blurb\"></div>", html_head, fixed = TRUE)
+html_head <- gsub("<motion id=\"vi-blurb\"></p>", "<p id=\"vi-blurb\"></p>", html_head, fixed = TRUE)
+html <- html_head
+html <- sub(
+  "</head>",
+  paste0("<script type=\"application/json\" id=\"cv-data\">", json_data, "</script>\n</head>"),
+  html
+)
+html <- sub(
+  '<script type="application/json" id="cv-data"></script>\n',
+  "",
+  html
 )
 
-html <- paste(parts, collapse = "\n")
 out_path <- file.path(reports_dir, "spatial-cv-sdm-summary.html")
 writeLines(html, out_path, useBytes = FALSE)
 message("Wrote ", out_path)
+
+copy_media <- function(src_name) {
+  candidates <- c(
+    file.path(store_media, src_name),
+    file.path(PROJECT_ROOT, "docs/media", src_name),
+    file.path(media_dir, src_name)
+  )
+  src <- candidates[file.exists(candidates)][1]
+  if (is.na(src) || !nzchar(src)) {
+    return(invisible(FALSE))
+  }
+  src <- normalizePath(src, winslash = "/", mustWork = TRUE)
+  for (dest_dir in unique(c(media_dir, store_media, file.path(store_docs, "media")))) {
+    dir.create(dest_dir, recursive = TRUE, showWarnings = FALSE)
+    dest <- normalizePath(file.path(dest_dir, src_name), winslash = "/", mustWork = FALSE)
+    if (!identical(src, dest) && file.exists(src)) {
+      file.copy(src, dest, overwrite = TRUE)
+    }
+  }
+  invisible(TRUE)
+}
+for (png in c("spatial_cv_folds_gbif.png", "spatial_cv_folds_medits.png", "spatial_cv_folds_obis.png")) {
+  copy_media(png)
+}
+
+dests <- c(
+  file.path(dirname(PROJECT_ROOT), "spatial-cv-sdm-summary.html"),
+  file.path(store_docs, "spatial-cv-sdm-summary.html")
+)
+for (d in dests) {
+  file.copy(out_path, d, overwrite = TRUE)
+  message("Copied HTML -> ", d)
+}
+for (d in c(file.path(dirname(PROJECT_ROOT), "media"), store_docs)) {
+  md <- if (grepl("docs$", d)) file.path(d, "media") else d
+  dir.create(md, recursive = TRUE, showWarnings = FALSE)
+  if (dir.exists(media_dir)) {
+    file.copy(list.files(media_dir, full.names = TRUE), md, overwrite = TRUE, recursive = FALSE)
+  }
+}

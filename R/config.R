@@ -14,16 +14,42 @@ FOCUS_SPECIES <- "Boops boops" # WoRMS / SOcurated name
 
 # Singer & Owens cleaned museum occurrences + Bio-ORACLE (see R/03_build_singer_biooracle_dataset.R)
 # Not live GBIF API — same curated release as Singer & Owens, Scientific Data 2026
-DATASET_SPECIES <- c(
+#
+# Ten study species (WoRMS): five demersal + five pelagic Mediterranean fishes.
+# Demersal: shelf/neritic benthopelagic or demersal guilds (MEDITS haul PA; Pagrus/Diplodus
+#   add OBIS-documented absences >= OBIS_MIN_ABSENCES).
+# Pelagic: epipelagic small/large pelagics; Trachurus mediterraneus is OBIS-sparse on absences
+#   (often skipped for OBIS CV) but retained for GBIF/MEDITS comparability.
+DATASET_SPECIES_DEMERSAL <- c(
   "Boops boops",
   "Sparus aurata",
-  "Mullus surmuletus"
+  "Mullus surmuletus",
+  "Pagrus pagrus",
+  "Diplodus sargus"
+)
+DATASET_SPECIES_PELAGIC <- c(
+  "Engraulis encrasicolus",
+  "Sardina pilchardus",
+  "Sardinella aurita",
+  "Micromesistius poutassou",
+  "Trachurus mediterraneus"
+)
+DATASET_SPECIES <- c(DATASET_SPECIES_DEMERSAL, DATASET_SPECIES_PELAGIC)
+
+STUDY_SPECIES_HABITAT <- c(
+  stats::setNames(rep("demersal", length(DATASET_SPECIES_DEMERSAL)), DATASET_SPECIES_DEMERSAL),
+  stats::setNames(rep("pelagic", length(DATASET_SPECIES_PELAGIC)), DATASET_SPECIES_PELAGIC)
 )
 GBIF_LIMIT_TO_STUDY_BBOX <- FALSE # TRUE = clip to STUDY_BBOX below
 PROC_SINGER_BIOORACLE <- "data/processed/singer_biooracle_3species.csv"
 PROC_GBIF_RAW_BIOORACLE <- "data/processed/gbif_raw_biooracle_3species.csv"
 RAW_GBIF_DIR <- "data/raw/gbif"
 GBIF_BUILD_MAX_SEC <- 3600L # live GBIF script stops after ~1 h (partial OK)
+
+# OBIS PA (absence: true / absence: false) — see scripts/fetch_obis_med_3species.py
+RAW_OBIS_DIR <- "data/raw/obis"
+OBIS_LIMIT_TO_STUDY_BBOX <- TRUE
+OBIS_MIN_ABSENCES <- 25L # skip species below this; no PO fallback
 
 # Mediterranean extent (lon/lat); set NULL for global
 STUDY_BBOX <- list(
@@ -136,9 +162,10 @@ SDM_PREDICTOR_LAYERS <- c(
   "thetao", "tob", "nppv", "mlotst", "o2", "gebco_bathy", "gebco_slope"
 )
 
-# Default time window for CMEMS subset (monthly files); widen then temporal-mean in download_copernicus.R
-COPERNICUS_SUBSET_START <- "2020-01-01"
-COPERNICUS_SUBSET_END <- "2020-12-31"
+# Default time window for CMEMS subset (monthly P1M-m); temporal mean in download_copernicus.R
+# ANFC monthly products span roughly 2022-06..present — keep inside catalogue bounds.
+COPERNICUS_SUBSET_START <- "2024-01-01"
+COPERNICUS_SUBSET_END <- "2024-12-31"
 
 ENV_DIR <- "data/env"
 COPERNICUS_ENV_DIR <- "data/env/copernicus"

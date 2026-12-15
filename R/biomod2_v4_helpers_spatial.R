@@ -486,7 +486,7 @@ spatial_cv_metric_key_order <- function(keys, source = NULL) {
       "RF_BOYCE", "RF_ROC",
       "GAM_BOYCE", "GAM_ROC"
     )
-  } else if (identical(source, "medits")) {
+  } else if (identical(source, "medits") || identical(source, "obis")) {
     c(
       "GLM_TSS", "GLM_ROC",
       "MAXNET_TSS", "MAXNET_ROC",
@@ -671,7 +671,7 @@ spatial_cv_demo_console_from_reports <- function(
     long <- utils::read.csv(per_med, stringsAsFactors = FALSE)
     spatial_cv_print_species_fold_validation(long, "medits", long$species[1L])
   }
-  for (src in c("gbif", "medits")) {
+  for (src in c("gbif", "medits", "obis")) {
     merged_path <- file.path(reports_dir, paste0("spatial_cv_", src, "_all_species.csv"))
     if (file.exists(merged_path)) {
       spatial_cv_print_merged_source_summary(utils::read.csv(merged_path, stringsAsFactors = FALSE), src)
@@ -687,24 +687,32 @@ spatial_cv_demo_console_from_reports <- function(
 spatial_cv_console_finish <- function(
     reports_dir = project_path("outputs/reports"),
     merged_gbif = NULL,
-    merged_medits = NULL
+    merged_medits = NULL,
+    merged_obis = NULL
 ) {
   views <- list()
-  if (!is.null(merged_gbif) && nrow(merged_gbif)) {
-    compact_g <- spatial_cv_merged_summary_compact(merged_gbif)
-    if (!is.null(compact_g) && nrow(compact_g)) {
-      views$spatial_cv_validation_summary <- compact_g
+  append_compact <- function(compact) {
+    if (is.null(compact) || !nrow(compact)) {
+      return(invisible(NULL))
     }
+    if (is.null(views$spatial_cv_validation_summary)) {
+      views$spatial_cv_validation_summary <<- compact
+    } else {
+      views$spatial_cv_validation_summary <<- rbind(
+        views$spatial_cv_validation_summary,
+        compact
+      )
+    }
+    invisible(NULL)
+  }
+  if (!is.null(merged_gbif) && nrow(merged_gbif)) {
+    append_compact(spatial_cv_merged_summary_compact(merged_gbif))
   }
   if (!is.null(merged_medits) && nrow(merged_medits)) {
-    compact_m <- spatial_cv_merged_summary_compact(merged_medits)
-    if (!is.null(compact_m) && nrow(compact_m)) {
-      if (is.null(views$spatial_cv_validation_summary)) {
-        views$spatial_cv_validation_summary <- compact_m
-      } else {
-        views$spatial_cv_validation_summary <- rbind(views$spatial_cv_validation_summary, compact_m)
-      }
-    }
+    append_compact(spatial_cv_merged_summary_compact(merged_medits))
+  }
+  if (!is.null(merged_obis) && nrow(merged_obis)) {
+    append_compact(spatial_cv_merged_summary_compact(merged_obis))
   }
   vi_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
   if (file.exists(vi_path)) {
@@ -787,8 +795,13 @@ spatial_cv_write_reports <- function(
   }
 
   spatial_cv_print_species_fold_validation(long, source, species)
-  spatial_cv_append_variable_importance(
-    bm.mod, source, species, reports_dir = reports_dir, console = TRUE
+  tryCatch(
+    spatial_cv_append_variable_importance(
+      bm.mod, source, species, reports_dir = reports_dir, console = TRUE
+    ),
+    error = function(e) {
+      warning("Variable importance skip ", species, " (", source, "): ", conditionMessage(e))
+    }
   )
 
   invisible(long)
@@ -1004,7 +1017,8 @@ spatial_cv_export_all_variable_importance <- function(
   species_map <- setNames(species, species_ids)
   configs <- list(
     list(source = "gbif", mid = "spatial_cv_gbif"),
-    list(source = "medits", mid = "spatial_cv_medits")
+    list(source = "medits", mid = "spatial_cv_medits"),
+    list(source = "obis", mid = "spatial_cv_obis")
   )
   out_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
   if (file.exists(out_path)) {

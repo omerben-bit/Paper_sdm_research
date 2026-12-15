@@ -1,13 +1,14 @@
 #!/usr/bin/env Rscript
-# Spatial k=5 CV SDM — GBIF (PO / MAXNET) + MEDITS (PA / GLM+MAXNET)
+# Spatial k=5 CV SDM — GBIF (PO) + MEDITS (PA) + OBIS (PA, documented absences only)
 #
 # Usage:
 #   Rscript R/run_spatial_cv_sdm_gbif_medits.R
 #   Rscript R/run_spatial_cv_sdm_gbif_medits.R source=gbif species="Boops boops"
+#   Rscript R/run_spatial_cv_sdm_gbif_medits.R source=obis species="Boops boops" smoke=1
 #   Rscript R/run_spatial_cv_sdm_gbif_medits.R source=both smoke=1
 #
 # Args (key=value, optional):
-#   source = gbif | medits | both  (default both)
+#   source = gbif | medits | obis | both | all  (default both; all = gbif+medits+obis)
 #   species = comma-separated WoRMS names (default DATASET_SPECIES)
 #   smoke = 1  — smaller sample / one species for quick test
 
@@ -64,6 +65,50 @@ run_one_gbif <- function(species, env) {
     )
     invisible(bm.mod)
   })
+}
+
+run_one_obis <- function(species, env) {
+  sp_name <- gsub(" ", ".", species)
+  log_ts("OBIS PA SDM start:", species)
+
+  pa <- tryCatch(
+    build_obis_pa_table(species),
+    error = function(e) {
+      log_ts("Skip OBIS", species, "—", conditionMessage(e))
+      NULL
+    }
+  )
+  if (is.null(pa) || sum(pa$presence == 1L) < MIN_RECORDS) {
+    return(invisible(NULL))
+  }
+
+  model_dir <- file.path(OUT_MODELS, sp_name, "spatial_cv_obis")
+  SDM_PRESENCE_ONLY <- FALSE
+  tryCatch(
+    with_biomod_workdir(model_dir, {
+      bm <- biomod2_format_pa_data(pa, env, sp_name)
+      bm.mod <- biomod2_run_spatial_cv(
+        bm,
+        pa,
+        modeling.id = "spatial_cv_obis",
+        presence_only = FALSE,
+        blocks_geojson = file.path(PROJECT_ROOT, "data/processed/spatial_cv_blocks_obis.geojson")
+      )
+      tryCatch(
+        spatial_cv_write_reports(
+          bm.mod, "obis", species, sp_name,
+          reports_dir = file.path(PROJECT_ROOT, "outputs/reports")
+        ),
+        error = function(e) {
+          log_ts("OBIS reports skip", species, "—", conditionMessage(e))
+        }
+      )
+      invisible(bm.mod)
+    }),
+    error = function(e) {
+      log_ts("OBIS modeling skip", species, "—", conditionMessage(e))
+    }
+  )
 }
 
 run_one_medits <- function(species, env) {
@@ -128,6 +173,7 @@ suppressPackageStartupMessages(library(dplyr))
 source("R/biomod2_v4_helpers.R")
 source("R/biomod2_v4_helpers_spatial.R")
 source("R/medits_pa_builder.R")
+source("R/obis_pa_builder.R")
 
 ENV_SOURCE <- "copernicus"
 SDM_USE_OCCURRENCE_DEPTH <- FALSE
@@ -159,7 +205,7 @@ if (src %in% c("gbif", "both")) {
   }
 }
 
-if (src %in% c("medits", "both")) {
+if (src %in% c("medits", "both", "all")) {
   for (sp in cli$species) {
     tryCatch(
       {
@@ -174,21 +220,41 @@ if (src %in% c("medits", "both")) {
   }
 }
 
+if (src %in% c("obis", "all")) {
+  for (sp in cli$species) {
+    tryCatch(
+      {
+        run_one_obis(sp, env)
+        ok <<- c(ok, paste0("obis:", sp))
+      },
+      error = function(e) {
+        errs <<- c(errs, paste0("obis:", sp, ": ", conditionMessage(e)))
+        log_ts("ERROR obis", sp, ":", conditionMessage(e))
+      }
+    )
+  }
+}
+
 reports_dir <- file.path(PROJECT_ROOT, "outputs/reports")
 merged_gbif <- NULL
 merged_medits <- NULL
+merged_obis <- NULL
 if (src %in% c("gbif", "both")) {
   merged_gbif <- spatial_cv_merge_species_reports("gbif", reports_dir = reports_dir)
 }
-if (src %in% c("medits", "both")) {
+if (src %in% c("medits", "both", "all")) {
   merged_medits <- spatial_cv_merge_species_reports("medits", reports_dir = reports_dir)
+}
+if (src %in% c("obis", "all")) {
+  merged_obis <- spatial_cv_merge_species_reports("obis", reports_dir = reports_dir)
 }
 
 spatial_cv_export_all_variable_importance(cli$species, reports_dir = reports_dir)
 spatial_cv_console_finish(
   reports_dir = reports_dir,
   merged_gbif = merged_gbif,
-  merged_medits = merged_medits
+  merged_medits = merged_medits,
+  merged_obis = merged_obis
 )
 
 log_ts("Finished. OK:", length(ok), "| errors:", length(errs))
