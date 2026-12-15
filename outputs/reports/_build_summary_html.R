@@ -384,14 +384,14 @@ function renderValidation() {
   const block = DATA.validation[key];
   const el = document.getElementById("validation-table");
   if (!block || !block.rows) {
-    el.innerHTML = "<p class=\"meta\">No per-fold CSV for this dataset × species (not run or insufficient records).</p>";
+    el.innerHTML = \'<p class="meta">No per-fold CSV for this dataset × species (not run or insufficient records).</p>\';
     return;
   }
   let html = "<table><tr><th>Fold</th>";
   block.columns.forEach(col => { html += `<th>${col}</th>`; });
   html += "</tr>";
   block.rows.forEach(row => {
-    const cls = row.fold === "Mean" ? " class=\"mean\"" : "";
+    const cls = row.fold === "Mean" ? \' class="mean"\' : "";
     html += `<tr${cls}><td>${row.fold}</td>`;
     block.columns.forEach(col => {
       const k = col.replace(/ /g, "_");
