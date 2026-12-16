@@ -118,7 +118,7 @@ combined_med_project_ensemble <- function(bm.mod, env, presence_only) {
     em.algo = "EMmean",
     metric.select = metric_select,
     metric.eval = metrics,
-    var.import = 3L,
+    var.import = 0L,
     nb.cpu = 1L,
     seed.val = 42L
   )
@@ -203,7 +203,7 @@ run_one_combined_med <- function(species, env, reports_dir, maps_root, media_dir
         CV.strategy = "random",
         CV.nb.rep = 2L,
         CV.perc = 0.8,
-        CV.do.full.models = TRUE,
+        CV.do.full.models = FALSE,
         OPT.strategy = "bigboss",
         metric.eval = metrics_eval,
         var.import = 3L,
