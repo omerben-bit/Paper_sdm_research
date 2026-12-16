@@ -441,6 +441,55 @@ cmp_csv_path <- file.path(reports_dir, "model_comparison_summary.csv")
 utils::write.csv(comparison_csv, cmp_csv_path, row.names = FALSE)
 message("Wrote ", cmp_csv_path, " (", nrow(comparison_csv), " rows)")
 
+combined_summary_path <- file.path(reports_dir, "combined_med_fit_summary.csv")
+combined_vi_path <- file.path(reports_dir, "combined_med_variable_importance.csv")
+combined_fit <- if (file.exists(combined_summary_path)) {
+  read.csv(combined_summary_path, stringsAsFactors = FALSE)
+} else {
+  data.frame()
+}
+combined_vi <- if (file.exists(combined_vi_path)) {
+  read.csv(combined_vi_path, stringsAsFactors = FALSE)
+} else {
+  data.frame()
+}
+combined_med_bundle <- list()
+for (sp in DATASET_SPECIES) {
+  sid <- sp_slug(sp)
+  row <- if (nrow(combined_fit)) combined_fit[combined_fit$species == sp, , drop = FALSE] else data.frame()
+  vi_sp <- if (nrow(combined_vi)) {
+    v <- combined_vi[combined_vi$species == sp, , drop = FALSE]
+    if (nrow(v)) {
+      v <- v[order(-v$value), ]
+      lapply(seq_len(nrow(v)), function(i) {
+        list(
+          variable = v$variable[i],
+          value = round(v$value[i], 4),
+          model = v$model_metric[i]
+        )
+      })
+    } else {
+      list()
+    }
+  } else {
+    list()
+  }
+  map_png <- sprintf("media/combined_med_%s_suitability.png", sid)
+  vi_png <- sprintf("media/combined_med_%s_var_importance.png", sid)
+  combined_med_bundle[[sp]] <- list(
+    status = if (nrow(row)) row$status[1] else "not_run",
+    mode = if (nrow(row) && nzchar(row$mode[1])) row$mode[1] else NA,
+    algorithms = if (nrow(row)) row$algorithms[1] else NA,
+    n_presences = if (nrow(row)) row$n_presences[1] else NA,
+    n_absences = if (nrow(row)) row$n_absences[1] else NA,
+    skip_reason = if (nrow(row)) row$skip_reason[1] else "Run R/run_combined_med_sdm.R",
+    map_png = if (file.exists(file.path(reports_dir, map_png))) map_png else NA,
+    vi_png = if (file.exists(file.path(reports_dir, vi_png))) vi_png else NA,
+    variable_importance = vi_sp
+  )
+}
+data_bundle$combined_med <- combined_med_bundle
+
 json_data <- jsonlite::toJSON(data_bundle, auto_unbox = TRUE, null = "null", na = "null")
 
 html_head <- '<!DOCTYPE html>
@@ -503,19 +552,32 @@ html_head <- '<!DOCTYPE html>
   <motion id="vi-blurb"></p>
   <div id="vi-table"></div>
 </section>
+<section id="panel-combined-med">
+  <h2>5. Combined Mediterranean final models</h2>
+  <p>Multi-source calibration (GBIF presences + MEDITS / OBIS / Israel trawl PA where available), random 80/20 CV, <strong>full <code>STUDY_BBOX</code> projection</strong> on <code>data/env/sdm_env_stack.tif</code>. PA mode: GLM + MAXNET (production default); presence-only fallback: MAXNET.</p>
+  <div class="controls">
+    <div><label for="sel-combined-species">Species</label><br><select id="sel-combined-species"></select></div>
+  </div>
+  <div id="combined-med-blurb"></div>
+  <div id="combined-med-counts"></div>
+  <figure id="combined-map-fig" style="display:none"><img id="combined-map-img" src="" alt="Combined Med suitability" width="900"><figcaption>Ensemble mean suitability (EMmean)</figcaption></figure>
+  <figure id="combined-vi-fig" style="display:none"><img id="combined-vi-img" src="" alt="Variable importance" width="720"><figcaption>Mean variable importance across algorithms</figcaption></figure>
+  <div id="combined-vi-table"></div>
+</section>
 <section id="panel-env-cor">
-  <h2>5. Environmental predictor correlation</h2>
+  <h2>6. Environmental predictor correlation</h2>
   <p>Pearson <em>r</em> among the seven SDM layers on <code>data/env/sdm_env_stack.tif</code>, Mediterranean study bbox, random raster cells (pairwise complete).</p>
   <figure><img src="media/env_predictor_correlation.png" alt="Env predictor correlation heatmap" width="640"><figcaption id="env-cor-cap"></figcaption></figure>
   <div id="env-cor-table"></div>
 </section>
 <section>
-  <h2>6. Methods (all sources)</h2>
+  <h2>7. Methods (all sources)</h2>
   <ul>
     <li><strong>GBIF</strong> — presence-only; pseudo-background from env raster (not confirmed absences).</li>
     <li><strong>MEDITS</strong> — haul-level PA (species caught vs demersal hauls without species).</li>
     <li><strong>OBIS</strong> — PA only; absences from OBIS <code>absence: true</code> rows (<code>robis</code> / API <code>absence=include</code>); no PO fallback.</li>
     <li><strong>Israel trawl (TAU/IOLR)</strong> — haul-level PA from wide count matrices (<code>data/raw/israel_trawl/</code>); day vs night tows; absences = species not caught on sampled hauls with coordinates.</li>
+    <li><strong>Combined final model</strong> — merge calibrated sources per species (<code>R/combined_med_pa_builder.R</code>); dedupe by location; PA if absences ≥ <code>OBIS_MIN_ABSENCES</code>, else PO MAXNET on presences; project entire Mediterranean bbox.</li>
     <li><strong>Predictors:</strong> seven layers on <code>data/env/sdm_env_stack.tif</code> (CMEMS + GEBCO).</li>
   </ul>
 </section>
@@ -524,6 +586,7 @@ html_head <- '<!DOCTYPE html>
 const DATA = JSON.parse(document.getElementById("cv-data").textContent);
 const selSource = document.getElementById("sel-source");
 const selSpecies = document.getElementById("sel-species");
+const selCombinedSpecies = document.getElementById("sel-combined-species");
 function habitatBadge(h) {
   return `<span class="badge">${h}</span>`;
 }
@@ -713,6 +776,64 @@ function renderVI() {
   html += "</table>";
   el.innerHTML = html;
 }
+function renderCombinedMedOptions() {
+  if (!DATA.combined_med || !selCombinedSpecies) return;
+  selCombinedSpecies.innerHTML = "";
+  DATA.species.forEach(sp => {
+    const o = document.createElement("option");
+    o.value = sp.name;
+    o.textContent = sp.name + " " + sp.habitat;
+    selCombinedSpecies.appendChild(o);
+  });
+}
+function renderCombinedMed() {
+  if (!DATA.combined_med || !selCombinedSpecies) return;
+  const sp = selCombinedSpecies.value;
+  const block = DATA.combined_med[sp];
+  const blurb = document.getElementById("combined-med-blurb");
+  const counts = document.getElementById("combined-med-counts");
+  const mapFig = document.getElementById("combined-map-fig");
+  const viFig = document.getElementById("combined-vi-fig");
+  if (!block) {
+    blurb.innerHTML = \'<p class="meta">No combined-model metadata.</p>\';
+    return;
+  }
+  const ok = block.status === "ok";
+  blurb.innerHTML = ok
+    ? `<p><em>${sp}</em> · mode <strong>${block.mode}</strong> · algorithms ${block.algorithms}</p>`
+    : `<p class="meta"><em>${sp}</em> — ${block.status}: ${block.skip_reason || "—"}</p>`;
+  let html = "<table><tr><th>Metric</th><th>Value</th></tr>";
+  html += `<tr><td>Calibration presences</td><td>${fmt(block.n_presences)}</td></tr>`;
+  html += `<tr><td>Calibration absences</td><td>${fmt(block.n_absences)}</td></tr>`;
+  html += "</table>";
+  counts.innerHTML = html;
+  const mapImg = document.getElementById("combined-map-img");
+  if (block.map_png) {
+    mapImg.src = block.map_png;
+    mapFig.style.display = "block";
+  } else {
+    mapFig.style.display = "none";
+  }
+  const viImg = document.getElementById("combined-vi-img");
+  if (block.vi_png) {
+    viImg.src = block.vi_png;
+    viFig.style.display = "block";
+  } else {
+    viFig.style.display = "none";
+  }
+  const rows = block.variable_importance || [];
+  const el = document.getElementById("combined-vi-table");
+  if (!rows.length) {
+    el.innerHTML = \'<p class="meta">No variable-importance table for this species.</p>\';
+    return;
+  }
+  let vhtml = "<table><tr><th>Rank</th><th>Model</th><th>Variable</th><th>Importance</th></tr>";
+  rows.forEach((r, i) => {
+    vhtml += `<tr><td>${i+1}</td><td>${r.model}</td><td><code>${r.variable}</code></td><td>${Number(r.value).toFixed(4)}</td></tr>`;
+  });
+  vhtml += "</table>";
+  el.innerHTML = vhtml;
+}
 function refresh() {
   renderSpeciesOptions();
   renderCounts();
@@ -720,6 +841,8 @@ function refresh() {
   renderValidation();
   renderModelComparison();
   renderVI();
+  renderCombinedMedOptions();
+  renderCombinedMed();
   renderEnvCor();
 }
 document.getElementById("meta-line").textContent =
@@ -727,6 +850,9 @@ document.getElementById("meta-line").textContent =
 renderSourceOptions();
 selSource.addEventListener("change", refresh);
 selSpecies.addEventListener("change", () => { renderCounts(); renderValidation(); renderModelComparison(); renderVI(); });
+if (selCombinedSpecies) {
+  selCombinedSpecies.addEventListener("change", renderCombinedMed);
+}
 refresh();
 </script>
 </body>
@@ -777,6 +903,12 @@ for (png in c(
   "env_predictor_correlation.png"
 )) {
   copy_media(png)
+}
+if (dir.exists(media_dir)) {
+  comb_png <- list.files(media_dir, pattern = "^combined_med_.*\\.(png|PNG)$", full.names = FALSE)
+  for (png in comb_png) {
+    copy_media(png)
+  }
 }
 
 cor_csv <- file.path(reports_dir, "env_predictor_correlation.csv")
