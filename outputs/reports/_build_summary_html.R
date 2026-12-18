@@ -490,6 +490,57 @@ for (sp in DATASET_SPECIES) {
 }
 data_bundle$combined_med <- combined_med_bundle
 
+biooracle_summary_path <- file.path(reports_dir, "biooracle_2100_change_summary.csv")
+rel_under_reports <- function(abs_path) {
+  if (is.null(abs_path) || is.na(abs_path) || !nzchar(abs_path) || !file.exists(abs_path)) {
+    return(NA_character_)
+  }
+  p <- normalizePath(abs_path, winslash = "/", mustWork = TRUE)
+  base <- normalizePath(reports_dir, winslash = "/", mustWork = TRUE)
+  sub(paste0("^", base, "/?"), "", p)
+}
+biooracle_bundle <- list(
+  scenarios = list(
+    central = list(
+      slug = "central",
+      label = "Central — RCP4.5 (~SSP2-4.5)",
+      rcp = "RCP45"
+    ),
+    optimistic = list(
+      slug = "optimistic",
+      label = "Optimistic — RCP2.6",
+      rcp = "RCP26"
+    ),
+    pessimistic = list(
+      slug = "pessimistic",
+      label = "Pessimistic — RCP8.5",
+      rcp = "RCP85"
+    )
+  ),
+  note = paste(
+    "Bio-ORACLE 2.2 (BO22) 2100 mean temperature replaces CMEMS thetao/tob;",
+    "nppv, o2, mlotst, bathymetry unchanged from current sdm_env_stack.tif.",
+    "Delta maps: future ensemble minus current combined_med_ensemble.tif."
+  ),
+  maps = list()
+)
+if (file.exists(biooracle_summary_path)) {
+  bo_df <- read.csv(biooracle_summary_path, stringsAsFactors = FALSE)
+  for (i in seq_len(nrow(bo_df))) {
+    row <- bo_df[i, ]
+    key <- paste(row$species, row$scenario_slug, sep = "|")
+    biooracle_bundle$maps[[key]] <- list(
+      species = row$species,
+      scenario_slug = row$scenario_slug,
+      scenario_label = row$scenario_label,
+      future_png = rel_under_reports(row$future_png),
+      delta_png = rel_under_reports(row$delta_png),
+      pct_png = rel_under_reports(row$pct_png)
+    )
+  }
+}
+data_bundle$biooracle_2100 <- biooracle_bundle
+
 json_data <- jsonlite::toJSON(data_bundle, auto_unbox = TRUE, null = "null", na = "null")
 
 html_head <- '<!DOCTYPE html>
@@ -564,14 +615,26 @@ html_head <- '<!DOCTYPE html>
   <figure id="combined-vi-fig" style="display:none"><img id="combined-vi-img" src="" alt="Variable importance" width="720"><figcaption>Mean variable importance across algorithms</figcaption></figure>
   <div id="combined-vi-table"></div>
 </section>
+<section id="panel-biooracle-2100">
+  <h2>6. Climate 2100 — suitability change</h2>
+  <p>Re-project saved <strong>combined Med</strong> biomod2 ensembles onto Bio-ORACLE 2100 temperature stacks (three RCP scenarios). Compare to current suitability (§5).</p>
+  <div class="controls">
+    <div><label for="sel-bo-scenario">Scenario</label><br><select id="sel-bo-scenario"></select></div>
+    <div><label for="sel-bo-species">Species</label><br><select id="sel-bo-species"></select></div>
+  </div>
+  <div id="biooracle-blurb"></div>
+  <figure id="bo-future-fig" style="display:none"><img id="bo-future-img" src="" alt="2100 suitability" width="900"><figcaption>Projected ensemble suitability (2100)</figcaption></figure>
+  <figure id="bo-delta-fig" style="display:none"><img id="bo-delta-img" src="" alt="Delta suitability" width="900"><figcaption>Δ suitability (2100 − current)</figcaption></figure>
+  <figure id="bo-pct-fig" style="display:none"><img id="bo-pct-img" src="" alt="Percent change suitability" width="900"><figcaption>% change in suitability</figcaption></figure>
+</section>
 <section id="panel-env-cor">
-  <h2>6. Environmental predictor correlation</h2>
+  <h2>7. Environmental predictor correlation</h2>
   <p>Pearson <em>r</em> among the seven SDM layers on <code>data/env/sdm_env_stack.tif</code>, Mediterranean study bbox, random raster cells (pairwise complete).</p>
   <figure><img src="media/env_predictor_correlation.png" alt="Env predictor correlation heatmap" width="640"><figcaption id="env-cor-cap"></figcaption></figure>
   <div id="env-cor-table"></div>
 </section>
 <section>
-  <h2>7. Methods (all sources)</h2>
+  <h2>8. Methods (all sources)</h2>
   <ul>
     <li><strong>GBIF</strong> — presence-only; pseudo-background from env raster (not confirmed absences).</li>
     <li><strong>MEDITS</strong> — haul-level PA (species caught vs demersal hauls without species).</li>
@@ -587,6 +650,8 @@ const DATA = JSON.parse(document.getElementById("cv-data").textContent);
 const selSource = document.getElementById("sel-source");
 const selSpecies = document.getElementById("sel-species");
 const selCombinedSpecies = document.getElementById("sel-combined-species");
+const selBoScenario = document.getElementById("sel-bo-scenario");
+const selBoSpecies = document.getElementById("sel-bo-species");
 function habitatBadge(h) {
   return `<span class="badge">${h}</span>`;
 }
@@ -834,6 +899,58 @@ function renderCombinedMed() {
   vhtml += "</table>";
   el.innerHTML = vhtml;
 }
+function renderBiooracleScenarioOptions() {
+  if (!DATA.biooracle_2100 || !selBoScenario) return;
+  selBoScenario.innerHTML = "";
+  const scenarios = DATA.biooracle_2100.scenarios || {};
+  Object.keys(scenarios).forEach(key => {
+    const sc = scenarios[key];
+    const o = document.createElement("option");
+    o.value = sc.slug;
+    o.textContent = sc.label;
+    selBoScenario.appendChild(o);
+  });
+}
+function renderBiooracleSpeciesOptions() {
+  if (!DATA.biooracle_2100 || !selBoSpecies) return;
+  selBoSpecies.innerHTML = "";
+  DATA.species.forEach(sp => {
+    const o = document.createElement("option");
+    o.value = sp.name;
+    o.textContent = sp.name + " " + sp.habitat;
+    selBoSpecies.appendChild(o);
+  });
+}
+function setBoFigure(figId, imgId, src) {
+  const fig = document.getElementById(figId);
+  const img = document.getElementById(imgId);
+  if (src) {
+    img.src = src;
+    fig.style.display = "block";
+  } else {
+    fig.style.display = "none";
+  }
+}
+function renderBiooracle2100() {
+  const blurb = document.getElementById("biooracle-blurb");
+  if (!DATA.biooracle_2100 || !blurb) return;
+  const note = DATA.biooracle_2100.note || "";
+  const sp = selBoSpecies ? selBoSpecies.value : "";
+  const slug = selBoScenario ? selBoScenario.value : "";
+  const key = sp + "|" + slug;
+  const maps = (DATA.biooracle_2100.maps || {})[key];
+  if (!maps) {
+    blurb.innerHTML = `<p class="meta">${note}</p><p class="meta">No maps for <em>${sp}</em> · scenario <code>${slug}</code>. Run <code>R/run_biooracle_2100_change.R</code>.</p>`;
+    setBoFigure("bo-future-fig", "bo-future-img", null);
+    setBoFigure("bo-delta-fig", "bo-delta-img", null);
+    setBoFigure("bo-pct-fig", "bo-pct-img", null);
+    return;
+  }
+  blurb.innerHTML = `<p class="meta">${note}</p><p><em>${maps.species}</em> · ${maps.scenario_label}</p>`;
+  setBoFigure("bo-future-fig", "bo-future-img", maps.future_png);
+  setBoFigure("bo-delta-fig", "bo-delta-img", maps.delta_png);
+  setBoFigure("bo-pct-fig", "bo-pct-img", maps.pct_png);
+}
 function refresh() {
   renderSpeciesOptions();
   renderCounts();
@@ -843,6 +960,9 @@ function refresh() {
   renderVI();
   renderCombinedMedOptions();
   renderCombinedMed();
+  renderBiooracleScenarioOptions();
+  renderBiooracleSpeciesOptions();
+  renderBiooracle2100();
   renderEnvCor();
 }
 document.getElementById("meta-line").textContent =
@@ -852,6 +972,12 @@ selSource.addEventListener("change", refresh);
 selSpecies.addEventListener("change", () => { renderCounts(); renderValidation(); renderModelComparison(); renderVI(); });
 if (selCombinedSpecies) {
   selCombinedSpecies.addEventListener("change", renderCombinedMed);
+}
+if (selBoScenario) {
+  selBoScenario.addEventListener("change", renderBiooracle2100);
+}
+if (selBoSpecies) {
+  selBoSpecies.addEventListener("change", renderBiooracle2100);
 }
 refresh();
 </script>
@@ -908,6 +1034,17 @@ if (dir.exists(media_dir)) {
   comb_png <- list.files(media_dir, pattern = "^combined_med_.*\\.(png|PNG)$", full.names = FALSE)
   for (png in comb_png) {
     copy_media(png)
+  }
+}
+bo_media <- file.path(media_dir, "biooracle_2100")
+if (dir.exists(bo_media)) {
+  bo_pngs <- list.files(bo_media, pattern = "\\.(png|PNG)$", full.names = TRUE)
+  for (src in bo_pngs) {
+    rel <- file.path("biooracle_2100", basename(src))
+    for (dest_dir in unique(c(file.path(media_dir, "biooracle_2100"), file.path(store_media, "biooracle_2100")))) {
+      dir.create(dest_dir, recursive = TRUE, showWarnings = FALSE)
+      file.copy(src, file.path(dest_dir, basename(src)), overwrite = TRUE)
+    }
   }
 }
 
