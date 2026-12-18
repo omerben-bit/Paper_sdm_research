@@ -90,7 +90,48 @@ combined_med_vi_plot <- function(vi_df, out_png, title) {
   invisible(TRUE)
 }
 
-combined_med_project_ensemble <- function(bm.mod, env, presence_only) {
+combined_med_fallback_emmean_tif <- function(bm.proj, work_dir) {
+  sp_dirs <- list.dirs(work_dir, recursive = FALSE, full.names = TRUE)
+  if (!length(sp_dirs)) {
+    sp_dirs <- work_dir
+  } else {
+    sp_dirs <- sp_dirs[!grepl("^\\.BIOMOD", basename(sp_dirs))]
+  }
+  proj_dirs <- unlist(lapply(sp_dirs, function(sd) {
+    list.dirs(sd, recursive = FALSE, full.names = TRUE)
+  }))
+  proj_dirs <- proj_dirs[grepl("^proj_", basename(proj_dirs))]
+  if (!length(proj_dirs)) {
+    return(NULL)
+  }
+  stack_tifs <- character()
+  for (pd in proj_dirs) {
+    cand <- list.files(
+      pd,
+      pattern = "\\.tif$",
+      full.names = TRUE,
+      ignore.case = TRUE
+    )
+    cand <- cand[!grepl("ClampingMask", cand, ignore.case = TRUE)]
+    stack_tifs <- c(stack_tifs, cand)
+  }
+  if (!length(stack_tifs)) {
+    return(NULL)
+  }
+  stack_tif <- stack_tifs[[1L]]
+  r_stack <- terra::rast(stack_tif)
+  if (terra::nlyr(r_stack) < 1L) {
+    return(NULL)
+  }
+  r_mean <- terra::mean(r_stack, na.rm = TRUE)
+  terra::names(r_mean) <- "EMmean_manual"
+  out_tif <- file.path(dirname(stack_tif), "proj_med_current_EMmean_manual.tif")
+  terra::writeRaster(r_mean, out_tif, overwrite = TRUE)
+  combined_med_log("FALLBACK EMmean manual mean of", terra::nlyr(r_stack), "layers ->", out_tif)
+  out_tif
+}
+
+combined_med_project_ensemble <- function(bm.mod, env, presence_only, work_dir = ".") {
   roc_metric <- "ROC"
   if (requireNamespace("biomod2", quietly = TRUE)) {
     v <- as.character(utils::packageVersion("biomod2"))
@@ -111,24 +152,40 @@ combined_med_project_ensemble <- function(bm.mod, env, presence_only) {
     models.chosen = "all",
     nb.cpu = 1L
   )
-  bm.em <- biomod2::BIOMOD_EnsembleModeling(
-    bm.mod = bm.mod,
-    models.chosen = "all",
-    em.by = "all",
-    em.algo = "EMmean",
-    metric.select = metric_select,
-    metric.eval = metrics,
-    var.import = 0L,
-    nb.cpu = 1L,
-    seed.val = 42L
+  em_ok <- tryCatch(
+    {
+      bm.em <- biomod2::BIOMOD_EnsembleModeling(
+        bm.mod = bm.mod,
+        models.chosen = "all",
+        em.by = "all",
+        em.algo = "EMmean",
+        metric.select = metric_select,
+        metric.eval = metrics,
+        var.import = 0L,
+        nb.cpu = 1L,
+        seed.val = 42L,
+        do.progress = FALSE
+      )
+      bm.em.proj <- biomod2::BIOMOD_EnsembleForecasting(
+        bm.em = bm.em,
+        bm.proj = bm.proj,
+        models.chosen = "all",
+        nb.cpu = 1L
+      )
+      list(ensemble.mod = bm.em, ensemble.proj = bm.em.proj, fallback_tif = NULL)
+    },
+    error = function(e) {
+      combined_med_log("WARN ensemble failed —", conditionMessage(e), "| using manual EMmean")
+      fb <- combined_med_fallback_emmean_tif(bm.proj, work_dir)
+      list(ensemble.mod = NULL, ensemble.proj = NULL, fallback_tif = fb)
+    }
   )
-  bm.em.proj <- biomod2::BIOMOD_EnsembleForecasting(
-    bm.em = bm.em,
-    bm.proj = bm.proj,
-    models.chosen = "all",
-    nb.cpu = 1L
+  list(
+    single.proj = bm.proj,
+    ensemble.mod = em_ok$ensemble.mod,
+    ensemble.proj = em_ok$ensemble.proj,
+    fallback_tif = em_ok$fallback_tif
   )
-  list(single.proj = bm.proj, ensemble.mod = bm.em, ensemble.proj = bm.em.proj)
 }
 
 combined_med_map_plot <- function(r, pa_pres, out_png, title) {
@@ -206,12 +263,12 @@ run_one_combined_med <- function(species, env, reports_dir, maps_root, media_dir
         CV.do.full.models = FALSE,
         OPT.strategy = "bigboss",
         metric.eval = metrics_eval,
-        var.import = 3L,
+        var.import = 0L,
         nb.cpu = 1L,
         seed.val = 42L
       )
 
-      ens <- combined_med_project_ensemble(bm.mod, env, presence_only)
+      ens <- combined_med_project_ensemble(bm.mod, env, presence_only, work_dir = model_dir)
       vi_chunk <- combined_med_export_vi(bm.mod, species, sp_name, mode, modeling_id)
       list(
         bm.mod = bm.mod,
@@ -285,6 +342,11 @@ run_one_combined_med <- function(species, env, reports_dir, maps_root, media_dir
     vi = vi_chunk
   )
 }
+
+# --- main (skipped when sourced) ---------------------------------------------
+if (sys.nframe() > 0L) {
+  invisible(TRUE)
+} else {
 
 # --- setup -------------------------------------------------------------------
 source("R/config.R")
@@ -375,3 +437,5 @@ combined_med_log(
   " skipped=", sum(fit_summary$status == "skipped"),
   " error=", sum(fit_summary$status == "error")
 )
+
+}

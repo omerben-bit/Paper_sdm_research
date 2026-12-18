@@ -141,7 +141,7 @@ biomod2_project_and_ensemble <- function(bm.mod, env, proj.name = "current") {
 }
 
 find_ensemble_projection_tif <- function(search_root) {
-  for (pat in c("ensemble", "EMmean", "proj_current")) {
+  for (pat in c("ensemble", "EMmean", "EMmean_manual", "proj_current")) {
     tifs <- list.files(
       search_root,
       pattern = paste0(pat, ".*\\.tif$"),

@@ -541,6 +541,24 @@ if (file.exists(biooracle_summary_path)) {
 }
 data_bundle$biooracle_2100 <- biooracle_bundle
 
+kumo_metrics_path <- file.path(reports_dir, "kumo_tabular_all_species_metrics.json")
+kumo_bundle <- list(
+  note = paste(
+    "NVIDIA KumoTabular (size=small, CPU) on exported combined Med PA + env.",
+    "Stratified train/test split matches R/export_combined_med_pa_tabular.R;",
+    "context capped at 1500 train rows; holdout metrics only (no Med-wide projection).",
+    "GLM column: sklearn logistic regression on full train split."
+  ),
+  rows = list()
+)
+if (file.exists(kumo_metrics_path)) {
+  kumo_raw <- jsonlite::fromJSON(kumo_metrics_path, simplifyDataFrame = FALSE)
+  if (is.list(kumo_raw)) {
+    kumo_bundle$rows <- kumo_raw
+  }
+}
+data_bundle$kumo_tabular <- kumo_bundle
+
 json_data <- jsonlite::toJSON(data_bundle, auto_unbox = TRUE, null = "null", na = "null")
 
 html_head <- '<!DOCTYPE html>
@@ -614,6 +632,11 @@ html_head <- '<!DOCTYPE html>
   <figure id="combined-map-fig" style="display:none"><img id="combined-map-img" src="" alt="Combined Med suitability" width="900"><figcaption>Ensemble mean suitability (EMmean)</figcaption></figure>
   <figure id="combined-vi-fig" style="display:none"><img id="combined-vi-img" src="" alt="Variable importance" width="720"><figcaption>Mean variable importance across algorithms</figcaption></figure>
   <div id="combined-vi-table"></div>
+</section>
+<section id="panel-kumo-tabular">
+  <h2>5b. Kumo tabular holdout (CPU)</h2>
+  <p id="kumo-tabular-blurb" class="meta"></p>
+  <div id="kumo-tabular-table"></div>
 </section>
 <section id="panel-biooracle-2100">
   <h2>6. Climate 2100 — suitability change</h2>
@@ -899,6 +922,30 @@ function renderCombinedMed() {
   vhtml += "</table>";
   el.innerHTML = vhtml;
 }
+function renderKumoTabular() {
+  const blurb = document.getElementById("kumo-tabular-blurb");
+  const el = document.getElementById("kumo-tabular-table");
+  if (!blurb || !el) return;
+  const block = DATA.kumo_tabular;
+  if (!block || !block.rows || !block.rows.length) {
+    blurb.textContent = block && block.note
+      ? block.note + " Run scripts/run_kumo_tabular_all_species.py after combined Med status=ok species are ready."
+      : "No Kumo tabular metrics JSON yet.";
+    el.innerHTML = "";
+    return;
+  }
+  blurb.textContent = block.note || "";
+  const f3 = (x) => (x === null || x === undefined || Number.isNaN(Number(x))) ? "—" : Number(x).toFixed(3);
+  const f1 = (x) => (x === null || x === undefined || Number.isNaN(Number(x))) ? "—" : Number(x).toFixed(1);
+  let html = "<table><tr><th>Species</th><th>n_train</th><th>n_test</th><th>GLM TSS</th><th>GLM AUC</th><th>Kumo TSS</th><th>Kumo AUC</th><th>sec</th><th>RAM MB</th><th>Error</th></tr>";
+  block.rows.forEach(r => {
+    html += `<tr><td>${r.species || "—"}</td><td>${fmt(r.n_train)}</td><td>${fmt(r.n_test)}</td>`;
+    html += `<td>${f3(r.glm_tss)}</td><td>${f3(r.glm_auc)}</td><td>${f3(r.kumo_tss)}</td><td>${f3(r.kumo_auc)}</td>`;
+    html += `<td>${f1(r.wall_seconds)}</td><td>${f1(r.peak_ram_mb)}</td><td>${r.kumo_error || ""}</td></tr>`;
+  });
+  html += "</table>";
+  el.innerHTML = html;
+}
 function renderBiooracleScenarioOptions() {
   if (!DATA.biooracle_2100 || !selBoScenario) return;
   selBoScenario.innerHTML = "";
@@ -960,6 +1007,7 @@ function refresh() {
   renderVI();
   renderCombinedMedOptions();
   renderCombinedMed();
+  renderKumoTabular();
   renderBiooracleScenarioOptions();
   renderBiooracleSpeciesOptions();
   renderBiooracle2100();
@@ -1039,11 +1087,19 @@ if (dir.exists(media_dir)) {
 bo_media <- file.path(media_dir, "biooracle_2100")
 if (dir.exists(bo_media)) {
   bo_pngs <- list.files(bo_media, pattern = "\\.(png|PNG)$", full.names = TRUE)
+  bo_dest_roots <- unique(c(
+    file.path(store_media, "biooracle_2100"),
+    file.path(store_docs, "media", "biooracle_2100"),
+    file.path(dirname(PROJECT_ROOT), "media", "biooracle_2100")
+  ))
   for (src in bo_pngs) {
-    rel <- file.path("biooracle_2100", basename(src))
-    for (dest_dir in unique(c(file.path(media_dir, "biooracle_2100"), file.path(store_media, "biooracle_2100")))) {
+    srcn <- normalizePath(src, winslash = "/", mustWork = TRUE)
+    for (dest_dir in bo_dest_roots) {
       dir.create(dest_dir, recursive = TRUE, showWarnings = FALSE)
-      file.copy(src, file.path(dest_dir, basename(src)), overwrite = TRUE)
+      dest <- normalizePath(file.path(dest_dir, basename(src)), winslash = "/", mustWork = FALSE)
+      if (!identical(srcn, dest) && file.exists(srcn)) {
+        file.copy(srcn, dest, overwrite = TRUE)
+      }
     }
   }
 }
@@ -1053,6 +1109,16 @@ if (file.exists(cor_csv)) {
   for (d in c(store_docs, file.path(dirname(PROJECT_ROOT), "media"))) {
     dir.create(d, recursive = TRUE, showWarnings = FALSE)
     file.copy(cor_csv, file.path(d, basename(cor_csv)), overwrite = TRUE)
+  }
+}
+if (file.exists(kumo_metrics_path)) {
+  kumo_src <- normalizePath(kumo_metrics_path, winslash = "/", mustWork = TRUE)
+  for (d in c(store_docs)) {
+    dir.create(d, recursive = TRUE, showWarnings = FALSE)
+    dest <- normalizePath(file.path(d, basename(kumo_metrics_path)), winslash = "/", mustWork = FALSE)
+    if (!identical(kumo_src, dest) && file.exists(kumo_src)) {
+      file.copy(kumo_src, dest, overwrite = TRUE)
+    }
   }
 }
 

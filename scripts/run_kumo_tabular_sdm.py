@@ -196,6 +196,7 @@ def main() -> int:
     parser.add_argument("--max-context-rows", type=int, default=1500)
     parser.add_argument("--query-batch-size", type=int, default=256)
     parser.add_argument("--context-seed", type=int, default=42)
+    parser.add_argument("--species", default=None, help="Override species label in metrics JSON")
     parser.add_argument(
         "--out",
         type=Path,
@@ -246,7 +247,7 @@ def main() -> int:
     )
 
     results = {
-        "species": meta.get("species"),
+        "species": args.species or meta.get("species"),
         "n_train_full": len(train),
         "n_context": len(context),
         "n_test_holdout": len(test),

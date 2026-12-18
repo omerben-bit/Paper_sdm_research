@@ -1,0 +1,110 @@
+[
+  {
+    "species": "Boops boops",
+    "n_train": 14357,
+    "n_test": 3589,
+    "glm_tss": 0.2724035006758463,
+    "glm_auc": 0.7081877184223664,
+    "kumo_tss": 0.5465175502823949,
+    "kumo_auc": 0.8568487117998915,
+    "wall_seconds": 228.03,
+    "peak_ram_mb": 4.1,
+    "kumo_error": null
+  },
+  {
+    "species": "Sparus aurata",
+    "n_train": 3888,
+    "n_test": 972,
+    "glm_tss": 0.5836885478829212,
+    "glm_auc": 0.8228884468441162,
+    "kumo_tss": 0.7161125319693094,
+    "kumo_auc": 0.9520634018502732,
+    "wall_seconds": 60.0,
+    "peak_ram_mb": 3.8,
+    "kumo_error": null
+  },
+  {
+    "species": "Mullus surmuletus",
+    "n_train": 14376,
+    "n_test": 3594,
+    "glm_tss": 0.23357195563378053,
+    "glm_auc": 0.6540722174596887,
+    "kumo_tss": 0.49827747766312447,
+    "kumo_auc": 0.8232013879443227,
+    "wall_seconds": 223.85,
+    "peak_ram_mb": 4.1,
+    "kumo_error": null
+  },
+  {
+    "species": "Pagrus pagrus",
+    "n_train": 4637,
+    "n_test": 1159,
+    "glm_tss": 0.30425735184355873,
+    "glm_auc": 0.706389013285565,
+    "kumo_tss": 0.6074100612031645,
+    "kumo_auc": 0.8938199731303179,
+    "wall_seconds": 74.76,
+    "peak_ram_mb": 3.8,
+    "kumo_error": null
+  },
+  {
+    "species": "Engraulis encrasicolus",
+    "n_train": 14361,
+    "n_test": 3590,
+    "glm_tss": 0.4453596281861487,
+    "glm_auc": 0.767824367805674,
+    "kumo_tss": 0.6384873158302868,
+    "kumo_auc": 0.8881386144596514,
+    "wall_seconds": 226.13,
+    "peak_ram_mb": 4.1,
+    "kumo_error": null
+  },
+  {
+    "species": "Sardina pilchardus",
+    "n_train": 14363,
+    "n_test": 3590,
+    "glm_tss": 0.483504033354482,
+    "glm_auc": 0.8045347857941327,
+    "kumo_tss": 0.6289830004934691,
+    "kumo_auc": 0.8831227277762671,
+    "wall_seconds": 228.97,
+    "peak_ram_mb": 4.1,
+    "kumo_error": null
+  },
+  {
+    "species": "Sardinella aurita",
+    "n_train": 3072,
+    "n_test": 768,
+    "glm_tss": 0.4210460772104607,
+    "glm_auc": 0.7773246160232461,
+    "kumo_tss": 0.6122872561228725,
+    "kumo_auc": 0.9029957105299572,
+    "wall_seconds": 46.55,
+    "peak_ram_mb": 3.8,
+    "kumo_error": null
+  },
+  {
+    "species": "Micromesistius poutassou",
+    "n_train": 14146,
+    "n_test": 3536,
+    "glm_tss": 0.427278603749192,
+    "glm_auc": 0.7781682576731819,
+    "kumo_tss": 0.5672628025569204,
+    "kumo_auc": 0.8725444696964526,
+    "wall_seconds": 211.72,
+    "peak_ram_mb": 4.1,
+    "kumo_error": null
+  },
+  {
+    "species": "Trachurus mediterraneus",
+    "n_train": 14351,
+    "n_test": 3587,
+    "glm_tss": 0.3960588606645892,
+    "glm_auc": 0.7697312132136598,
+    "kumo_tss": 0.5202733608617911,
+    "kumo_auc": 0.8439270012840173,
+    "wall_seconds": 232.68,
+    "peak_ram_mb": 4.1,
+    "kumo_error": null
+  }
+]
