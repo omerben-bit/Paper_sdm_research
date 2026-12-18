@@ -1,0 +1,26 @@
+{
+  "species": "Boops boops",
+  "n_train_full": 14357,
+  "n_context": 1500,
+  "n_test_holdout": 3589,
+  "max_context_rows": 1500,
+  "features": [
+    "thetao",
+    "tob",
+    "nppv",
+    "mlotst",
+    "o2",
+    "gebco_bathy",
+    "gebco_slope"
+  ],
+  "metrics": [
+    {
+      "model": "sklearn_logistic_glm_proxy",
+      "n_train": 14357,
+      "tss": 0.2724035006758463,
+      "roc_auc": 0.7081896071403613,
+      "wall_seconds": 0.08
+    }
+  ],
+  "notes": "v1 evaluates holdout points only \u2014 not a full Mediterranean suitability grid. Use CPU + small KumoTabular; batch queries to cap RAM."
+}
