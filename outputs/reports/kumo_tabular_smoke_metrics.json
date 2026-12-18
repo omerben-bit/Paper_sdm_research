@@ -18,8 +18,21 @@
       "model": "sklearn_logistic_glm_proxy",
       "n_train": 14357,
       "tss": 0.2724035006758463,
-      "roc_auc": 0.7081896071403613,
-      "wall_seconds": 0.08
+      "roc_auc": 0.7081877184223664,
+      "wall_seconds": 0.07
+    },
+    {
+      "model": "kumo_tabular_small",
+      "device": "cpu",
+      "num_estimators": 4,
+      "n_context": 1500,
+      "n_query": 3589,
+      "query_batch_size": 256,
+      "query_batches": 15,
+      "tss": 0.5507999035494677,
+      "roc_auc": 0.8575346312183679,
+      "wall_seconds": 238.15,
+      "peak_ram_mb": 4.1
     }
   ],
   "notes": "v1 evaluates holdout points only \u2014 not a full Mediterranean suitability grid. Use CPU + small KumoTabular; batch queries to cap RAM."

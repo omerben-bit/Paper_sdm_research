@@ -84,14 +84,31 @@ def run_glm_holdout(
 
 
 def _proba_from_kumo_output(out) -> np.ndarray:
-    if hasattr(out, "detach"):
-        out = out.detach().cpu().numpy()
-    elif hasattr(out, "numpy"):
-        out = out.numpy()
-    out = np.asarray(out)
-    if out.ndim == 2 and out.shape[1] >= 2:
-        return out[:, 1].astype(float)
-    return out.reshape(-1).astype(float)
+    """Map KumoTabular classification output to P(y=1) per query row."""
+    import sdm
+    import torch
+
+    # ICL forward returns TableTensor; detach() is not implemented for it.
+    if isinstance(out, sdm.TableTensor):
+        frame = out.to_pandas()
+        if frame.empty:
+            raise ValueError("Empty Kumo classification output")
+        for col in ("1", "True", "true"):
+            if col in frame.columns:
+                return frame[col].to_numpy(dtype=float)
+        if frame.shape[1] >= 2:
+            if "1" in frame.columns:
+                return frame["1"].to_numpy(dtype=float)
+            return frame.iloc[:, 1].to_numpy(dtype=float)
+        return frame.iloc[:, 0].to_numpy(dtype=float)
+
+    if isinstance(out, torch.Tensor):
+        arr = out.cpu().numpy()
+    else:
+        arr = np.asarray(out.numpy() if hasattr(out, "numpy") else out)
+    if arr.ndim == 2 and arr.shape[1] >= 2:
+        return arr[:, 1].astype(float)
+    return arr.reshape(-1).astype(float)
 
 
 def run_kumo_holdout_cpu(
