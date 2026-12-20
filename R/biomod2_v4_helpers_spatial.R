@@ -520,7 +520,8 @@ spatial_cv_metric_key_order <- function(keys, source = NULL) {
     c(
       "MAXNET_BOYCE", "MAXNET_ROC",
       "RF_BOYCE", "RF_ROC",
-      "GAM_BOYCE", "GAM_ROC"
+      "GAM_BOYCE", "GAM_ROC",
+      "KUMO_BOYCE", "KUMO_ROC"
     )
   } else if (identical(source, "medits") || identical(source, "obis")) {
     c(
@@ -528,7 +529,8 @@ spatial_cv_metric_key_order <- function(keys, source = NULL) {
       "MAXNET_TSS", "MAXNET_ROC",
       "RF_TSS", "RF_ROC",
       "XGBOOST_TSS", "XGBOOST_ROC",
-      "GAM_TSS", "GAM_ROC"
+      "GAM_TSS", "GAM_ROC",
+      "KUMO_TSS", "KUMO_ROC"
     )
   } else {
     character()

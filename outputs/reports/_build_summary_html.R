@@ -189,12 +189,12 @@ israel_day_algos <- detect_algos("israel_trawl_day")
 israel_night_algos <- detect_algos("israel_trawl_night")
 
 # Full pipeline lists when SPATIAL_CV_EXTRA_MODELS=TRUE (see spatial_cv_models()).
-gbif_comparison_algos <- c("MAXNET", "RF", "GAM")
-pa_comparison_algos <- c("GLM", "MAXNET", "RF", "XGBOOST", "GAM")
-gbif_algo_order <- gbif_comparison_algos
-med_algo_order <- pa_comparison_algos
-obis_algo_order <- pa_comparison_algos
-israel_algo_order <- pa_comparison_algos
+gbif_comparison_algos <- c("MAXNET", "RF", "GAM", "KUMO")
+pa_comparison_algos <- c("GLM", "MAXNET", "RF", "XGBOOST", "GAM", "KUMO")
+gbif_algo_order <- c(gbif_comparison_algos, setdiff(gbif_algos, gbif_comparison_algos))
+med_algo_order <- c(pa_comparison_algos, setdiff(med_algos, pa_comparison_algos))
+obis_algo_order <- c(pa_comparison_algos, setdiff(obis_algos, pa_comparison_algos))
+israel_algo_order <- c(pa_comparison_algos, setdiff(israel_day_algos, pa_comparison_algos))
 
 order_algos <- function(have, template) {
   x <- template[template %in% have]
@@ -280,9 +280,23 @@ israel_night_cols <- metric_cols(israel_night_algos, c("TSS", "ROC"))
 vi_path <- file.path(reports_dir, "spatial_cv_variable_importance.csv")
 vi <- if (file.exists(vi_path)) read.csv(vi_path, stringsAsFactors = FALSE) else data.frame()
 
+kumo_winner_path <- file.path(reports_dir, "kumo_spatial_cv_winner_summary.csv")
+kumo_winners <- if (file.exists(kumo_winner_path)) {
+  read.csv(kumo_winner_path, stringsAsFactors = FALSE)
+} else {
+  data.frame()
+}
+
 vi_for <- function(source, species, model = NULL) {
   if (!nrow(vi)) return(list())
-  p <- vi[vi$fold == "mean_across_folds" & vi$importance_metric == "biomod2_var_imp", ]
+  use_kumo <- nrow(kumo_winners) > 0 &&
+    any(
+      kumo_winners$source == source &
+        kumo_winners$species == species &
+        kumo_winners$used_kumo_for_map == "yes"
+    )
+  metric <- if (use_kumo) "kumo_perm_imp" else "biomod2_var_imp"
+  p <- vi[vi$fold == "mean_across_folds" & vi$importance_metric == metric, ]
   p <- p[p$source == source & p$species == species, ]
   if (!is.null(model) && nzchar(model)) {
     p <- p[p$model == model, ]
@@ -363,6 +377,12 @@ data_bundle <- list(
   validation = list(),
   model_comparison = list(),
   variable_importance = list(),
+  spatial_cv_maps = list(),
+  kumo_spatial_cv_winners = if (nrow(kumo_winners)) {
+    lapply(seq_len(nrow(kumo_winners)), function(i) as.list(kumo_winners[i, , drop = FALSE]))
+  } else {
+    list()
+  },
   env_correlation = if (!is.null(env_cor)) {
     list(
       n_cells = env_cor$n_cells,
@@ -434,6 +454,9 @@ for (sp in DATASET_SPECIES) {
       }
     }
     data_bundle$variable_importance[[key]] <- vi_for(src, sp)
+    map_rel <- sprintf("media/spatial_cv_%s_%s_kumo_suitability.png", src, sid)
+    map_full <- file.path(reports_dir, map_rel)
+    data_bundle$spatial_cv_maps[[key]] <- if (file.exists(map_full)) map_rel else NA_character_
   }
 }
 
@@ -615,10 +638,11 @@ html_head <- '<!DOCTYPE html>
   <h3>Model comparison (mean hold-out)</h3>
   <p class="meta" id="model-cmp-blurb">Algorithms from the spatial CV pipeline (<code>SPATIAL_CV_EXTRA_MODELS</code>); em dash if not fitted or missing from per-fold CSV.</p>
   <div id="model-comparison-table"></div>
+  <figure id="spatial-cv-map-fig" style="display:none"><img id="spatial-cv-map-img" src="" alt="Spatial CV suitability map" width="900"><figcaption id="spatial-cv-map-cap">Kumo suitability (winner mean validation)</figcaption></figure>
 </section>
 <section id="panel-vi" class="panel active">
   <h2>4. Variable importance</h2>
-  <motion id="vi-blurb"></p>
+  <p id="vi-blurb" class="meta"></p>
   <div id="vi-table"></div>
 </section>
 <section id="panel-combined-med">
@@ -634,7 +658,7 @@ html_head <- '<!DOCTYPE html>
   <div id="combined-vi-table"></div>
 </section>
 <section id="panel-kumo-tabular">
-  <h2>5b. Kumo tabular holdout (CPU)</h2>
+  <h2>5b. Kumo tabular (random holdout vs spatial 5-fold)</h2>
   <p id="kumo-tabular-blurb" class="meta"></p>
   <div id="kumo-tabular-table"></div>
 </section>
@@ -820,6 +844,26 @@ function renderModelComparison() {
   document.getElementById("model-cmp-blurb").textContent =
     info.label + " · mean validation across k=5 folds · " +
     pri + " + " + sec + " · pipeline: " + (info.comparison_algos || []).join(", ");
+  renderSpatialCvMap();
+}
+function renderSpatialCvMap() {
+  const src = selSource.value;
+  const sp = selSpecies.value;
+  const key = src + "|" + sp;
+  const fig = document.getElementById("spatial-cv-map-fig");
+  const img = document.getElementById("spatial-cv-map-img");
+  if (!fig || !img || !DATA.spatial_cv_maps) {
+    return;
+  }
+  const mapPath = DATA.spatial_cv_maps[key];
+  if (mapPath) {
+    img.src = mapPath;
+    fig.style.display = "block";
+    document.getElementById("spatial-cv-map-cap").textContent =
+      "Kumo suitability map (trained on all folds; shown when Kumo wins mean validation).";
+  } else {
+    fig.style.display = "none";
+  }
 }
 function renderEnvCor() {
   const panel = document.getElementById("panel-env-cor");
@@ -853,8 +897,11 @@ function renderVI() {
   const key = src + "|" + sp;
   const rows = DATA.variable_importance[key] || [];
   const el = document.getElementById("vi-table");
+  const kw = (DATA.kumo_spatial_cv_winners || []).find(
+    r => r.source === src && r.species === sp && r.used_kumo_for_map === "yes"
+  );
   document.getElementById("vi-blurb").textContent = rows.length
-    ? "Mean across folds (biomod2_var_imp)."
+    ? (kw ? "Kumo won mean validation — permutation importance (kumo_perm_imp)." : "Mean across folds (biomod2_var_imp).")
     : "No variable-importance rows for this selection.";
   if (!rows.length) { el.innerHTML = ""; return; }
   let html = "<table><tr><th>Rank</th><th>Model</th><th>Variable</th><th>Importance</th></tr>";
