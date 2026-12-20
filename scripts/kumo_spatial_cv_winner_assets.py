@@ -28,7 +28,7 @@ def permutation_importance(
     df: pd.DataFrame,
     features: list[str],
     max_context_rows: int = 1500,
-    n_repeats: int = 3,
+    n_repeats: int = 1,
     seed: int = 42,
 ) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
@@ -61,6 +61,17 @@ def permutation_importance(
     return out
 
 
+def _grid_xy(grid: pd.DataFrame) -> pd.DataFrame:
+    g = grid.copy()
+    if "x" not in g.columns or "y" not in g.columns:
+        if {"lon", "lat"}.issubset(g.columns):
+            g["x"] = g["lon"]
+            g["y"] = g["lat"]
+        else:
+            raise KeyError("Grid parquet needs x/y or lon/lat columns")
+    return g
+
+
 def score_grid_parquet(
     train_df: pd.DataFrame,
     grid_path: Path,
@@ -69,7 +80,9 @@ def score_grid_parquet(
     out_csv: Path,
     query_batch_size: int = 512,
 ) -> None:
-    grid = pd.read_parquet(grid_path)
+    grid = _grid_xy(pd.read_parquet(grid_path))
+    if len(grid) > 5000:
+        grid = grid.sample(n=5000, random_state=42).reset_index(drop=True)
     qcols = [c for c in features if c in grid.columns]
     if len(qcols) != len(features):
         missing = set(features) - set(qcols)
@@ -143,15 +156,34 @@ def main() -> int:
         vi["species"] = species
         vi["fold"] = "mean_across_folds"
         vi_chunks.append(vi)
+        if vi_chunks:
+            vi_new = pd.concat(vi_chunks, ignore_index=True)
+            vi_new = vi_new[
+                ["source", "species", "model", "variable", "importance_metric", "value", "fold"]
+            ]
+            ex = vi_existing.copy()
+            if not ex.empty:
+                ex = ex[
+                    ~(
+                        (ex["model"] == "KUMO")
+                        & (ex["importance_metric"] == "kumo_perm_imp")
+                        & ex["species"].isin(vi_new["species"].unique())
+                        & ex["source"].isin(vi_new["source"].unique())
+                    )
+                ]
+            pd.concat([ex, vi_new], ignore_index=True).to_csv(vi_path, index=False)
 
         map_dir = MAPS_ROOT / source / sp_slug
         map_dir.mkdir(parents=True, exist_ok=True)
         grid_pq = REPO / "data/processed/kumo_tabular/spatial_cv_grid_sample.parquet"
         grid_csv = map_dir / "kumo_suitability_points.csv"
         if grid_pq.exists():
-            score_grid_parquet(
-                df, grid_pq, features, args.max_context_rows, grid_csv
-            )
+            try:
+                score_grid_parquet(
+                    df, grid_pq, features, args.max_context_rows, grid_csv
+                )
+            except Exception as exc:
+                print(f"WARN map skip {source} {species}: {exc}", file=sys.stderr)
         print(
             f"OK {source} {species} VI+map wall_s={round(time.perf_counter() - t0, 2)}",
             file=sys.stderr,

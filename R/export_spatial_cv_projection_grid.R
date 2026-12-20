@@ -11,10 +11,20 @@ n_samp <- 12000L
 set.seed(42L)
 env <- load_sdm_env_stack(bbox = STUDY_BBOX)
 env <- sdm_filter_expl_var(env)
-samp <- terra::spatSample(env, size = n_samp, method = "random", df = TRUE, na.rm = TRUE)
-if (!("x" %in% names(samp)) && all(c("lon", "lat") %in% names(samp))) {
-  names(samp)[names(samp) == "lon"] <- "x"
-  names(samp)[names(samp) == "lat"] <- "y"
+samp <- terra::spatSample(
+  env, size = n_samp, method = "random", df = TRUE, na.rm = TRUE, xy = TRUE
+)
+if (!("x" %in% names(samp))) {
+  if (all(c("lon", "lat") %in% names(samp))) {
+    samp$x <- samp$lon
+    samp$y <- samp$lat
+  } else {
+    pts <- terra::spatSample(env, size = n_samp, method = "random", xy = TRUE, na.rm = TRUE)
+    pts <- as.data.frame(pts)
+    names(pts)[1:2] <- c("x", "y")
+    vals <- terra::extract(env, pts[, c("x", "y")], method = "simple", ID = FALSE)
+    samp <- cbind(pts, vals)
+  }
 }
 if (!requireNamespace("arrow", quietly = TRUE)) {
   utils::install.packages("arrow", repos = "https://cloud.r-project.org")
