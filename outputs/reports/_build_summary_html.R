@@ -99,24 +99,49 @@ gbif_counts <- function(sp) {
   if (!file.exists(project_path("data/processed/spatial_cv_folds_gbif.csv"))) {
     return(list(available = FALSE))
   }
-  pres <- tryCatch(load_gbif_presence_folds(sp), error = function(e) NULL)
+  gbif_err <- NULL
+  pres <- tryCatch(
+    load_gbif_presence_folds(sp),
+    error = function(e) {
+      gbif_err <<- conditionMessage(e)
+      NULL
+    }
+  )
   if (is.null(pres) || !nrow(pres)) {
-    return(list(available = FALSE, presences = 0L, pseudo_bg = NA_integer_))
+    return(list(
+      available = FALSE,
+      presences = 0L,
+      pseudo_bg = NA_integer_,
+      skip_reason = gbif_err %||% "No GBIF presences with folds"
+    ))
   }
   n_pres <- nrow(pres)
   list(available = TRUE, presences = n_pres, pseudo_bg = as.integer(SDM_BACKGROUND_POINTS))
 }
 
 medits_counts <- function(sp) {
-  pa <- tryCatch(build_medits_pa_table(sp), error = function(e) NULL)
+  medits_err <- NULL
+  pa <- tryCatch(
+    build_medits_pa_table(sp),
+    error = function(e) {
+      medits_err <<- conditionMessage(e)
+      NULL
+    }
+  )
   if (is.null(pa) || !nrow(pa)) {
-    return(list(available = FALSE))
+    return(list(available = FALSE, skip_reason = medits_err %||% "No MEDITS PA rows"))
   }
+  n_pres <- sum(pa$presence == 1L)
   list(
-    available = TRUE,
-    presences = sum(pa$presence == 1L),
+    available = n_pres >= MIN_RECORDS,
+    presences = n_pres,
     absences = sum(pa$presence == 0L),
-    total = nrow(pa)
+    total = nrow(pa),
+    skip_reason = if (n_pres < MIN_RECORDS) {
+      paste0("presences=", n_pres, " < MIN_RECORDS=", MIN_RECORDS)
+    } else {
+      NA_character_
+    }
   )
 }
 
@@ -142,16 +167,39 @@ israel_trawl_counts <- function(sp, source) {
     }
     return(list(available = FALSE, skip_reason = skip))
   }
+  n_pres <- sum(pa$presence == 1L)
+  pres <- pa[pa$presence == 1L, , drop = FALSE]
+  n_xy <- if (nrow(pres) && all(c("x", "y") %in% names(pres))) {
+    nrow(unique(pres[, c("x", "y"), drop = FALSE]))
+  } else {
+    NA_integer_
+  }
+  n_folds <- if ("fold_id" %in% names(pres)) {
+    length(unique(pres$fold_id[!is.na(pres$fold_id)]))
+  } else {
+    NA_integer_
+  }
+  per_fold <- file.path(
+    reports_dir,
+    sprintf("spatial_cv_%s_%s_per_fold.csv", source, gsub(" ", ".", sp, fixed = TRUE))
+  )
+  skip <- NA_character_
+  if (n_pres < MIN_RECORDS) {
+    skip <- paste0("presences=", n_pres, " < MIN_RECORDS=", MIN_RECORDS)
+  } else if (!file.exists(per_fold)) {
+    skip <- paste0(
+      "presences=", n_pres,
+      " but spatial CV produced no evaluations",
+      if (!is.na(n_xy)) paste0(" (unique presence coordinates=", n_xy) else "",
+      if (!is.na(n_folds)) paste0(", folds with presences=", n_folds, ")") else if (!is.na(n_xy)) ")" else ""
+    )
+  }
   list(
-    available = sum(pa$presence == 1L) >= MIN_RECORDS,
-    presences = sum(pa$presence == 1L),
+    available = n_pres >= MIN_RECORDS && file.exists(per_fold),
+    presences = n_pres,
     absences = sum(pa$presence == 0L),
     total = nrow(pa),
-    skip_reason = if (sum(pa$presence == 1L) < MIN_RECORDS) {
-      paste0("presences=", sum(pa$presence == 1L), " < MIN_RECORDS=", MIN_RECORDS)
-    } else {
-      NA_character_
-    }
+    skip_reason = skip
   )
 }
 
@@ -165,14 +213,29 @@ obis_counts <- function(sp) {
     return(list(available = FALSE))
   }
   pa <- tryCatch(build_obis_pa_table(sp), error = function(e) NULL)
+  n_abs <- sum(raw$presence == 0L)
+  n_pres <- sum(raw$presence == 1L)
+  skip <- NA_character_
+  if (is.null(pa) || !nrow(pa)) {
+    skip <- if (n_abs < OBIS_MIN_ABSENCES) {
+      paste0(
+        "OBIS PA skip ", sp, ": absences=", n_abs,
+        " < OBIS_MIN_ABSENCES=", OBIS_MIN_ABSENCES, " (no PO fallback)"
+      )
+    } else if (n_pres < MIN_RECORDS) {
+      paste0("presences=", n_pres, " < MIN_RECORDS=", MIN_RECORDS)
+    } else {
+      "OBIS PA table empty after fold assignment"
+    }
+  }
   list(
     available = !is.null(pa) && nrow(pa) > 0,
-    raw_presences = sum(raw$presence == 1L),
-    raw_absences = sum(raw$presence == 0L),
+    raw_presences = n_pres,
+    raw_absences = n_abs,
     modeled_presences = if (!is.null(pa)) sum(pa$presence == 1L) else NA_integer_,
     modeled_absences = if (!is.null(pa)) sum(pa$presence == 0L) else NA_integer_,
     obis_cv_ok = !is.null(pa) && nrow(pa) > 0,
-    skip_reason = if (is.null(pa) || !nrow(pa)) "Below MIN_RECORDS or OBIS_MIN_ABSENCES / missing folds" else NA_character_
+    skip_reason = skip
   )
 }
 
@@ -460,6 +523,20 @@ for (sp in DATASET_SPECIES) {
   }
 }
 
+attempt_log_path <- file.path(reports_dir, "new_species_attempt_log.csv")
+if (file.exists(attempt_log_path)) {
+  att <- read.csv(attempt_log_path, stringsAsFactors = FALSE)
+  for (i in seq_len(nrow(att))) {
+    if (!identical(as.character(att$status[i]), "skipped")) next
+    sp <- as.character(att$species[i])
+    src <- as.character(att$source[i])
+    if (identical(src, "combined_med")) next
+    if (is.null(data_bundle$counts[[sp]]) || is.null(data_bundle$counts[[sp]][[src]])) next
+    data_bundle$counts[[sp]][[src]]$skip_reason <- as.character(att$reason[i])
+    data_bundle$counts[[sp]][[src]]$available <- FALSE
+  }
+}
+
 cmp_csv_path <- file.path(reports_dir, "model_comparison_summary.csv")
 utils::write.csv(comparison_csv, cmp_csv_path, row.names = FALSE)
 message("Wrote ", cmp_csv_path, " (", nrow(comparison_csv), " rows)")
@@ -543,10 +620,18 @@ biooracle_bundle <- list(
   note = paste(
     "Bio-ORACLE 2.2 (BO22) 2100 mean temperature replaces CMEMS thetao/tob;",
     "nppv, o2, mlotst, bathymetry unchanged from current sdm_env_stack.tif.",
-    "Delta maps: future ensemble minus current combined_med_ensemble.tif."
+    "Current map: combined Med ensemble on present-day stack (§5); 2100 map: same ensemble re-projected on scenario stack."
   ),
   maps = list()
 )
+current_suitability_png <- function(species) {
+  sid <- sp_slug(species)
+  rel <- sprintf("media/combined_med_%s_suitability.png", sid)
+  if (file.exists(file.path(reports_dir, rel))) {
+    return(rel)
+  }
+  NA_character_
+}
 if (file.exists(biooracle_summary_path)) {
   bo_df <- read.csv(biooracle_summary_path, stringsAsFactors = FALSE)
   for (i in seq_len(nrow(bo_df))) {
@@ -556,6 +641,7 @@ if (file.exists(biooracle_summary_path)) {
       species = row$species,
       scenario_slug = row$scenario_slug,
       scenario_label = row$scenario_label,
+      current_png = current_suitability_png(row$species),
       future_png = rel_under_reports(row$future_png),
       delta_png = rel_under_reports(row$delta_png),
       pct_png = rel_under_reports(row$pct_png)
@@ -663,16 +749,15 @@ html_head <- '<!DOCTYPE html>
   <div id="kumo-tabular-table"></div>
 </section>
 <section id="panel-biooracle-2100">
-  <h2>6. Climate 2100 — suitability change</h2>
-  <p>Re-project saved <strong>combined Med</strong> biomod2 ensembles onto Bio-ORACLE 2100 temperature stacks (three RCP scenarios). Compare to current suitability (§5).</p>
+  <h2>6. Climate 2100 — suitable range today vs 2100</h2>
+  <p>Re-project saved <strong>combined Med</strong> biomod2 ensembles onto Bio-ORACLE 2100 temperature stacks (three RCP scenarios). Shown side by side with present-day suitability from the same ensemble.</p>
   <div class="controls">
     <div><label for="sel-bo-scenario">Scenario</label><br><select id="sel-bo-scenario"></select></div>
     <div><label for="sel-bo-species">Species</label><br><select id="sel-bo-species"></select></div>
   </div>
   <div id="biooracle-blurb"></div>
-  <figure id="bo-future-fig" style="display:none"><img id="bo-future-img" src="" alt="2100 suitability" width="900"><figcaption>Projected ensemble suitability (2100)</figcaption></figure>
-  <figure id="bo-delta-fig" style="display:none"><img id="bo-delta-img" src="" alt="Delta suitability" width="900"><figcaption>Δ suitability (2100 − current)</figcaption></figure>
-  <figure id="bo-pct-fig" style="display:none"><img id="bo-pct-img" src="" alt="Percent change suitability" width="900"><figcaption>% change in suitability</figcaption></figure>
+  <figure id="bo-current-fig" style="display:none"><img id="bo-current-img" src="" alt="Current suitability" width="900"><figcaption>Suitable range today — current suitability (present-day env stack)</figcaption></figure>
+  <figure id="bo-future-fig" style="display:none"><img id="bo-future-img" src="" alt="2100 suitability" width="900"><figcaption id="bo-future-cap">Suitable range 2100 — projected ensemble suitability</figcaption></figure>
 </section>
 <section id="panel-env-cor">
   <h2>7. Environmental predictor correlation</h2>
@@ -707,10 +792,7 @@ function fmt(n) {
   return Number(n).toLocaleString("en-US");
 }
 function speciesOptionsForSource(src) {
-  return DATA.species.filter(sp => {
-    const c = DATA.counts[sp.name][src];
-    return c && (c.available === true || c.obis_cv_ok === true || (c.raw_presences && c.raw_presences > 0) || (c.presences && c.presences > 0));
-  });
+  return DATA.species;
 }
 function renderSourceOptions() {
   selSource.innerHTML = "";
@@ -755,6 +837,7 @@ function renderCounts() {
   if (src === "gbif") {
     html += `<tr><td>Modeled presences (folded)</td><td>${fmt(c.presences)}</td></tr>`;
     html += `<tr><td>Pseudo-background</td><td>${fmt(c.pseudo_bg)}</td></tr>`;
+    if (c.skip_reason) html += `<tr><td>CV status</td><td>${c.skip_reason}</td></tr>`;
   } else if (src === "medits" || src === "israel_trawl_day" || src === "israel_trawl_night") {
     html += `<tr><td>Presences</td><td>${fmt(c.presences)}</td></tr>`;
     html += `<tr><td>Absences</td><td>${fmt(c.absences)}</td></tr>`;
@@ -784,7 +867,9 @@ function renderValidation() {
   const block = DATA.validation[key];
   const el = document.getElementById("validation-table");
   if (!block || !block.rows) {
-    el.innerHTML = \'<p class="meta">No per-fold CSV for this dataset × species (not run or insufficient records).</p>\';
+    const c = (DATA.counts[sp] && DATA.counts[sp][src]) ? DATA.counts[sp][src] : {};
+    const reason = c.skip_reason || "No per-fold CSV for this dataset × species (not run or insufficient records).";
+    el.innerHTML = `<p class="meta">${reason}</p>`;
     return;
   }
   let html = "<table><tr><th>Fold</th>";
@@ -1035,15 +1120,19 @@ function renderBiooracle2100() {
   const maps = (DATA.biooracle_2100.maps || {})[key];
   if (!maps) {
     blurb.innerHTML = `<p class="meta">${note}</p><p class="meta">No maps for <em>${sp}</em> · scenario <code>${slug}</code>. Run <code>R/run_biooracle_2100_change.R</code>.</p>`;
+    setBoFigure("bo-current-fig", "bo-current-img", null);
     setBoFigure("bo-future-fig", "bo-future-img", null);
-    setBoFigure("bo-delta-fig", "bo-delta-img", null);
-    setBoFigure("bo-pct-fig", "bo-pct-img", null);
+    const futCapEmpty = document.getElementById("bo-future-cap");
+    if (futCapEmpty) futCapEmpty.textContent = "Suitable range 2100 — projected ensemble suitability";
     return;
   }
   blurb.innerHTML = `<p class="meta">${note}</p><p><em>${maps.species}</em> · ${maps.scenario_label}</p>`;
+  setBoFigure("bo-current-fig", "bo-current-img", maps.current_png);
   setBoFigure("bo-future-fig", "bo-future-img", maps.future_png);
-  setBoFigure("bo-delta-fig", "bo-delta-img", maps.delta_png);
-  setBoFigure("bo-pct-fig", "bo-pct-img", maps.pct_png);
+  const futCap = document.getElementById("bo-future-cap");
+  if (futCap) {
+    futCap.textContent = `Suitable range 2100 — projected suitability (${maps.scenario_label})`;
+  }
 }
 function refresh() {
   renderSpeciesOptions();

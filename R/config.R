@@ -15,7 +15,8 @@ FOCUS_SPECIES <- "Boops boops" # WoRMS / SOcurated name
 # Singer & Owens cleaned museum occurrences + Bio-ORACLE (see R/03_build_singer_biooracle_dataset.R)
 # Not live GBIF API — same curated release as Singer & Owens, Scientific Data 2026
 #
-# Ten study species (WoRMS): five demersal + five pelagic Mediterranean fishes.
+# Study species (WoRMS): original ten plus twelve additional Mediterranean fishes
+# chosen from MEDITS haul counts (and Israel trawl where the species is listed).
 # Demersal: shelf/neritic benthopelagic or demersal guilds (MEDITS haul PA; Pagrus/Diplodus
 #   add OBIS-documented absences >= OBIS_MIN_ABSENCES).
 # Pelagic: epipelagic small/large pelagics; Trachurus mediterraneus is OBIS-sparse on absences
@@ -25,14 +26,26 @@ DATASET_SPECIES_DEMERSAL <- c(
   "Sparus aurata",
   "Mullus surmuletus",
   "Pagrus pagrus",
-  "Diplodus sargus"
+  "Diplodus sargus",
+  "Merluccius merluccius",
+  "Mullus barbatus",
+  "Pagellus erythrinus",
+  "Pagellus acarne",
+  "Serranus hepatus",
+  "Spicara smaris",
+  "Zeus faber",
+  "Citharus linguatula",
+  "Diplodus annularis",
+  "Phycis blennoides"
 )
 DATASET_SPECIES_PELAGIC <- c(
   "Engraulis encrasicolus",
   "Sardina pilchardus",
   "Sardinella aurita",
   "Micromesistius poutassou",
-  "Trachurus mediterraneus"
+  "Trachurus mediterraneus",
+  "Trachurus trachurus",
+  "Scomber colias"
 )
 DATASET_SPECIES <- c(DATASET_SPECIES_DEMERSAL, DATASET_SPECIES_PELAGIC)
 

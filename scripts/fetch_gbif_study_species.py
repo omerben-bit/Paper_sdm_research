@@ -12,18 +12,30 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_gbif_biooracle import SPECIES as DEFAULT_SPECIES, fetch_gbif_species  # noqa: E402
 
-# Ten study species (WoRMS) — matches R/config.R DATASET_SPECIES
+# Study species (WoRMS) — matches R/config.R DATASET_SPECIES
 STUDY_SPECIES = [
     "Boops boops",
     "Sparus aurata",
     "Mullus surmuletus",
     "Pagrus pagrus",
     "Diplodus sargus",
+    "Merluccius merluccius",
+    "Mullus barbatus",
+    "Pagellus erythrinus",
+    "Pagellus acarne",
+    "Serranus hepatus",
+    "Spicara smaris",
+    "Zeus faber",
+    "Citharus linguatula",
+    "Diplodus annularis",
+    "Phycis blennoides",
     "Engraulis encrasicolus",
     "Sardina pilchardus",
     "Sardinella aurita",
     "Micromesistius poutassou",
     "Trachurus mediterraneus",
+    "Trachurus trachurus",
+    "Scomber colias",
 ]
 
 MAX_RUNTIME_SEC = int(os.environ.get("GBIF_BUILD_MAX_SEC", "7200"))

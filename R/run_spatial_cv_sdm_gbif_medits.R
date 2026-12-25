@@ -355,11 +355,17 @@ if (length(count_rows)) {
     utils::install.packages("jsonlite", repos = "https://cloud.r-project.org")
   }
   counts_path <- file.path(reports_dir, "israel_trawl_spatial_cv_counts.json")
+  if (file.exists(counts_path) && !identical(sort(unique(cli$species)), sort(DATASET_SPECIES))) {
+    prev <- jsonlite::fromJSON(counts_path, simplifyDataFrame = FALSE)
+    new_keys <- vapply(count_rows, function(r) paste(r$source, r$species, sep = "|"), character(1))
+    prev_keep <- Filter(function(r) !paste(r$source, r$species, sep = "|") %in% new_keys, prev)
+    count_rows <- c(prev_keep, count_rows)
+  }
   jsonlite::write_json(count_rows, counts_path, auto_unbox = TRUE, pretty = TRUE)
   log_ts("Wrote counts", counts_path)
 }
 
-spatial_cv_export_all_variable_importance(cli$species, reports_dir = reports_dir)
+spatial_cv_export_all_variable_importance(DATASET_SPECIES, reports_dir = reports_dir)
 spatial_cv_console_finish(
   reports_dir = reports_dir,
   merged_gbif = merged_gbif,

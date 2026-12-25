@@ -405,3 +405,192 @@ metric.eval must be 'POD', 'FAR', 'POFD', 'SR', 'ACCURACY', 'BIAS', 'ROC', 'TSS'
 2026-12-15 18:57:21 IST | gbif:Sardinella aurita: Too few GBIF presences with folds for Sardinella aurita: 0 
 2026-12-15 18:57:21 IST | gbif:Micromesistius poutassou: Too few GBIF presences with folds for Micromesistius poutassou: 0 
 2026-12-15 18:57:21 IST | gbif:Trachurus mediterraneus: Too few GBIF presences with folds for Trachurus mediterraneus: 0 
+2026-12-15 19:29:29 IST | SPATIAL_CV_EXTRA_MODELS: TRUE 
+2026-12-15 19:29:29 IST | SMOKE mode: reduced n, default species Boops boops 
+2026-12-15 19:29:29 IST | Spatial CV SDM | source= medits  | species= Boops boops 
+2026-12-15 19:29:39 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 19:29:39 IST | MEDITS PA SDM start: Boops boops 
+2026-12-15 19:31:22 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 19:31:23 IST | Finished. OK: 1 | errors: 0 
+2026-12-15 19:31:34 IST | SPATIAL_CV_EXTRA_MODELS: TRUE 
+2026-12-15 19:31:34 IST | Spatial CV SDM | source= all  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 19:31:44 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 19:31:44 IST | MEDITS PA SDM start: Boops boops 
+2026-12-15 19:31:56 IST | SPATIAL_CV_EXTRA_MODELS: TRUE 
+2026-12-15 19:31:56 IST | Spatial CV SDM | source= gbif  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 19:32:05 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 19:32:05 IST | GBIF PO SDM start: Boops boops 
+2026-12-15 19:33:43 IST | MEDITS PA SDM start: Sparus aurata 
+2026-12-15 19:34:13 IST | MEDITS PA SDM start: Mullus surmuletus 
+2026-12-15 19:35:52 IST | MEDITS PA SDM start: Pagrus pagrus 
+2026-12-15 19:37:01 IST | MEDITS PA SDM start: Diplodus sargus 
+2026-12-15 19:37:05 IST | ERROR medits Diplodus sargus : No MEDITS code for Diplodus sargus 
+2026-12-15 19:37:05 IST | MEDITS PA SDM start: Engraulis encrasicolus 
+2026-12-15 19:37:45 IST | GBIF PO SDM start: Sparus aurata 
+2026-12-15 19:39:07 IST | MEDITS PA SDM start: Sardina pilchardus 
+2026-12-15 19:41:08 IST | MEDITS PA SDM start: Sardinella aurita 
+2026-12-15 19:42:10 IST | MEDITS PA SDM start: Micromesistius poutassou 
+2026-12-15 19:43:43 IST | GBIF PO SDM start: Mullus surmuletus 
+2026-12-15 19:43:50 IST | MEDITS PA SDM start: Trachurus mediterraneus 
+2026-12-15 19:45:40 IST | OBIS PA SDM start: Boops boops 
+2026-12-15 19:45:41 IST | OBIS modeling skip Boops boops — argument is of length zero 
+2026-12-15 19:45:41 IST | OBIS PA SDM start: Sparus aurata 
+2026-12-15 19:45:45 IST | OBIS modeling skip Sparus aurata — argument is of length zero 
+2026-12-15 19:45:45 IST | OBIS PA SDM start: Mullus surmuletus 
+2026-12-15 19:45:45 IST | OBIS modeling skip Mullus surmuletus — argument is of length zero 
+2026-12-15 19:45:45 IST | OBIS PA SDM start: Pagrus pagrus 
+2026-12-15 19:45:46 IST | OBIS modeling skip Pagrus pagrus — argument is of length zero 
+2026-12-15 19:45:46 IST | OBIS PA SDM start: Diplodus sargus 
+2026-12-15 19:45:48 IST | OBIS modeling skip Diplodus sargus — argument is of length zero 
+2026-12-15 19:45:48 IST | OBIS PA SDM start: Engraulis encrasicolus 
+2026-12-15 19:46:11 IST | OBIS modeling skip Engraulis encrasicolus — argument is of length zero 
+2026-12-15 19:46:11 IST | OBIS PA SDM start: Sardina pilchardus 
+2026-12-15 19:46:27 IST | OBIS modeling skip Sardina pilchardus — argument is of length zero 
+2026-12-15 19:46:27 IST | OBIS PA SDM start: Sardinella aurita 
+2026-12-15 19:46:36 IST | OBIS modeling skip Sardinella aurita — argument is of length zero 
+2026-12-15 19:46:36 IST | OBIS PA SDM start: Micromesistius poutassou 
+2026-12-15 19:46:37 IST | OBIS modeling skip Micromesistius poutassou — argument is of length zero 
+2026-12-15 19:46:37 IST | OBIS PA SDM start: Trachurus mediterraneus 
+2026-12-15 19:46:37 IST | Skip OBIS Trachurus mediterraneus — OBIS PA skip Trachurus mediterraneus: absences=7 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-15 19:46:37 IST | Israel trawl PA SDM start: israel_trawl_day Boops boops 
+2026-12-15 19:46:46 IST | Israel trawl PA SDM start: israel_trawl_day Sparus aurata 
+2026-12-15 19:46:47 IST | Skip israel_trawl_day Sparus aurata — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-15 19:46:47 IST | Israel trawl PA SDM start: israel_trawl_day Mullus surmuletus 
+2026-12-15 19:46:47 IST | Skip israel_trawl_day Mullus surmuletus — presences= 12  (MIN_RECORDS= 25 ) 
+2026-12-15 19:46:47 IST | Israel trawl PA SDM start: israel_trawl_day Pagrus pagrus 
+2026-12-15 19:46:48 IST | Skip israel_trawl_day Pagrus pagrus — presences= 2  (MIN_RECORDS= 25 ) 
+2026-12-15 19:46:48 IST | Israel trawl PA SDM start: israel_trawl_day Diplodus sargus 
+2026-12-15 19:46:48 IST | Skip israel_trawl_day Diplodus sargus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-15 19:46:48 IST | Israel trawl PA SDM start: israel_trawl_day Engraulis encrasicolus 
+2026-12-15 19:46:48 IST | Skip israel_trawl_day Engraulis encrasicolus — presences= 17  (MIN_RECORDS= 25 ) 
+2026-12-15 19:46:48 IST | Israel trawl PA SDM start: israel_trawl_day Sardina pilchardus 
+2026-12-15 19:46:49 IST | Skip israel_trawl_day Sardina pilchardus — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-15 19:46:49 IST | Israel trawl PA SDM start: israel_trawl_day Sardinella aurita 
+2026-12-15 19:46:53 IST | Israel trawl modeling skip israel_trawl_day Sardinella aurita — argument is of length zero 
+2026-12-15 19:46:53 IST | Israel trawl PA SDM start: israel_trawl_day Micromesistius poutassou 
+2026-12-15 19:46:53 IST | Skip israel_trawl_day Micromesistius poutassou — Species column not in wide matrix: Micromesistius poutassou 
+2026-12-15 19:46:53 IST | Israel trawl PA SDM start: israel_trawl_day Trachurus mediterraneus 
+2026-12-15 19:47:03 IST | Israel trawl PA SDM start: israel_trawl_night Boops boops 
+2026-12-15 19:48:43 IST | GBIF PO SDM start: Pagrus pagrus 
+2026-12-15 19:49:24 IST | ERROR gbif Pagrus pagrus : Too few GBIF presences with folds for Pagrus pagrus: 0 
+2026-12-15 19:49:24 IST | GBIF PO SDM start: Diplodus sargus 
+2026-12-15 19:50:03 IST | ERROR gbif Diplodus sargus : Too few GBIF presences with folds for Diplodus sargus: 0 
+2026-12-15 19:50:03 IST | GBIF PO SDM start: Engraulis encrasicolus 
+2026-12-15 19:50:42 IST | ERROR gbif Engraulis encrasicolus : Too few GBIF presences with folds for Engraulis encrasicolus: 0 
+2026-12-15 19:50:42 IST | GBIF PO SDM start: Sardina pilchardus 
+2026-12-15 19:51:23 IST | ERROR gbif Sardina pilchardus : Too few GBIF presences with folds for Sardina pilchardus: 0 
+2026-12-15 19:51:23 IST | GBIF PO SDM start: Sardinella aurita 
+2026-12-15 19:52:04 IST | ERROR gbif Sardinella aurita : Too few GBIF presences with folds for Sardinella aurita: 0 
+2026-12-15 19:52:04 IST | GBIF PO SDM start: Micromesistius poutassou 
+2026-12-15 19:52:45 IST | ERROR gbif Micromesistius poutassou : Too few GBIF presences with folds for Micromesistius poutassou: 0 
+2026-12-15 19:52:45 IST | GBIF PO SDM start: Trachurus mediterraneus 
+2026-12-15 19:53:27 IST | ERROR gbif Trachurus mediterraneus : Too few GBIF presences with folds for Trachurus mediterraneus: 0 
+2026-12-15 19:53:35 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-15 19:53:47 IST | Finished. OK: 3 | errors: 7 
+2026-12-15 19:53:47 IST | gbif:Pagrus pagrus: Too few GBIF presences with folds for Pagrus pagrus: 0 
+2026-12-15 19:53:47 IST | gbif:Diplodus sargus: Too few GBIF presences with folds for Diplodus sargus: 0 
+2026-12-15 19:53:47 IST | gbif:Engraulis encrasicolus: Too few GBIF presences with folds for Engraulis encrasicolus: 0 
+2026-12-15 19:53:47 IST | gbif:Sardina pilchardus: Too few GBIF presences with folds for Sardina pilchardus: 0 
+2026-12-15 19:53:47 IST | gbif:Sardinella aurita: Too few GBIF presences with folds for Sardinella aurita: 0 
+2026-12-15 19:53:47 IST | gbif:Micromesistius poutassou: Too few GBIF presences with folds for Micromesistius poutassou: 0 
+2026-12-15 19:53:47 IST | gbif:Trachurus mediterraneus: Too few GBIF presences with folds for Trachurus mediterraneus: 0 
+2026-12-15 20:04:16 IST | SPATIAL_CV_EXTRA_MODELS: TRUE 
+2026-12-15 20:04:16 IST | Spatial CV SDM | source= israel_trawl_night  | species= Boops boops; Sparus aurata; Mullus surmuletus; Pagrus pagrus; Diplodus sargus; Engraulis encrasicolus; Sardina pilchardus; Sardinella aurita; Micromesistius poutassou; Trachurus mediterraneus 
+2026-12-15 20:04:25 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-15 20:04:25 IST | Israel trawl PA SDM start: israel_trawl_night Boops boops 
+2026-12-25 15:47:48 IST | SPATIAL_CV_EXTRA_MODELS: FALSE 
+2026-12-25 15:47:49 IST | Spatial CV SDM | source= all  | species= Merluccius merluccius; Mullus barbatus; Pagellus erythrinus; Pagellus acarne; Serranus hepatus; Spicara smaris; Zeus faber; Citharus linguatula; Diplodus annularis; Phycis blennoides; Trachurus trachurus; Scomber colias 
+2026-12-25 15:48:05 IST | Env layers: thetao, tob, nppv, mlotst, o2, gebco_bathy, gebco_slope 
+2026-12-25 15:48:05 IST | GBIF PO SDM start: Merluccius merluccius 
+2026-12-25 15:50:06 IST | GBIF PO SDM start: Mullus barbatus 
+2026-12-25 15:53:08 IST | GBIF PO SDM start: Pagellus erythrinus 
+2026-12-25 15:55:56 IST | GBIF PO SDM start: Pagellus acarne 
+2026-12-25 15:58:35 IST | GBIF PO SDM start: Serranus hepatus 
+2026-12-25 16:01:36 IST | GBIF PO SDM start: Spicara smaris 
+2026-12-25 16:04:02 IST | GBIF PO SDM start: Zeus faber 
+2026-12-25 16:07:25 IST | GBIF PO SDM start: Citharus linguatula 
+2026-12-25 16:09:54 IST | GBIF PO SDM start: Diplodus annularis 
+2026-12-25 16:12:51 IST | GBIF PO SDM start: Phycis blennoides 
+2026-12-25 16:15:47 IST | GBIF PO SDM start: Trachurus trachurus 
+2026-12-25 16:18:07 IST | GBIF PO SDM start: Scomber colias 
+2026-12-25 16:19:56 IST | MEDITS PA SDM start: Merluccius merluccius 
+2026-12-25 16:21:01 IST | MEDITS PA SDM start: Mullus barbatus 
+2026-12-25 16:22:11 IST | MEDITS PA SDM start: Pagellus erythrinus 
+2026-12-25 16:23:10 IST | MEDITS PA SDM start: Pagellus acarne 
+2026-12-25 16:24:07 IST | MEDITS PA SDM start: Serranus hepatus 
+2026-12-25 16:25:13 IST | MEDITS PA SDM start: Spicara smaris 
+2026-12-25 16:26:25 IST | MEDITS PA SDM start: Zeus faber 
+2026-12-25 16:27:36 IST | MEDITS PA SDM start: Citharus linguatula 
+2026-12-25 16:28:36 IST | MEDITS PA SDM start: Diplodus annularis 
+2026-12-25 16:29:33 IST | MEDITS PA SDM start: Phycis blennoides 
+2026-12-25 16:30:51 IST | MEDITS PA SDM start: Trachurus trachurus 
+2026-12-25 16:32:08 IST | MEDITS PA SDM start: Scomber colias 
+2026-12-25 16:32:56 IST | OBIS PA SDM start: Merluccius merluccius 
+2026-12-25 16:32:56 IST | Skip OBIS Merluccius merluccius — OBIS PA skip Merluccius merluccius: absences=6 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:56 IST | OBIS PA SDM start: Mullus barbatus 
+2026-12-25 16:32:56 IST | Skip OBIS Mullus barbatus — OBIS PA skip Mullus barbatus: absences=2 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:56 IST | OBIS PA SDM start: Pagellus erythrinus 
+2026-12-25 16:32:57 IST | Skip OBIS Pagellus erythrinus — OBIS PA skip Pagellus erythrinus: absences=15 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:57 IST | OBIS PA SDM start: Pagellus acarne 
+2026-12-25 16:32:57 IST | Skip OBIS Pagellus acarne — OBIS PA skip Pagellus acarne: absences=0 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:57 IST | OBIS PA SDM start: Serranus hepatus 
+2026-12-25 16:32:57 IST | Skip OBIS Serranus hepatus — OBIS PA skip Serranus hepatus: absences=16 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:57 IST | OBIS PA SDM start: Spicara smaris 
+2026-12-25 16:32:57 IST | Skip OBIS Spicara smaris — OBIS PA skip Spicara smaris: absences=21 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:57 IST | OBIS PA SDM start: Zeus faber 
+2026-12-25 16:32:57 IST | Skip OBIS Zeus faber — OBIS PA skip Zeus faber: absences=8 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:57 IST | OBIS PA SDM start: Citharus linguatula 
+2026-12-25 16:32:57 IST | Skip OBIS Citharus linguatula — OBIS PA skip Citharus linguatula: absences=15 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:57 IST | OBIS PA SDM start: Diplodus annularis 
+2026-12-25 16:32:57 IST | Skip OBIS Diplodus annularis — OBIS PA skip Diplodus annularis: absences=7 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:57 IST | OBIS PA SDM start: Phycis blennoides 
+2026-12-25 16:32:58 IST | Skip OBIS Phycis blennoides — OBIS PA skip Phycis blennoides: absences=12 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:58 IST | OBIS PA SDM start: Trachurus trachurus 
+2026-12-25 16:32:58 IST | Skip OBIS Trachurus trachurus — OBIS PA skip Trachurus trachurus: absences=3 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:58 IST | OBIS PA SDM start: Scomber colias 
+2026-12-25 16:32:58 IST | Skip OBIS Scomber colias — OBIS PA skip Scomber colias: absences=0 < OBIS_MIN_ABSENCES=25 (no PO fallback) 
+2026-12-25 16:32:58 IST | Israel trawl PA SDM start: israel_trawl_day Merluccius merluccius 
+2026-12-25 16:33:00 IST | Skip israel_trawl_day Merluccius merluccius — presences= 2  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:00 IST | Israel trawl PA SDM start: israel_trawl_day Mullus barbatus 
+2026-12-25 16:33:00 IST | Skip israel_trawl_day Mullus barbatus — presences= 9  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:00 IST | Israel trawl PA SDM start: israel_trawl_day Pagellus erythrinus 
+2026-12-25 16:33:10 IST | Israel trawl PA SDM start: israel_trawl_day Pagellus acarne 
+2026-12-25 16:33:11 IST | Skip israel_trawl_day Pagellus acarne — presences= 19  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:11 IST | Israel trawl PA SDM start: israel_trawl_day Serranus hepatus 
+2026-12-25 16:33:12 IST | Skip israel_trawl_day Serranus hepatus — presences= 17  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:12 IST | Israel trawl PA SDM start: israel_trawl_day Spicara smaris 
+2026-12-25 16:33:13 IST | Skip israel_trawl_day Spicara smaris — presences= 16  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:13 IST | Israel trawl PA SDM start: israel_trawl_day Zeus faber 
+2026-12-25 16:33:14 IST | Skip israel_trawl_day Zeus faber — presences= 0  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:14 IST | Israel trawl PA SDM start: israel_trawl_day Citharus linguatula 
+2026-12-25 16:33:14 IST | Skip israel_trawl_day Citharus linguatula — Species column not in wide matrix: Citharus linguatula 
+2026-12-25 16:33:14 IST | Israel trawl PA SDM start: israel_trawl_day Diplodus annularis 
+2026-12-25 16:33:15 IST | Skip israel_trawl_day Diplodus annularis — presences= 16  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:15 IST | Israel trawl PA SDM start: israel_trawl_day Phycis blennoides 
+2026-12-25 16:33:15 IST | Skip israel_trawl_day Phycis blennoides — Species column not in wide matrix: Phycis blennoides 
+2026-12-25 16:33:15 IST | Israel trawl PA SDM start: israel_trawl_day Trachurus trachurus 
+2026-12-25 16:33:16 IST | Skip israel_trawl_day Trachurus trachurus — presences= 5  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:16 IST | Israel trawl PA SDM start: israel_trawl_day Scomber colias 
+2026-12-25 16:33:26 IST | Israel trawl PA SDM start: israel_trawl_night Merluccius merluccius 
+2026-12-25 16:33:27 IST | Skip israel_trawl_night Merluccius merluccius — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:27 IST | Israel trawl PA SDM start: israel_trawl_night Mullus barbatus 
+2026-12-25 16:33:27 IST | Skip israel_trawl_night Mullus barbatus — presences= 4  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:27 IST | Israel trawl PA SDM start: israel_trawl_night Pagellus erythrinus 
+2026-12-25 16:33:29 IST | Israel trawl PA SDM start: israel_trawl_night Pagellus acarne 
+2026-12-25 16:33:30 IST | Israel trawl PA SDM start: israel_trawl_night Serranus hepatus 
+2026-12-25 16:33:32 IST | Israel trawl PA SDM start: israel_trawl_night Spicara smaris 
+2026-12-25 16:33:32 IST | Skip israel_trawl_night Spicara smaris — presences= 13  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:32 IST | Israel trawl PA SDM start: israel_trawl_night Zeus faber 
+2026-12-25 16:33:33 IST | Skip israel_trawl_night Zeus faber — presences= 0  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:33 IST | Israel trawl PA SDM start: israel_trawl_night Citharus linguatula 
+2026-12-25 16:33:33 IST | Skip israel_trawl_night Citharus linguatula — Species column not in wide matrix: Citharus linguatula 
+2026-12-25 16:33:33 IST | Israel trawl PA SDM start: israel_trawl_night Diplodus annularis 
+2026-12-25 16:33:34 IST | Skip israel_trawl_night Diplodus annularis — presences= 15  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:34 IST | Israel trawl PA SDM start: israel_trawl_night Phycis blennoides 
+2026-12-25 16:33:34 IST | Skip israel_trawl_night Phycis blennoides — Species column not in wide matrix: Phycis blennoides 
+2026-12-25 16:33:34 IST | Israel trawl PA SDM start: israel_trawl_night Trachurus trachurus 
+2026-12-25 16:33:35 IST | Skip israel_trawl_night Trachurus trachurus — presences= 1  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:35 IST | Israel trawl PA SDM start: israel_trawl_night Scomber colias 
+2026-12-25 16:33:35 IST | Skip israel_trawl_night Scomber colias — presences= 11  (MIN_RECORDS= 25 ) 
+2026-12-25 16:33:48 IST | Wrote counts C:/Users/omerb/Desktop/Master's/outputs/reports/israel_trawl_spatial_cv_counts.json 
+2026-12-25 16:34:15 IST | Finished. OK: 60 | errors: 0 

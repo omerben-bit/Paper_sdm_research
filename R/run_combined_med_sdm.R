@@ -420,11 +420,21 @@ fit_summary <- dplyr::bind_rows(lapply(results, function(r) {
   )
 }))
 summary_path <- file.path(reports_dir, "combined_med_fit_summary.csv")
+if (file.exists(summary_path) && !identical(sort(unique(species_vec)), sort(DATASET_SPECIES))) {
+  prev <- utils::read.csv(summary_path, stringsAsFactors = FALSE)
+  keep <- prev[!prev$species %in% fit_summary$species, , drop = FALSE]
+  fit_summary <- dplyr::bind_rows(keep, fit_summary)
+}
 utils::write.csv(fit_summary, summary_path, row.names = FALSE)
 combined_med_log("Wrote", summary_path)
 
 vi_all <- dplyr::bind_rows(lapply(results, function(r) r$vi %||% NULL))
 vi_path <- file.path(reports_dir, "combined_med_variable_importance.csv")
+if (file.exists(vi_path) && nrow(vi_all) && !identical(sort(unique(species_vec)), sort(DATASET_SPECIES))) {
+  prev_vi <- utils::read.csv(vi_path, stringsAsFactors = FALSE)
+  keep_vi <- prev_vi[!prev_vi$species %in% vi_all$species, , drop = FALSE]
+  vi_all <- dplyr::bind_rows(keep_vi, vi_all)
+}
 if (nrow(vi_all)) {
   utils::write.csv(vi_all, vi_path, row.names = FALSE)
   combined_med_log("Wrote VI", nrow(vi_all), "rows ->", vi_path)

@@ -1,0 +1,73 @@
+species,source,status,reason
+Merluccius merluccius,gbif,fitted,MAXNET spatial CV completed
+Merluccius merluccius,medits,fitted,GLM+MAXNET spatial CV completed
+Merluccius merluccius,obis,skipped,OBIS PA skip Merluccius merluccius: absences=6 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Merluccius merluccius,israel_trawl_day,skipped,presences=2 < MIN_RECORDS=25
+Merluccius merluccius,israel_trawl_night,skipped,presences=4 < MIN_RECORDS=25
+Merluccius merluccius,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=8089
+Mullus barbatus,gbif,fitted,MAXNET spatial CV completed
+Mullus barbatus,medits,fitted,GLM+MAXNET spatial CV completed
+Mullus barbatus,obis,skipped,OBIS PA skip Mullus barbatus: absences=2 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Mullus barbatus,israel_trawl_day,skipped,presences=9 < MIN_RECORDS=25
+Mullus barbatus,israel_trawl_night,skipped,presences=4 < MIN_RECORDS=25
+Mullus barbatus,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9942
+Pagellus erythrinus,gbif,fitted,MAXNET spatial CV completed
+Pagellus erythrinus,medits,fitted,GLM+MAXNET spatial CV completed
+Pagellus erythrinus,obis,skipped,OBIS PA skip Pagellus erythrinus: absences=15 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Pagellus erythrinus,israel_trawl_day,fitted,GLM+MAXNET spatial CV completed; presences=40
+Pagellus erythrinus,israel_trawl_night,skipped,presences=49 but spatial folds lacked both classes so biomod2 computed no evaluations
+Pagellus erythrinus,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9938
+Pagellus acarne,gbif,fitted,MAXNET spatial CV completed
+Pagellus acarne,medits,fitted,GLM+MAXNET spatial CV completed
+Pagellus acarne,obis,skipped,OBIS PA skip Pagellus acarne: absences=0 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Pagellus acarne,israel_trawl_day,skipped,presences=19 < MIN_RECORDS=25
+Pagellus acarne,israel_trawl_night,skipped,presences=30 but spatial folds lacked both classes so biomod2 computed no evaluations
+Pagellus acarne,combined_med,fitted,PA GLM+MAXNET; n_presences=7489 n_absences=9952
+Serranus hepatus,gbif,fitted,MAXNET spatial CV completed
+Serranus hepatus,medits,fitted,GLM+MAXNET spatial CV completed
+Serranus hepatus,obis,skipped,OBIS PA skip Serranus hepatus: absences=16 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Serranus hepatus,israel_trawl_day,skipped,presences=17 < MIN_RECORDS=25
+Serranus hepatus,israel_trawl_night,skipped,presences=28 but spatial folds lacked both classes so biomod2 computed no evaluations
+Serranus hepatus,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9944
+Spicara smaris,gbif,fitted,MAXNET spatial CV completed
+Spicara smaris,medits,fitted,GLM+MAXNET spatial CV completed
+Spicara smaris,obis,skipped,OBIS PA skip Spicara smaris: absences=21 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Spicara smaris,israel_trawl_day,skipped,presences=16 < MIN_RECORDS=25
+Spicara smaris,israel_trawl_night,skipped,presences=13 < MIN_RECORDS=25
+Spicara smaris,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9955
+Zeus faber,gbif,fitted,MAXNET spatial CV completed
+Zeus faber,medits,fitted,GLM+MAXNET spatial CV completed
+Zeus faber,obis,skipped,OBIS PA skip Zeus faber: absences=8 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Zeus faber,israel_trawl_day,skipped,presences=0 < MIN_RECORDS=25
+Zeus faber,israel_trawl_night,skipped,presences=0 < MIN_RECORDS=25
+Zeus faber,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9937
+Citharus linguatula,gbif,fitted,MAXNET spatial CV completed
+Citharus linguatula,medits,fitted,GLM+MAXNET spatial CV completed
+Citharus linguatula,obis,skipped,OBIS PA skip Citharus linguatula: absences=15 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Citharus linguatula,israel_trawl_day,skipped,Species column not in wide matrix: Citharus linguatula
+Citharus linguatula,israel_trawl_night,skipped,Species column not in wide matrix: Citharus linguatula
+Citharus linguatula,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9945
+Diplodus annularis,gbif,fitted,MAXNET spatial CV completed
+Diplodus annularis,medits,fitted,GLM+MAXNET spatial CV completed
+Diplodus annularis,obis,skipped,OBIS PA skip Diplodus annularis: absences=7 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Diplodus annularis,israel_trawl_day,skipped,presences=16 < MIN_RECORDS=25
+Diplodus annularis,israel_trawl_night,skipped,presences=15 < MIN_RECORDS=25
+Diplodus annularis,combined_med,fitted,PA GLM+MAXNET; n_presences=6316 n_absences=6353
+Phycis blennoides,gbif,fitted,MAXNET spatial CV completed
+Phycis blennoides,medits,fitted,GLM+MAXNET spatial CV completed
+Phycis blennoides,obis,skipped,OBIS PA skip Phycis blennoides: absences=12 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Phycis blennoides,israel_trawl_day,skipped,Species column not in wide matrix: Phycis blennoides
+Phycis blennoides,israel_trawl_night,skipped,Species column not in wide matrix: Phycis blennoides
+Phycis blennoides,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9913
+Trachurus trachurus,gbif,fitted,MAXNET spatial CV completed
+Trachurus trachurus,medits,fitted,GLM+MAXNET spatial CV completed
+Trachurus trachurus,obis,skipped,OBIS PA skip Trachurus trachurus: absences=3 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Trachurus trachurus,israel_trawl_day,skipped,presences=5 < MIN_RECORDS=25
+Trachurus trachurus,israel_trawl_night,skipped,presences=1 < MIN_RECORDS=25
+Trachurus trachurus,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9901
+Scomber colias,gbif,fitted,MAXNET spatial CV completed
+Scomber colias,medits,fitted,GLM+MAXNET spatial CV completed
+Scomber colias,obis,skipped,OBIS PA skip Scomber colias: absences=0 < OBIS_MIN_ABSENCES=25 (no PO fallback)
+Scomber colias,israel_trawl_day,fitted,GLM+MAXNET spatial CV completed; presences=30
+Scomber colias,israel_trawl_night,skipped,presences=11 < MIN_RECORDS=25
+Scomber colias,combined_med,fitted,PA GLM+MAXNET; n_presences=1806 n_absences=3118
