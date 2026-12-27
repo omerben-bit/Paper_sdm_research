@@ -372,6 +372,32 @@ spatial_cv_models <- function(presence_only, extra = NULL) {
   spatial_cv_filter_available_models(models)
 }
 
+#' Fit GLM/MAXNET on every calibration row. No k-fold split and no hold-out scores.
+biomod2_run_full_sample <- function(
+    bm.format,
+    modeling.id,
+    presence_only = FALSE,
+    var.import = 0L
+) {
+  sd <- biomod2::get_species_data(bm.format)
+  cv_tab <- data.frame("_allData_allRun" = rep(TRUE, nrow(sd)), check.names = FALSE)
+  metrics <- spatial_cv_metric_set(presence_only)
+  models <- spatial_cv_models(presence_only)
+  biomod2::BIOMOD_Modeling(
+    bm.format = bm.format,
+    modeling.id = modeling.id,
+    models = models,
+    CV.strategy = "user.defined",
+    CV.user.table = cv_tab,
+    CV.do.full.models = TRUE,
+    OPT.strategy = "bigboss",
+    metric.eval = metrics,
+    var.import = var.import,
+    nb.cpu = 1L,
+    seed.val = 42L
+  )
+}
+
 biomod2_run_spatial_cv <- function(
     bm.format,
     pts_with_folds,

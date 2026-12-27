@@ -146,60 +146,42 @@ medits_counts <- function(sp) {
 }
 
 israel_trawl_counts <- function(sp, source) {
+  cancel <- "folds cancelled because the sample is too small"
   pa <- tryCatch(
-    build_israel_trawl_pa_table(sp, source = source, assign_folds = TRUE),
-    error = function(e) NULL
+    build_israel_trawl_pa_table(sp, source = source, assign_folds = FALSE),
+    error = function(e) e
   )
-  if (is.null(pa) || !nrow(pa)) {
-    reason <- tryCatch(
-      build_israel_trawl_pa_table(sp, source = source, assign_folds = FALSE),
-      error = function(e) conditionMessage(e)
-    )
-    skip <- if (is.data.frame(reason)) {
-      np <- sum(reason$presence == 1L)
-      if (np < MIN_RECORDS) {
-        paste0("presences=", np, " < MIN_RECORDS=", MIN_RECORDS)
-      } else {
-        "Missing folds / coordinates"
-      }
-    } else {
-      as.character(reason)
-    }
-    return(list(available = FALSE, skip_reason = skip))
+  if (inherits(pa, "error") || is.null(pa) || !nrow(pa)) {
+    skip <- if (inherits(pa, "error")) conditionMessage(pa) else "No PA rows after coordinate join"
+    return(list(available = FALSE, skip_reason = paste0(cancel, "; ", skip)))
   }
   n_pres <- sum(pa$presence == 1L)
-  pres <- pa[pa$presence == 1L, , drop = FALSE]
-  n_xy <- if (nrow(pres) && all(c("x", "y") %in% names(pres))) {
-    nrow(unique(pres[, c("x", "y"), drop = FALSE]))
-  } else {
-    NA_integer_
-  }
-  n_folds <- if ("fold_id" %in% names(pres)) {
-    length(unique(pres$fold_id[!is.na(pres$fold_id)]))
-  } else {
-    NA_integer_
-  }
-  per_fold <- file.path(
-    reports_dir,
-    sprintf("spatial_cv_%s_%s_per_fold.csv", source, gsub(" ", ".", sp, fixed = TRUE))
-  )
+  n_abs <- sum(pa$presence == 0L)
+  fit_path <- file.path(reports_dir, "israel_full_sample_fit_summary.csv")
+  fitted <- FALSE
   skip <- NA_character_
-  if (n_pres < MIN_RECORDS) {
-    skip <- paste0("presences=", n_pres, " < MIN_RECORDS=", MIN_RECORDS)
-  } else if (!file.exists(per_fold)) {
-    skip <- paste0(
-      "presences=", n_pres,
-      " but spatial CV produced no evaluations",
-      if (!is.na(n_xy)) paste0(" (unique presence coordinates=", n_xy) else "",
-      if (!is.na(n_folds)) paste0(", folds with presences=", n_folds, ")") else if (!is.na(n_xy)) ")" else ""
-    )
+  if (file.exists(fit_path)) {
+    fit <- read.csv(fit_path, stringsAsFactors = FALSE)
+    hit <- fit[fit$species == sp & fit$source == source, , drop = FALSE]
+    if (nrow(hit) && identical(as.character(hit$status[1]), "fitted")) {
+      fitted <- TRUE
+    } else if (nrow(hit) && !is.na(hit$skip_reason[1]) && nzchar(as.character(hit$skip_reason[1]))) {
+      skip <- paste0(cancel, "; ", as.character(hit$skip_reason[1]))
+    }
+  }
+  if (!fitted && (is.na(skip) || !nzchar(skip))) {
+    skip <- if (n_pres < MIN_RECORDS) {
+      paste0(cancel, "; presences=", n_pres, " < MIN_RECORDS=", MIN_RECORDS)
+    } else {
+      paste0(cancel, "; full-sample fit not recorded")
+    }
   }
   list(
-    available = n_pres >= MIN_RECORDS && file.exists(per_fold),
+    available = fitted,
     presences = n_pres,
-    absences = sum(pa$presence == 0L),
+    absences = n_abs,
     total = nrow(pa),
-    skip_reason = skip
+    skip_reason = if (fitted) paste0(cancel, "; full-sample fit; fold TSS/ROC not reported") else skip
   )
 }
 
@@ -413,8 +395,8 @@ sources <- list(
   israel_trawl_day = list(
     label = unname(ISRAEL_TRAWL_SOURCE_LABELS[["israel_trawl_day"]]),
     kind = "PA (haul counts)",
-    fold_map = "media/spatial_cv_folds_israel_trawl_day.png",
-    metrics = "TSS, ROC",
+    fold_map = "",
+    metrics = "none (folds cancelled)",
     primary_metric = "TSS",
     secondary_metric = "ROC",
     comparison_algos = pa_comparison_algos,
@@ -423,8 +405,8 @@ sources <- list(
   israel_trawl_night = list(
     label = unname(ISRAEL_TRAWL_SOURCE_LABELS[["israel_trawl_night"]]),
     kind = "PA (haul counts)",
-    fold_map = "media/spatial_cv_folds_israel_trawl_night.png",
-    metrics = "TSS, ROC",
+    fold_map = "",
+    metrics = "none (folds cancelled)",
     primary_metric = "TSS",
     secondary_metric = "ROC",
     comparison_algos = pa_comparison_algos,
@@ -490,14 +472,19 @@ for (sp in DATASET_SPECIES) {
       israel_trawl_night = israel_night_cols
     )
     key <- paste(src, sp, sep = "|")
-    data_bundle$validation[[key]] <- fold_block(path, cols)
+    israel_src <- src %in% c("israel_trawl_day", "israel_trawl_night")
+    data_bundle$validation[[key]] <- if (israel_src) NULL else fold_block(path, cols)
     info <- sources[[src]]
-    cmp <- model_comparison_block(
-      path,
-      info$comparison_algos,
-      info$primary_metric,
-      info$secondary_metric
-    )
+    cmp <- if (israel_src) {
+      NULL
+    } else {
+      model_comparison_block(
+        path,
+        info$comparison_algos,
+        info$primary_metric,
+        info$secondary_metric
+      )
+    }
     data_bundle$model_comparison[[key]] <- cmp
     if (!is.null(cmp)) {
       for (row in cmp$rows) {
@@ -545,9 +532,10 @@ if (file.exists(partial_path)) {
   pr <- read.csv(partial_path, stringsAsFactors = FALSE)
   for (i in seq_len(nrow(pr))) {
     st <- as.character(pr$status[i])
-    if (!st %in% c("skipped", "partial")) next
     sp <- as.character(pr$species[i])
     src <- as.character(pr$source[i])
+    israel_src <- src %in% c("israel_trawl_day", "israel_trawl_night")
+    if (!israel_src && !st %in% c("skipped", "partial")) next
     reason <- as.character(pr$reason[i])
     if (identical(src, "combined_med")) next
     if (is.null(data_bundle$counts[[sp]]) || is.null(data_bundle$counts[[sp]][[src]])) next
@@ -883,13 +871,30 @@ function renderCounts() {
   html += "</table>";
   document.getElementById("counts-table").innerHTML = html;
 }
+function israelSource(src) {
+  return src === "israel_trawl_day" || src === "israel_trawl_night";
+}
 function renderFoldMap() {
   const src = selSource.value;
   const info = DATA.sources[src];
   const img = document.getElementById("fold-map");
+  const cap = document.getElementById("fold-cap");
+  const heading = document.querySelector("#panel-folds h2");
+  const blurb = document.querySelector("#panel-folds p");
+  if (israelSource(src)) {
+    heading.textContent = "2. Israel folds cancelled";
+    blurb.textContent = "k-fold CV is not used for Israel day or Israel night because the sample is too small.";
+    img.removeAttribute("src");
+    img.style.display = "none";
+    cap.textContent = "Fold TSS/ROC scores are not reported for this dataset.";
+    return;
+  }
+  heading.textContent = "2. Spatial CV folds";
+  blurb.innerHTML = "k = 5 · 100&nbsp;km blocks · EPSG:3035 · one block→fold map per dataset.";
+  img.style.display = "";
   img.src = info.fold_map;
   img.alt = info.label + " spatial CV folds";
-  document.getElementById("fold-cap").textContent = info.label + " — shared block→fold assignment for all species in this source.";
+  cap.textContent = info.label + " — shared block→fold assignment for all species in this source.";
 }
 function renderValidation() {
   const src = selSource.value;
@@ -897,6 +902,15 @@ function renderValidation() {
   const key = src + "|" + sp;
   const block = DATA.validation[key];
   const el = document.getElementById("validation-table");
+  const heading = document.querySelector("#panel-results h2");
+  if (israelSource(src)) {
+    heading.textContent = "3. Israel full-sample fit (fold scores not reported)";
+    const c = (DATA.counts[sp] && DATA.counts[sp][src]) ? DATA.counts[sp][src] : {};
+    const reason = c.skip_reason || "folds cancelled because the sample is too small; fold TSS/ROC not reported.";
+    el.innerHTML = `<p class="meta">${reason}</p>`;
+    return;
+  }
+  heading.textContent = "3. Validation (hold-out folds)";
   if (!block || !block.rows) {
     const c = (DATA.counts[sp] && DATA.counts[sp][src]) ? DATA.counts[sp][src] : {};
     const reason = c.skip_reason || "No per-fold CSV for this dataset × species (not run or insufficient records).";
@@ -926,6 +940,13 @@ function renderModelComparison() {
   const block = DATA.model_comparison[key];
   const el = document.getElementById("model-comparison-table");
   const info = DATA.sources[src];
+  if (israelSource(src)) {
+    el.innerHTML = \'<p class="meta">Israel fold TSS/ROC scores are not reported. Models are fitted on the full Israel sample where record thresholds are met.</p>\';
+    document.getElementById("model-cmp-blurb").textContent =
+      info.label + " · folds cancelled because the sample is too small";
+    renderSpatialCvMap();
+    return;
+  }
   if (!sp || !block || !block.rows || !block.rows.length) {
     el.innerHTML = \'<p class="meta">No model comparison for this dataset × species.</p>\';
     return;

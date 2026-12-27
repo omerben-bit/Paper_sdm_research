@@ -201,93 +201,58 @@ reason_obis <- function(sp) {
   )
 }
 
+israel_fold_cancel_note <- "folds cancelled because the sample is too small"
+
 reason_israel <- function(sp, source) {
-  path <- per_fold_path(source, sp)
-  n_folds <- n_eval_folds(path)
   pa_err <- NULL
   pa <- tryCatch(
-    build_israel_trawl_pa_table(sp, source = source, assign_folds = TRUE),
+    build_israel_trawl_pa_table(sp, source = source, assign_folds = FALSE),
     error = function(e) {
       pa_err <<- conditionMessage(e)
       NULL
     }
   )
   if (!is.null(pa_err)) {
-    return(list(status = "skipped", reason = pa_err))
-  }
-  if (is.null(pa) || !nrow(pa)) {
-    raw <- tryCatch(
-      build_israel_trawl_pa_table(sp, source = source, assign_folds = FALSE),
-      error = function(e) e
-    )
-    if (inherits(raw, "error")) {
-      return(list(status = "skipped", reason = conditionMessage(raw)))
-    }
-    n_pres <- if (is.data.frame(raw)) sum(raw$presence == 1L) else 0L
-    if (n_pres < MIN_RECORDS) {
-      return(list(
-        status = "skipped",
-        reason = sprintf("presences=%d < MIN_RECORDS=%d", n_pres, MIN_RECORDS)
-      ))
-    }
-    return(list(status = "skipped", reason = "No PA rows after fold assignment"))
-  }
-  n_pres <- sum(pa$presence == 1L)
-  n_abs <- sum(pa$presence == 0L)
-  n_xy <- nrow(unique(pa[, c("x", "y")]))
-  fallback <- attr(pa, "fold_fallback")
-  fold_note <- if (!is.null(fallback)) {
-    sprintf(
-      "spatial 100 km blocks could not make k=5 both-class folds (%d unique coordinates); used stratified random folds",
-      n_xy
-    )
-  } else {
-    "spatial block folds"
-  }
-  if (n_pres < MIN_RECORDS) {
     return(list(
       status = "skipped",
-      reason = sprintf("presences=%d < MIN_RECORDS=%d", n_pres, MIN_RECORDS)
+      reason = paste0(israel_fold_cancel_note, "; ", pa_err)
     ))
   }
-  gaps <- algo_fold_gaps(path, c("GLM", "MAXNET"))
-  if (n_folds >= 5L && !length(gaps)) {
-    extra <- if (!is.null(fallback)) paste0("; ", fold_note) else ""
+  n_pres <- if (is.data.frame(pa) && nrow(pa)) sum(pa$presence == 1L) else 0L
+  n_abs <- if (is.data.frame(pa) && nrow(pa)) sum(pa$presence == 0L) else 0L
+  fit_path <- file.path(reports_dir, "israel_full_sample_fit_summary.csv")
+  fit_row <- NULL
+  if (file.exists(fit_path)) {
+    fit <- utils::read.csv(fit_path, stringsAsFactors = FALSE)
+    hit <- fit[fit$species == sp & fit$source == source, , drop = FALSE]
+    if (nrow(hit)) fit_row <- hit[1, , drop = FALSE]
+  }
+  if (!is.null(fit_row) && identical(as.character(fit_row$status), "fitted")) {
     return(list(
       status = "fitted",
-      reason = sprintf("GLM+MAXNET CV completed; presences=%d absences=%d%s", n_pres, n_abs, extra)
+      reason = sprintf(
+        "%s; fitted %s on the full Israel sample; presences=%d absences=%d; fold TSS/ROC not reported",
+        israel_fold_cancel_note,
+        as.character(fit_row$algorithms),
+        n_pres,
+        n_abs
+      )
     ))
   }
-  if (n_folds > 0L) {
-    missing <- setdiff(paste0("RUN", 1:5), fold_runs(path))
-    miss_txt <- if (length(missing)) paste(missing, collapse = ",") else "none"
-    why <- sprintf(
-      "partial CV: %d of 5 folds evaluated (missing %s); presences=%d absences=%d",
-      n_folds, miss_txt, n_pres, n_abs
-    )
-    if (length(gaps)) {
-      why <- paste0(why, "; ", paste(gaps, collapse = "; "))
-    }
-    if (n_abs < 5L) {
-      why <- paste0(
-        why,
-        sprintf("; only %d absences so k=5 cannot put both classes in every fold", n_abs)
-      )
-    }
-    if (any(grepl("MAXNET", gaps))) {
-      why <- paste0(why, "; MAXNET failed on some folds (single-value or NA predictions)")
-    }
-    if (!is.null(fallback)) {
-      why <- paste0(why, "; ", fold_note)
-    }
-    return(list(status = "partial", reason = why))
+  skip <- NULL
+  if (!is.null(fit_row) && !is.na(fit_row$skip_reason) && nzchar(as.character(fit_row$skip_reason)) &&
+      as.character(fit_row$skip_reason) != "NA") {
+    skip <- as.character(fit_row$skip_reason)
+  } else if (n_pres < MIN_RECORDS) {
+    skip <- sprintf("presences=%d < MIN_RECORDS=%d", n_pres, MIN_RECORDS)
+  } else if (n_abs < 1L) {
+    skip <- sprintf("absences=%d; full-sample PA fit needs both classes", n_abs)
+  } else {
+    skip <- "full-sample Israel fit summary missing"
   }
   list(
     status = "skipped",
-    reason = sprintf(
-      "presences=%d absences=%d unique_xy=%d but biomod2 wrote no evaluations (%s)",
-      n_pres, n_abs, n_xy, fold_note
-    )
+    reason = paste0(israel_fold_cancel_note, "; ", skip)
   )
 }
 

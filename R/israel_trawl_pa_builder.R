@@ -249,7 +249,7 @@ israel_trawl_counts_json <- function(species, reports_dir = project_path("output
   for (src in ISRAEL_TRAWL_SOURCES) {
     row <- list(source = src, species = species)
     pa <- tryCatch(
-      build_israel_trawl_pa_table(species, source = src, assign_folds = TRUE),
+      build_israel_trawl_pa_table(species, source = src, assign_folds = FALSE),
       error = function(e) {
         row$skip_reason <<- conditionMessage(e)
         NULL
@@ -257,7 +257,7 @@ israel_trawl_counts_json <- function(species, reports_dir = project_path("output
     )
     if (is.null(pa) || !nrow(pa)) {
       if (is.null(row$skip_reason)) {
-        row$skip_reason <- "No PA rows after fold assignment"
+        row$skip_reason <- "No PA rows after coordinate join"
       }
       row$available <- FALSE
     } else {

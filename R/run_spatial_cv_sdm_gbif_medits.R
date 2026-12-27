@@ -118,54 +118,114 @@ run_one_obis <- function(species, env) {
   )
 }
 
+israel_full_fit_row <- function(species, source, status, n_pres, n_abs, algorithms, skip_reason) {
+  data.frame(
+    species = species,
+    source = source,
+    status = status,
+    n_presences = n_pres,
+    n_absences = n_abs,
+    algorithms = algorithms,
+    skip_reason = skip_reason,
+    stringsAsFactors = FALSE
+  )
+}
+
+write_israel_full_fit_summary <- function(row, reports_dir) {
+  path <- file.path(reports_dir, "israel_full_sample_fit_summary.csv")
+  prev <- if (file.exists(path)) {
+    utils::read.csv(path, stringsAsFactors = FALSE)
+  } else {
+    row[0, , drop = FALSE]
+  }
+  keep <- !(prev$species == row$species & prev$source == row$source)
+  out <- rbind(prev[keep, , drop = FALSE], row)
+  utils::write.csv(out, path, row.names = FALSE)
+  invisible(path)
+}
+
 run_one_israel_trawl <- function(species, env, source) {
   sp_name <- gsub(" ", ".", species)
-  log_ts("Israel trawl PA SDM start:", source, species)
+  reports_dir <- file.path(PROJECT_ROOT, "outputs/reports")
+  log_ts("Israel trawl full-sample SDM start:", source, species)
 
   pa <- tryCatch(
-    build_israel_trawl_pa_table(species, source = source),
+    build_israel_trawl_pa_table(species, source = source, assign_folds = FALSE),
     error = function(e) {
       log_ts("Skip", source, species, "—", conditionMessage(e))
+      write_israel_full_fit_summary(
+        israel_full_fit_row(species, source, "skipped", NA_integer_, NA_integer_, NA_character_, conditionMessage(e)),
+        reports_dir
+      )
       NULL
     }
   )
-  if (is.null(pa) || sum(pa$presence == 1L) < MIN_RECORDS) {
-    if (!is.null(pa)) {
-      log_ts(
-        "Skip", source, species, "— presences=", sum(pa$presence == 1L),
-        " (MIN_RECORDS=", MIN_RECORDS, ")"
-      )
-    }
+  if (is.null(pa)) {
+    return(invisible(NULL))
+  }
+  n_pres <- sum(pa$presence == 1L)
+  n_abs <- sum(pa$presence == 0L)
+  if (n_pres < MIN_RECORDS) {
+    reason <- sprintf("presences=%d < MIN_RECORDS=%d", n_pres, MIN_RECORDS)
+    log_ts("Skip", source, species, "—", reason)
+    write_israel_full_fit_summary(
+      israel_full_fit_row(species, source, "skipped", n_pres, n_abs, NA_character_, reason),
+      reports_dir
+    )
+    return(invisible(NULL))
+  }
+  if (n_abs < 1L) {
+    reason <- sprintf("absences=%d; full-sample PA fit needs both classes", n_abs)
+    log_ts("Skip", source, species, "—", reason)
+    write_israel_full_fit_summary(
+      israel_full_fit_row(species, source, "skipped", n_pres, n_abs, NA_character_, reason),
+      reports_dir
+    )
     return(invisible(NULL))
   }
 
-  model_dir <- file.path(OUT_MODELS, sp_name, paste0("spatial_cv_", source))
-  blocks_gj <- switch(
-    source,
-    israel_trawl_day = file.path(PROJECT_ROOT, "data/processed/spatial_cv_blocks_israel_trawl_day.geojson"),
-    israel_trawl_night = file.path(PROJECT_ROOT, "data/processed/spatial_cv_blocks_israel_trawl_night.geojson")
-  )
+  model_dir <- file.path(OUT_MODELS, sp_name, paste0("israel_full_", source))
   SDM_PRESENCE_ONLY <- FALSE
-  tryCatch(
+  fit <- tryCatch(
     with_biomod_workdir(model_dir, {
       bm <- biomod2_format_pa_data(pa, env, sp_name, filter.raster = FALSE)
-      bm.mod <- biomod2_run_spatial_cv(
+      bm.mod <- biomod2_run_full_sample(
         bm,
-        pa,
-        modeling.id = paste0("spatial_cv_", source),
-        presence_only = FALSE,
-        blocks_geojson = blocks_gj
+        modeling.id = paste0("israel_full_", source),
+        presence_only = FALSE
       )
-      spatial_cv_write_reports(
-        bm.mod, source, species, sp_name,
-        reports_dir = file.path(PROJECT_ROOT, "outputs/reports")
-      )
-      invisible(bm.mod)
+      built <- biomod2::get_built_models(bm.mod)
+      if (is.null(built) || !length(built)) {
+        stop("biomod2 wrote no full-sample models", call. = FALSE)
+      }
+      built
     }),
     error = function(e) {
       log_ts("Israel trawl modeling skip", source, species, "—", conditionMessage(e))
+      e
     }
   )
+  if (inherits(fit, "error")) {
+    write_israel_full_fit_summary(
+      israel_full_fit_row(
+        species, source, "skipped", n_pres, n_abs, NA_character_,
+        paste0("full-sample fit failed: ", conditionMessage(fit))
+      ),
+      reports_dir
+    )
+    return(invisible(NULL))
+  }
+  algos <- unique(sub("^.*_", "", fit))
+  write_israel_full_fit_summary(
+    israel_full_fit_row(
+      species, source, "fitted", n_pres, n_abs,
+      paste(algos, collapse = "+"),
+      NA_character_
+    ),
+    reports_dir
+  )
+  log_ts("Israel full-sample fit", source, species, "models=", paste(fit, collapse = ","))
+  invisible(fit)
 }
 
 run_one_medits <- function(species, env) {
@@ -304,6 +364,11 @@ if (src == "israel_trawl") {
   israel_sources <- character(0)
 }
 if (length(israel_sources)) {
+  fit_summary <- file.path(PROJECT_ROOT, "outputs/reports/israel_full_sample_fit_summary.csv")
+  if (file.exists(fit_summary) && identical(sort(cli$species), sort(DATASET_SPECIES)) &&
+      identical(sort(israel_sources), sort(ISRAEL_TRAWL_SOURCES))) {
+    unlink(fit_summary)
+  }
   for (it_src in israel_sources) {
     for (sp in cli$species) {
       tryCatch(
@@ -335,15 +400,8 @@ if (src %in% c("medits", "both", "all")) {
 if (src %in% c("obis", "all")) {
   merged_obis <- spatial_cv_merge_species_reports("obis", reports_dir = reports_dir)
 }
-if (src %in% c("israel_trawl_day", "israel_trawl", "all")) {
-  merged_israel_day <- spatial_cv_merge_species_reports(
-    "israel_trawl_day", reports_dir = reports_dir
-  )
-}
-if (src %in% c("israel_trawl_night", "israel_trawl", "all")) {
-  merged_israel_night <- spatial_cv_merge_species_reports(
-    "israel_trawl_night", reports_dir = reports_dir
-  )
+if (src %in% c("israel_trawl_day", "israel_trawl_night", "israel_trawl", "all")) {
+  log_ts("Israel day/night use full-sample fits; fold-score merge skipped")
 }
 
 count_rows <- list()
