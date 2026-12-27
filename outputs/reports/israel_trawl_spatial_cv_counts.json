@@ -11,9 +11,9 @@
     "source": "israel_trawl_night",
     "species": "Boops boops",
     "available": true,
-    "presences": 48,
-    "absences": 8,
-    "total": 56
+    "presences": 51,
+    "absences": 10,
+    "total": 61
   },
   {
     "source": "israel_trawl_day",
@@ -28,10 +28,10 @@
     "source": "israel_trawl_night",
     "species": "Sparus aurata",
     "available": false,
-    "presences": 12,
+    "presences": 17,
     "absences": 44,
-    "total": 56,
-    "skip_reason": "presences=12 < MIN_RECORDS=25"
+    "total": 61,
+    "skip_reason": "presences=17 < MIN_RECORDS=25"
   },
   {
     "source": "israel_trawl_day",
@@ -46,10 +46,10 @@
     "source": "israel_trawl_night",
     "species": "Mullus surmuletus",
     "available": false,
-    "presences": 16,
-    "absences": 40,
-    "total": 56,
-    "skip_reason": "presences=16 < MIN_RECORDS=25"
+    "presences": 17,
+    "absences": 44,
+    "total": 61,
+    "skip_reason": "presences=17 < MIN_RECORDS=25"
   },
   {
     "source": "israel_trawl_day",
@@ -64,10 +64,10 @@
     "source": "israel_trawl_night",
     "species": "Pagrus pagrus",
     "available": false,
-    "presences": 4,
-    "absences": 52,
-    "total": 56,
-    "skip_reason": "presences=4 < MIN_RECORDS=25"
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
   },
   {
     "source": "israel_trawl_day",
@@ -82,10 +82,174 @@
     "source": "israel_trawl_night",
     "species": "Diplodus sargus",
     "available": false,
-    "presences": 4,
+    "presences": 10,
+    "absences": 51,
+    "total": 61,
+    "skip_reason": "presences=10 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Merluccius merluccius",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Merluccius merluccius",
+    "available": false,
+    "presences": 6,
+    "absences": 55,
+    "total": 61,
+    "skip_reason": "presences=6 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Mullus barbatus",
+    "available": false,
+    "presences": 9,
     "absences": 52,
-    "total": 56,
-    "skip_reason": "presences=4 < MIN_RECORDS=25"
+    "total": 61,
+    "skip_reason": "presences=9 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Mullus barbatus",
+    "available": false,
+    "presences": 8,
+    "absences": 53,
+    "total": 61,
+    "skip_reason": "presences=8 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pagellus erythrinus",
+    "available": true,
+    "presences": 40,
+    "absences": 21,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pagellus erythrinus",
+    "available": true,
+    "presences": 57,
+    "absences": 4,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pagellus acarne",
+    "available": false,
+    "presences": 19,
+    "absences": 42,
+    "total": 61,
+    "skip_reason": "presences=19 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pagellus acarne",
+    "available": true,
+    "presences": 30,
+    "absences": 31,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Serranus hepatus",
+    "available": false,
+    "presences": 17,
+    "absences": 44,
+    "total": 61,
+    "skip_reason": "presences=17 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Serranus hepatus",
+    "available": true,
+    "presences": 25,
+    "absences": 36,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Spicara smaris",
+    "available": false,
+    "presences": 16,
+    "absences": 45,
+    "total": 61,
+    "skip_reason": "presences=16 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Spicara smaris",
+    "available": false,
+    "presences": 15,
+    "absences": 46,
+    "total": 61,
+    "skip_reason": "presences=15 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Zeus faber",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Zeus faber",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Citharus linguatula",
+    "skip_reason": "Species column not in wide matrix: Citharus linguatula",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Citharus linguatula",
+    "skip_reason": "Species column not in wide matrix: Citharus linguatula",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplodus annularis",
+    "available": false,
+    "presences": 16,
+    "absences": 45,
+    "total": 61,
+    "skip_reason": "presences=16 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplodus annularis",
+    "available": false,
+    "presences": 19,
+    "absences": 42,
+    "total": 61,
+    "skip_reason": "presences=19 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Phycis blennoides",
+    "skip_reason": "Species column not in wide matrix: Phycis blennoides",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Phycis blennoides",
+    "skip_reason": "Species column not in wide matrix: Phycis blennoides",
+    "available": false
   },
   {
     "source": "israel_trawl_day",
@@ -100,10 +264,10 @@
     "source": "israel_trawl_night",
     "species": "Engraulis encrasicolus",
     "available": false,
-    "presences": 20,
-    "absences": 36,
-    "total": 56,
-    "skip_reason": "presences=20 < MIN_RECORDS=25"
+    "presences": 14,
+    "absences": 47,
+    "total": 61,
+    "skip_reason": "presences=14 < MIN_RECORDS=25"
   },
   {
     "source": "israel_trawl_day",
@@ -119,8 +283,8 @@
     "species": "Sardina pilchardus",
     "available": false,
     "presences": 4,
-    "absences": 52,
-    "total": 56,
+    "absences": 57,
+    "total": 61,
     "skip_reason": "presences=4 < MIN_RECORDS=25"
   },
   {
@@ -136,8 +300,8 @@
     "species": "Sardinella aurita",
     "available": false,
     "presences": 14,
-    "absences": 42,
-    "total": 56,
+    "absences": 47,
+    "total": 61,
     "skip_reason": "presences=14 < MIN_RECORDS=25"
   },
   {
@@ -164,173 +328,9 @@
     "source": "israel_trawl_night",
     "species": "Trachurus mediterraneus",
     "available": true,
-    "presences": 35,
-    "absences": 21,
-    "total": 56
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Merluccius merluccius",
-    "available": false,
-    "presences": 2,
-    "absences": 59,
-    "total": 61,
-    "skip_reason": "presences=2 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Merluccius merluccius",
-    "available": false,
-    "presences": 4,
-    "absences": 52,
-    "total": 56,
-    "skip_reason": "presences=4 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Mullus barbatus",
-    "available": false,
-    "presences": 9,
-    "absences": 52,
-    "total": 61,
-    "skip_reason": "presences=9 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Mullus barbatus",
-    "available": false,
-    "presences": 4,
-    "absences": 52,
-    "total": 56,
-    "skip_reason": "presences=4 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Pagellus erythrinus",
-    "available": true,
-    "presences": 40,
-    "absences": 21,
+    "presences": 39,
+    "absences": 22,
     "total": 61
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Pagellus erythrinus",
-    "available": true,
-    "presences": 49,
-    "absences": 7,
-    "total": 56
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Pagellus acarne",
-    "available": false,
-    "presences": 19,
-    "absences": 42,
-    "total": 61,
-    "skip_reason": "presences=19 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Pagellus acarne",
-    "available": true,
-    "presences": 30,
-    "absences": 26,
-    "total": 56
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Serranus hepatus",
-    "available": false,
-    "presences": 17,
-    "absences": 44,
-    "total": 61,
-    "skip_reason": "presences=17 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Serranus hepatus",
-    "available": true,
-    "presences": 28,
-    "absences": 28,
-    "total": 56
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Spicara smaris",
-    "available": false,
-    "presences": 16,
-    "absences": 45,
-    "total": 61,
-    "skip_reason": "presences=16 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Spicara smaris",
-    "available": false,
-    "presences": 13,
-    "absences": 43,
-    "total": 56,
-    "skip_reason": "presences=13 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Zeus faber",
-    "available": false,
-    "presences": 0,
-    "absences": 61,
-    "total": 61,
-    "skip_reason": "presences=0 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Zeus faber",
-    "available": false,
-    "presences": 0,
-    "absences": 56,
-    "total": 56,
-    "skip_reason": "presences=0 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Citharus linguatula",
-    "skip_reason": "Species column not in wide matrix: Citharus linguatula",
-    "available": false
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Citharus linguatula",
-    "skip_reason": "Species column not in wide matrix: Citharus linguatula",
-    "available": false
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Diplodus annularis",
-    "available": false,
-    "presences": 16,
-    "absences": 45,
-    "total": 61,
-    "skip_reason": "presences=16 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Diplodus annularis",
-    "available": false,
-    "presences": 15,
-    "absences": 41,
-    "total": 56,
-    "skip_reason": "presences=15 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Phycis blennoides",
-    "skip_reason": "Species column not in wide matrix: Phycis blennoides",
-    "available": false
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Phycis blennoides",
-    "skip_reason": "Species column not in wide matrix: Phycis blennoides",
-    "available": false
   },
   {
     "source": "israel_trawl_day",
@@ -346,8 +346,8 @@
     "species": "Trachurus trachurus",
     "available": false,
     "presences": 1,
-    "absences": 55,
-    "total": 56,
+    "absences": 60,
+    "total": 61,
     "skip_reason": "presences=1 < MIN_RECORDS=25"
   },
   {
@@ -362,9 +362,9 @@
     "source": "israel_trawl_night",
     "species": "Scomber colias",
     "available": false,
-    "presences": 11,
-    "absences": 45,
-    "total": 56,
-    "skip_reason": "presences=11 < MIN_RECORDS=25"
+    "presences": 15,
+    "absences": 46,
+    "total": 61,
+    "skip_reason": "presences=15 < MIN_RECORDS=25"
   }
 ]

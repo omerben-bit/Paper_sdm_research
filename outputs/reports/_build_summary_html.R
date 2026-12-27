@@ -532,8 +532,29 @@ if (file.exists(attempt_log_path)) {
     src <- as.character(att$source[i])
     if (identical(src, "combined_med")) next
     if (is.null(data_bundle$counts[[sp]]) || is.null(data_bundle$counts[[sp]][[src]])) next
+    sid <- gsub(" ", ".", sp, fixed = TRUE)
+    per_fold <- file.path(reports_dir, sprintf("spatial_cv_%s_%s_per_fold.csv", src, sid))
+    if (file.exists(per_fold)) next
     data_bundle$counts[[sp]][[src]]$skip_reason <- as.character(att$reason[i])
     data_bundle$counts[[sp]][[src]]$available <- FALSE
+  }
+}
+
+partial_path <- file.path(reports_dir, "partial_run_reasons.csv")
+if (file.exists(partial_path)) {
+  pr <- read.csv(partial_path, stringsAsFactors = FALSE)
+  for (i in seq_len(nrow(pr))) {
+    st <- as.character(pr$status[i])
+    if (!st %in% c("skipped", "partial")) next
+    sp <- as.character(pr$species[i])
+    src <- as.character(pr$source[i])
+    reason <- as.character(pr$reason[i])
+    if (identical(src, "combined_med")) next
+    if (is.null(data_bundle$counts[[sp]]) || is.null(data_bundle$counts[[sp]][[src]])) next
+    data_bundle$counts[[sp]][[src]]$skip_reason <- reason
+    if (identical(st, "skipped")) {
+      data_bundle$counts[[sp]][[src]]$available <- FALSE
+    }
   }
 }
 
@@ -589,6 +610,16 @@ for (sp in DATASET_SPECIES) {
   )
 }
 data_bundle$combined_med <- combined_med_bundle
+if (file.exists(partial_path)) {
+  pr <- read.csv(partial_path, stringsAsFactors = FALSE)
+  for (i in seq_len(nrow(pr))) {
+    if (!identical(as.character(pr$source[i]), "combined_med")) next
+    if (!as.character(pr$status[i]) %in% c("skipped", "partial")) next
+    sp <- as.character(pr$species[i])
+    if (is.null(data_bundle$combined_med[[sp]])) next
+    data_bundle$combined_med[[sp]]$skip_reason <- as.character(pr$reason[i])
+  }
+}
 
 biooracle_summary_path <- file.path(reports_dir, "biooracle_2100_change_summary.csv")
 rel_under_reports <- function(abs_path) {
@@ -1150,7 +1181,7 @@ function refresh() {
   renderEnvCor();
 }
 document.getElementById("meta-line").textContent =
-  `Ten study species · Reports updated ${DATA.updated} · CMEMS + GEBCO env stack`;
+  `${DATA.species.length} study species · Reports updated ${DATA.updated} · CMEMS + GEBCO env stack`;
 renderSourceOptions();
 selSource.addEventListener("change", refresh);
 selSpecies.addEventListener("change", () => { renderCounts(); renderValidation(); renderModelComparison(); renderVI(); });

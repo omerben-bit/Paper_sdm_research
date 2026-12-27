@@ -257,20 +257,26 @@ match_fold_ids_to_biomod <- function(
     dplyr::mutate(.join_key = spatial_cv_join_key(x, y))
   sd$.join_key <- spatial_cv_join_key(sd$x, sd$y)
 
-  fold_lookup <- pts %>%
-    dplyr::group_by(.join_key) %>%
-    dplyr::slice(1) %>%
-    dplyr::ungroup() %>%
-    dplyr::select(.join_key, fold_id)
-
+  # Consume unused calibration rows so repeated hauls at the same xy keep
+  # distinct fold_id values (Israel night stratified fallback). Unique-xy
+  # slice(1) would collapse those folds after biomod2 drops NA env rows.
   fold_id <- rep(NA_integer_, nrow(sd))
-  m <- match(sd$.join_key, fold_lookup$.join_key)
-  fold_id[!is.na(m)] <- fold_lookup$fold_id[m[!is.na(m)]]
+  if ("fold_id" %in% names(pts) && nrow(pts)) {
+    used <- rep(FALSE, nrow(pts))
+    for (i in seq_len(nrow(sd))) {
+      cand <- which(!used & pts$.join_key == sd$.join_key[i])
+      if (!length(cand)) next
+      used[cand[[1L]]] <- TRUE
+      fold_id[i] <- as.integer(pts$fold_id[cand[[1L]]])
+    }
+  }
 
-  abs_idx <- which(sd[[resp_col]] == 0)
-  if (length(abs_idx) && any(is.na(fold_id[abs_idx])) && !is.null(blocks_geojson)) {
-    fold_id[abs_idx] <- assign_fold_from_blocks(
-      sd$x[abs_idx], sd$y[abs_idx], blocks_geojson
+  # Pseudo-absences and presences dropped by biomod2 cell dedup may not join to calib_pts;
+  # assign fold from spatial blocks for any row still missing fold_id.
+  na_idx <- which(is.na(fold_id))
+  if (length(na_idx) && !is.null(blocks_geojson)) {
+    fold_id[na_idx] <- assign_fold_from_blocks(
+      sd$x[na_idx], sd$y[na_idx], blocks_geojson
     )
   }
 

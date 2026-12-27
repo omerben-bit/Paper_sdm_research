@@ -365,7 +365,11 @@ if (length(count_rows)) {
   log_ts("Wrote counts", counts_path)
 }
 
-spatial_cv_export_all_variable_importance(DATASET_SPECIES, reports_dir = reports_dir)
+if (!cli$source %in% c("israel_trawl_night", "israel_trawl_day")) {
+  spatial_cv_export_all_variable_importance(DATASET_SPECIES, reports_dir = reports_dir)
+} else {
+  log_ts("Skip variable-importance rewrite; source=", cli$source, "keeps other-source reports")
+}
 spatial_cv_console_finish(
   reports_dir = reports_dir,
   merged_gbif = merged_gbif,

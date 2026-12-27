@@ -208,7 +208,40 @@ build_israel_trawl_pa_table <- function(
     out$fold_id[need_fold] <- j$fold_id
   }
 
-  out %>% dplyr::filter(!is.na(.data$fold_id))
+  out <- out %>% dplyr::filter(!is.na(.data$fold_id))
+  if (!nrow(out)) {
+    return(out)
+  }
+  folds <- sort(unique(stats::na.omit(out$fold_id)))
+  qc_ok <- length(folds) >= 5L
+  if (qc_ok) {
+    for (f in seq_len(5L)) {
+      n_p <- sum(out$presence == 1L & out$fold_id == f, na.rm = TRUE)
+      n_a <- sum(out$presence == 0L & out$fold_id == f, na.rm = TRUE)
+      if (n_p < 1L || n_a < 1L) {
+        qc_ok <- FALSE
+        break
+      }
+    }
+  }
+  # Night hauls share few real coordinates inside one 100 km block, so spatial
+  # k=5 cannot hold out both classes. Day already has enough blocks; keep day
+  # on the spatial assignment used by the existing day CV reports.
+  if (!qc_ok && identical(src, "israel_trawl_night")) {
+    message(
+      src, " ", species,
+      ": spatial block folds imbalanced — using stratified random folds ",
+      "for presences and absences"
+    )
+    set.seed(42L)
+    for (pr in c(0L, 1L)) {
+      idx <- which(out$presence == pr)
+      if (!length(idx)) next
+      out$fold_id[idx] <- sample(rep(seq_len(5L), length.out = length(idx)), length(idx))
+    }
+    attr(out, "fold_fallback") <- "stratified_random"
+  }
+  out
 }
 
 israel_trawl_counts_json <- function(species, reports_dir = project_path("outputs/reports")) {

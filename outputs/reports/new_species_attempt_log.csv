@@ -3,37 +3,37 @@ Merluccius merluccius,gbif,fitted,MAXNET spatial CV completed
 Merluccius merluccius,medits,fitted,GLM+MAXNET spatial CV completed
 Merluccius merluccius,obis,skipped,OBIS PA skip Merluccius merluccius: absences=6 < OBIS_MIN_ABSENCES=25 (no PO fallback)
 Merluccius merluccius,israel_trawl_day,skipped,presences=2 < MIN_RECORDS=25
-Merluccius merluccius,israel_trawl_night,skipped,presences=4 < MIN_RECORDS=25
+Merluccius merluccius,israel_trawl_night,skipped,presences=6 < MIN_RECORDS=25
 Merluccius merluccius,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=8089
 Mullus barbatus,gbif,fitted,MAXNET spatial CV completed
 Mullus barbatus,medits,fitted,GLM+MAXNET spatial CV completed
 Mullus barbatus,obis,skipped,OBIS PA skip Mullus barbatus: absences=2 < OBIS_MIN_ABSENCES=25 (no PO fallback)
 Mullus barbatus,israel_trawl_day,skipped,presences=9 < MIN_RECORDS=25
-Mullus barbatus,israel_trawl_night,skipped,presences=4 < MIN_RECORDS=25
+Mullus barbatus,israel_trawl_night,skipped,presences=8 < MIN_RECORDS=25
 Mullus barbatus,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9942
 Pagellus erythrinus,gbif,fitted,MAXNET spatial CV completed
 Pagellus erythrinus,medits,fitted,GLM+MAXNET spatial CV completed
 Pagellus erythrinus,obis,skipped,OBIS PA skip Pagellus erythrinus: absences=15 < OBIS_MIN_ABSENCES=25 (no PO fallback)
 Pagellus erythrinus,israel_trawl_day,fitted,GLM+MAXNET spatial CV completed; presences=40
-Pagellus erythrinus,israel_trawl_night,skipped,presences=49 but spatial folds lacked both classes so biomod2 computed no evaluations
+Pagellus erythrinus,israel_trawl_night,partial,"partial CV: 4 of 5 folds evaluated (missing RUN5); presences=57 absences=4; GLM missing RUN5; MAXNET missing RUN1,RUN2,RUN3,RUN4,RUN5; only 4 absences so k=5 cannot put both classes in every fold; MAXNET failed on some folds (single-value or NA predictions); spatial 100 km blocks could not make k=5 both-class folds (5 unique coordinates); used stratified random folds"
 Pagellus erythrinus,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9938
 Pagellus acarne,gbif,fitted,MAXNET spatial CV completed
 Pagellus acarne,medits,fitted,GLM+MAXNET spatial CV completed
 Pagellus acarne,obis,skipped,OBIS PA skip Pagellus acarne: absences=0 < OBIS_MIN_ABSENCES=25 (no PO fallback)
 Pagellus acarne,israel_trawl_day,skipped,presences=19 < MIN_RECORDS=25
-Pagellus acarne,israel_trawl_night,skipped,presences=30 but spatial folds lacked both classes so biomod2 computed no evaluations
+Pagellus acarne,israel_trawl_night,partial,"partial CV: 4 of 5 folds evaluated (missing RUN5); presences=30 absences=31; GLM missing RUN5; MAXNET missing RUN1,RUN5; MAXNET failed on some folds (single-value or NA predictions); spatial 100 km blocks could not make k=5 both-class folds (5 unique coordinates); used stratified random folds"
 Pagellus acarne,combined_med,fitted,PA GLM+MAXNET; n_presences=7489 n_absences=9952
 Serranus hepatus,gbif,fitted,MAXNET spatial CV completed
 Serranus hepatus,medits,fitted,GLM+MAXNET spatial CV completed
 Serranus hepatus,obis,skipped,OBIS PA skip Serranus hepatus: absences=16 < OBIS_MIN_ABSENCES=25 (no PO fallback)
 Serranus hepatus,israel_trawl_day,skipped,presences=17 < MIN_RECORDS=25
-Serranus hepatus,israel_trawl_night,skipped,presences=28 but spatial folds lacked both classes so biomod2 computed no evaluations
+Serranus hepatus,israel_trawl_night,partial,"partial CV: 5 of 5 folds evaluated (missing none); presences=25 absences=36; MAXNET missing RUN4,RUN5; MAXNET failed on some folds (single-value or NA predictions); spatial 100 km blocks could not make k=5 both-class folds (5 unique coordinates); used stratified random folds"
 Serranus hepatus,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9944
 Spicara smaris,gbif,fitted,MAXNET spatial CV completed
 Spicara smaris,medits,fitted,GLM+MAXNET spatial CV completed
 Spicara smaris,obis,skipped,OBIS PA skip Spicara smaris: absences=21 < OBIS_MIN_ABSENCES=25 (no PO fallback)
 Spicara smaris,israel_trawl_day,skipped,presences=16 < MIN_RECORDS=25
-Spicara smaris,israel_trawl_night,skipped,presences=13 < MIN_RECORDS=25
+Spicara smaris,israel_trawl_night,skipped,presences=15 < MIN_RECORDS=25
 Spicara smaris,combined_med,fitted,PA GLM+MAXNET; n_presences=8000 n_absences=9955
 Zeus faber,gbif,fitted,MAXNET spatial CV completed
 Zeus faber,medits,fitted,GLM+MAXNET spatial CV completed
@@ -51,7 +51,7 @@ Diplodus annularis,gbif,fitted,MAXNET spatial CV completed
 Diplodus annularis,medits,fitted,GLM+MAXNET spatial CV completed
 Diplodus annularis,obis,skipped,OBIS PA skip Diplodus annularis: absences=7 < OBIS_MIN_ABSENCES=25 (no PO fallback)
 Diplodus annularis,israel_trawl_day,skipped,presences=16 < MIN_RECORDS=25
-Diplodus annularis,israel_trawl_night,skipped,presences=15 < MIN_RECORDS=25
+Diplodus annularis,israel_trawl_night,skipped,presences=19 < MIN_RECORDS=25
 Diplodus annularis,combined_med,fitted,PA GLM+MAXNET; n_presences=6316 n_absences=6353
 Phycis blennoides,gbif,fitted,MAXNET spatial CV completed
 Phycis blennoides,medits,fitted,GLM+MAXNET spatial CV completed
@@ -69,5 +69,5 @@ Scomber colias,gbif,fitted,MAXNET spatial CV completed
 Scomber colias,medits,fitted,GLM+MAXNET spatial CV completed
 Scomber colias,obis,skipped,OBIS PA skip Scomber colias: absences=0 < OBIS_MIN_ABSENCES=25 (no PO fallback)
 Scomber colias,israel_trawl_day,fitted,GLM+MAXNET spatial CV completed; presences=30
-Scomber colias,israel_trawl_night,skipped,presences=11 < MIN_RECORDS=25
+Scomber colias,israel_trawl_night,skipped,presences=15 < MIN_RECORDS=25
 Scomber colias,combined_med,fitted,PA GLM+MAXNET; n_presences=1806 n_absences=3118
