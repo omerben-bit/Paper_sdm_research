@@ -20,7 +20,7 @@ ORIGINAL_TEN <- c(
   "Sardinella aurita", "Micromesistius poutassou", "Trachurus mediterraneus"
 )
 args <- commandArgs(trailingOnly = TRUE)
-want <- if (length(args)) args else setdiff(DATASET_SPECIES, ORIGINAL_TEN)
+want <- if (length(args)) args else DATASET_SPECIES
 
 wkt <- sprintf(
   "POLYGON((%s %s,%s %s,%s %s,%s %s,%s %s))",
@@ -82,8 +82,23 @@ fetch_one <- function(species, page = 300L, max_records = 10000L) {
     if (isTRUE(data$endOfRecords) || offset >= total || offset >= max_records) break
     Sys.sleep(0.05)
   }
-  df <- dplyr::bind_rows(rows) %>%
-    dplyr::filter(is.finite(.data$decimalLongitude), is.finite(.data$decimalLatitude))
+  df <- dplyr::bind_rows(rows)
+  if (!nrow(df)) {
+    df <- data.frame(
+      scientificName = character(),
+      focus_species = character(),
+      decimalLongitude = numeric(),
+      decimalLatitude = numeric(),
+      year = integer(),
+      depth = numeric(),
+      basisOfRecord = character(),
+      data_source = character(),
+      stringsAsFactors = FALSE
+    )
+  } else {
+    df <- df %>%
+      dplyr::filter(is.finite(.data$decimalLongitude), is.finite(.data$decimalLatitude))
+  }
   arrow::write_parquet(df, cache)
   message("Wrote ", cache, " n=", nrow(df))
   invisible(cache)

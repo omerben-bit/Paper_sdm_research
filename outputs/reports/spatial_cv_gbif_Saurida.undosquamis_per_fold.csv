@@ -1,0 +1,7 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Saurida.undosquamis_allData_RUN1_MAXNET","allData","RUN1","MAXNET","BOYCE",653,100,99.552,0.905,0.655,NA,"gbif","Saurida undosquamis","Saurida.undosquamis"
+"Saurida.undosquamis_allData_RUN1_MAXNET","allData","RUN1","MAXNET","ROC",703.5,100,99.759,0.999,0.948,NA,"gbif","Saurida undosquamis","Saurida.undosquamis"
+"Saurida.undosquamis_allData_RUN2_MAXNET","allData","RUN2","MAXNET","BOYCE",691,69.231,99.909,0.885,-0.029,NA,"gbif","Saurida undosquamis","Saurida.undosquamis"
+"Saurida.undosquamis_allData_RUN2_MAXNET","allData","RUN2","MAXNET","ROC",209.5,92.308,98.938,0.973,0.991,NA,"gbif","Saurida undosquamis","Saurida.undosquamis"
+"Saurida.undosquamis_allData_RUN4_MAXNET","allData","RUN4","MAXNET","BOYCE",584,71.429,99.814,0.848,0.177,NA,"gbif","Saurida undosquamis","Saurida.undosquamis"
+"Saurida.undosquamis_allData_RUN4_MAXNET","allData","RUN4","MAXNET","ROC",423,92.857,99.522,0.976,0.995,NA,"gbif","Saurida undosquamis","Saurida.undosquamis"

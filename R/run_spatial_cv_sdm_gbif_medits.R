@@ -40,8 +40,18 @@ log_ts <- function(...) {
   cat(msg, "\n", file = log_path, append = TRUE)
 }
 
+spatial_cv_report_done <- function(source, species) {
+  sp_name <- gsub(" ", ".", species)
+  path <- file.path(PROJECT_ROOT, "outputs/reports", paste0("spatial_cv_", source, "_", sp_name, "_per_fold.csv"))
+  file.exists(path)
+}
+
 run_one_gbif <- function(species, env) {
   sp_name <- gsub(" ", ".", species)
+  if (spatial_cv_report_done("gbif", species)) {
+    log_ts("Skip GBIF", species, "— existing per-fold report")
+    return(invisible(NULL))
+  }
   log_ts("GBIF PO SDM start:", species)
 
   pres <- load_gbif_presence_folds(species)
@@ -75,6 +85,10 @@ run_one_gbif <- function(species, env) {
 
 run_one_obis <- function(species, env) {
   sp_name <- gsub(" ", ".", species)
+  if (spatial_cv_report_done("obis", species)) {
+    log_ts("Skip OBIS", species, "— existing per-fold report")
+    return(invisible(NULL))
+  }
   log_ts("OBIS PA SDM start:", species)
 
   pa <- tryCatch(
@@ -147,6 +161,15 @@ write_israel_full_fit_summary <- function(row, reports_dir) {
 run_one_israel_trawl <- function(species, env, source) {
   sp_name <- gsub(" ", ".", species)
   reports_dir <- file.path(PROJECT_ROOT, "outputs/reports")
+  fit_summary <- file.path(reports_dir, "israel_full_sample_fit_summary.csv")
+  if (file.exists(fit_summary)) {
+    prev <- utils::read.csv(fit_summary, stringsAsFactors = FALSE)
+    hit <- prev$species == species & prev$source == source
+    if (any(hit) && prev$status[hit][1] %in% c("fitted", "skipped")) {
+      log_ts("Skip", source, species, "— existing full-sample summary row")
+      return(invisible(NULL))
+    }
+  }
   log_ts("Israel trawl full-sample SDM start:", source, species)
 
   pa <- tryCatch(
@@ -230,6 +253,10 @@ run_one_israel_trawl <- function(species, env, source) {
 
 run_one_medits <- function(species, env) {
   sp_name <- gsub(" ", ".", species)
+  if (spatial_cv_report_done("medits", species)) {
+    log_ts("Skip MEDITS", species, "— existing per-fold report")
+    return(invisible(NULL))
+  }
   log_ts("MEDITS PA SDM start:", species)
 
   pa <- build_medits_pa_table(species)
@@ -364,11 +391,6 @@ if (src == "israel_trawl") {
   israel_sources <- character(0)
 }
 if (length(israel_sources)) {
-  fit_summary <- file.path(PROJECT_ROOT, "outputs/reports/israel_full_sample_fit_summary.csv")
-  if (file.exists(fit_summary) && identical(sort(cli$species), sort(DATASET_SPECIES)) &&
-      identical(sort(israel_sources), sort(ISRAEL_TRAWL_SOURCES))) {
-    unlink(fit_summary)
-  }
   for (it_src in israel_sources) {
     for (sp in cli$species) {
       tryCatch(

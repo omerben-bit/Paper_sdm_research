@@ -1,0 +1,7 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Pagrus.caeruleostictus_allData_RUN1_MAXNET","allData","RUN1","MAXNET","BOYCE",704,90.909,99.425,0.986,0.654,NA,"gbif","Pagrus caeruleostictus","Pagrus.caeruleostictus"
+"Pagrus.caeruleostictus_allData_RUN1_MAXNET","allData","RUN1","MAXNET","ROC",753.5,90.909,99.655,0.954,0.915,NA,"gbif","Pagrus caeruleostictus","Pagrus.caeruleostictus"
+"Pagrus.caeruleostictus_allData_RUN2_MAXNET","allData","RUN2","MAXNET","BOYCE",611,82.353,99.989,0.831,0.278,NA,"gbif","Pagrus caeruleostictus","Pagrus.caeruleostictus"
+"Pagrus.caeruleostictus_allData_RUN2_MAXNET","allData","RUN2","MAXNET","ROC",8.5,100,94.03,0.993,0.922,NA,"gbif","Pagrus caeruleostictus","Pagrus.caeruleostictus"
+"Pagrus.caeruleostictus_allData_RUN4_MAXNET","allData","RUN4","MAXNET","BOYCE",433,88.462,99.802,0.929,-1,NA,"gbif","Pagrus caeruleostictus","Pagrus.caeruleostictus"
+"Pagrus.caeruleostictus_allData_RUN4_MAXNET","allData","RUN4","MAXNET","ROC",6.5,96.154,95.431,0.991,0.932,NA,"gbif","Pagrus caeruleostictus","Pagrus.caeruleostictus"

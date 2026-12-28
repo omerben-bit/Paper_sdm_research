@@ -48,10 +48,17 @@ DATASET_SPECIES_PELAGIC <- c(
   "Scomber colias"
 )
 DATASET_SPECIES <- c(DATASET_SPECIES_DEMERSAL, DATASET_SPECIES_PELAGIC)
+SPECIES_OVER_30_CSV <- file.path(PROJECT_ROOT, "outputs/reports/species_over_30.csv")
+if (file.exists(SPECIES_OVER_30_CSV)) {
+  .sp30 <- utils::read.csv(SPECIES_OVER_30_CSV, stringsAsFactors = FALSE)
+  if (nrow(.sp30) && "species" %in% names(.sp30)) {
+    DATASET_SPECIES <- unique(as.character(.sp30$species))
+  }
+}
 
-STUDY_SPECIES_HABITAT <- c(
-  stats::setNames(rep("demersal", length(DATASET_SPECIES_DEMERSAL)), DATASET_SPECIES_DEMERSAL),
-  stats::setNames(rep("pelagic", length(DATASET_SPECIES_PELAGIC)), DATASET_SPECIES_PELAGIC)
+STUDY_SPECIES_HABITAT <- stats::setNames(
+  ifelse(DATASET_SPECIES %in% DATASET_SPECIES_PELAGIC, "pelagic", "demersal"),
+  DATASET_SPECIES
 )
 GBIF_LIMIT_TO_STUDY_BBOX <- FALSE # TRUE = clip to STUDY_BBOX below
 PROC_SINGER_BIOORACLE <- "data/processed/singer_biooracle_3species.csv"

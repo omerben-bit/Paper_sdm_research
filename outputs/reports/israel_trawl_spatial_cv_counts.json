@@ -1,6 +1,194 @@
 [
   {
     "source": "israel_trawl_day",
+    "species": "Anguilla anguilla",
+    "skip_reason": "Species column not in wide matrix: Anguilla anguilla",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Anguilla anguilla",
+    "skip_reason": "Species column not in wide matrix: Anguilla anguilla",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Merluccius merluccius",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Merluccius merluccius",
+    "available": false,
+    "presences": 6,
+    "absences": 55,
+    "total": 61,
+    "skip_reason": "presences=6 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachurus trachurus",
+    "available": false,
+    "presences": 5,
+    "absences": 56,
+    "total": 61,
+    "skip_reason": "presences=5 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachurus trachurus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Epinephelus marginatus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Epinephelus marginatus",
+    "skip_reason": "Species column not in wide matrix: Epinephelus marginatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Thalassoma pavo",
+    "skip_reason": "Species column not in wide matrix: Thalassoma pavo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Thalassoma pavo",
+    "skip_reason": "Species column not in wide matrix: Thalassoma pavo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Mullus barbatus",
+    "available": false,
+    "presences": 9,
+    "absences": 52,
+    "total": 61,
+    "skip_reason": "presences=9 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Mullus barbatus",
+    "available": false,
+    "presences": 8,
+    "absences": 53,
+    "total": 61,
+    "skip_reason": "presences=8 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Phycis blennoides",
+    "skip_reason": "Species column not in wide matrix: Phycis blennoides",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Phycis blennoides",
+    "skip_reason": "Species column not in wide matrix: Phycis blennoides",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Serranus hepatus",
+    "available": false,
+    "presences": 17,
+    "absences": 44,
+    "total": 61,
+    "skip_reason": "presences=17 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Serranus hepatus",
+    "available": true,
+    "presences": 25,
+    "absences": 36,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Alosa alosa",
+    "skip_reason": "Species column not in wide matrix: Alosa alosa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Alosa alosa",
+    "skip_reason": "Species column not in wide matrix: Alosa alosa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Siganus rivulatus",
+    "available": false,
+    "presences": 11,
+    "absences": 50,
+    "total": 61,
+    "skip_reason": "presences=11 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Siganus rivulatus",
+    "available": false,
+    "presences": 15,
+    "absences": 46,
+    "total": 61,
+    "skip_reason": "presences=15 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lophius budegassa",
+    "skip_reason": "Species column not in wide matrix: Lophius budegassa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lophius budegassa",
+    "skip_reason": "Species column not in wide matrix: Lophius budegassa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Helicolenus dactylopterus",
+    "skip_reason": "Species column not in wide matrix: Helicolenus dactylopterus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Helicolenus dactylopterus",
+    "skip_reason": "Species column not in wide matrix: Helicolenus dactylopterus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphodus tinca",
+    "skip_reason": "Species column not in wide matrix: Symphodus tinca",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphodus tinca",
+    "skip_reason": "Species column not in wide matrix: Symphodus tinca",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
     "species": "Boops boops",
     "available": true,
     "presences": 44,
@@ -17,7 +205,103 @@
   },
   {
     "source": "israel_trawl_day",
-    "species": "Sparus aurata",
+    "species": "Trisopterus capelanus",
+    "skip_reason": "Species column not in wide matrix: Trisopterus capelanus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trisopterus capelanus",
+    "skip_reason": "Species column not in wide matrix: Trisopterus capelanus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Capros aper",
+    "skip_reason": "Species column not in wide matrix: Capros aper",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Capros aper",
+    "skip_reason": "Species column not in wide matrix: Capros aper",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trisopterus luscus",
+    "skip_reason": "Species column not in wide matrix: Trisopterus luscus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trisopterus luscus",
+    "skip_reason": "Species column not in wide matrix: Trisopterus luscus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lepidotrigla cavillone",
+    "available": false,
+    "presences": 6,
+    "absences": 55,
+    "total": 61,
+    "skip_reason": "presences=6 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lepidotrigla cavillone",
+    "available": false,
+    "presences": 12,
+    "absences": 49,
+    "total": 61,
+    "skip_reason": "presences=12 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Oblada melanura",
+    "skip_reason": "Species column not in wide matrix: Oblada melanura",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Oblada melanura",
+    "skip_reason": "Species column not in wide matrix: Oblada melanura",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Engraulis encrasicolus",
+    "available": false,
+    "presences": 17,
+    "absences": 44,
+    "total": 61,
+    "skip_reason": "presences=17 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Engraulis encrasicolus",
+    "available": false,
+    "presences": 14,
+    "absences": 47,
+    "total": 61,
+    "skip_reason": "presences=14 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Spicara flexuosa",
+    "skip_reason": "Species column not in wide matrix: Spicara flexuosa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Spicara flexuosa",
+    "skip_reason": "Species column not in wide matrix: Spicara flexuosa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sardina pilchardus",
     "available": false,
     "presences": 11,
     "absences": 50,
@@ -26,12 +310,185 @@
   },
   {
     "source": "israel_trawl_night",
-    "species": "Sparus aurata",
+    "species": "Sardina pilchardus",
     "available": false,
-    "presences": 17,
-    "absences": 44,
+    "presences": 4,
+    "absences": 57,
     "total": 61,
-    "skip_reason": "presences=17 < MIN_RECORDS=25"
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Cepola macrophthalma",
+    "skip_reason": "Species column not in wide matrix: Cepola macrophthalma",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Cepola macrophthalma",
+    "skip_reason": "Species column not in wide matrix: Cepola macrophthalma",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachurus mediterraneus",
+    "available": true,
+    "presences": 39,
+    "absences": 22,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachurus mediterraneus",
+    "available": true,
+    "presences": 39,
+    "absences": 22,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pagellus erythrinus",
+    "available": true,
+    "presences": 40,
+    "absences": 21,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pagellus erythrinus",
+    "available": true,
+    "presences": 57,
+    "absences": 4,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Zeus faber",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Zeus faber",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Arnoglossus laterna",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus laterna",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Arnoglossus laterna",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus laterna",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lepidorhombus boscii",
+    "skip_reason": "Species column not in wide matrix: Lepidorhombus boscii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lepidorhombus boscii",
+    "skip_reason": "Species column not in wide matrix: Lepidorhombus boscii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Argentina sphyraena",
+    "skip_reason": "Species column not in wide matrix: Argentina sphyraena",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Argentina sphyraena",
+    "skip_reason": "Species column not in wide matrix: Argentina sphyraena",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Apogon imberbis",
+    "skip_reason": "Species column not in wide matrix: Apogon imberbis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Apogon imberbis",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Spicara smaris",
+    "available": false,
+    "presences": 16,
+    "absences": 45,
+    "total": 61,
+    "skip_reason": "presences=16 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Spicara smaris",
+    "available": false,
+    "presences": 15,
+    "absences": 46,
+    "total": 61,
+    "skip_reason": "presences=15 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Macroramphosus scolopax",
+    "skip_reason": "Species column not in wide matrix: Macroramphosus scolopax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Macroramphosus scolopax",
+    "skip_reason": "Species column not in wide matrix: Macroramphosus scolopax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Hymenocephalus italicus",
+    "skip_reason": "Species column not in wide matrix: Hymenocephalus italicus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Hymenocephalus italicus",
+    "skip_reason": "Species column not in wide matrix: Hymenocephalus italicus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Siganus luridus",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Siganus luridus",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
   },
   {
     "source": "israel_trawl_day",
@@ -53,6 +510,1016 @@
   },
   {
     "source": "israel_trawl_day",
+    "species": "Citharus linguatula",
+    "skip_reason": "Species column not in wide matrix: Citharus linguatula",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Citharus linguatula",
+    "skip_reason": "Species column not in wide matrix: Citharus linguatula",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chelidonichthys cuculus",
+    "skip_reason": "Species column not in wide matrix: Chelidonichthys cuculus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chelidonichthys cuculus",
+    "skip_reason": "Species column not in wide matrix: Chelidonichthys cuculus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pterois miles",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pterois miles",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Micromesistius poutassou",
+    "skip_reason": "Species column not in wide matrix: Micromesistius poutassou",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Micromesistius poutassou",
+    "skip_reason": "Species column not in wide matrix: Micromesistius poutassou",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Conger conger",
+    "skip_reason": "Species column not in wide matrix: Conger conger",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Conger conger",
+    "skip_reason": "Species column not in wide matrix: Conger conger",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Serranus cabrilla",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Serranus cabrilla",
+    "available": false,
+    "presences": 9,
+    "absences": 52,
+    "total": 61,
+    "skip_reason": "presences=9 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Coelorinchus caelorhincus",
+    "skip_reason": "Species column not in wide matrix: Coelorinchus caelorhincus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Coelorinchus caelorhincus",
+    "skip_reason": "Species column not in wide matrix: Coelorinchus caelorhincus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sparus aurata",
+    "available": false,
+    "presences": 11,
+    "absences": 50,
+    "total": 61,
+    "skip_reason": "presences=11 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sparus aurata",
+    "available": false,
+    "presences": 17,
+    "absences": 44,
+    "total": 61,
+    "skip_reason": "presences=17 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chlorophthalmus agassizi",
+    "skip_reason": "Species column not in wide matrix: Chlorophthalmus agassizi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chlorophthalmus agassizi",
+    "skip_reason": "Species column not in wide matrix: Chlorophthalmus agassizi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lepidopus caudatus",
+    "skip_reason": "Species column not in wide matrix: Lepidopus caudatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lepidopus caudatus",
+    "skip_reason": "Species column not in wide matrix: Lepidopus caudatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphurus nigrescens",
+    "skip_reason": "Species column not in wide matrix: Symphurus nigrescens",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphurus nigrescens",
+    "skip_reason": "Species column not in wide matrix: Symphurus nigrescens",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pagellus bogaraveo",
+    "skip_reason": "Species column not in wide matrix: Pagellus bogaraveo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pagellus bogaraveo",
+    "skip_reason": "Species column not in wide matrix: Pagellus bogaraveo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gadiculus argenteus",
+    "skip_reason": "Species column not in wide matrix: Gadiculus argenteus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gadiculus argenteus",
+    "skip_reason": "Species column not in wide matrix: Gadiculus argenteus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplodus annularis",
+    "available": false,
+    "presences": 16,
+    "absences": 45,
+    "total": 61,
+    "skip_reason": "presences=16 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplodus annularis",
+    "available": false,
+    "presences": 19,
+    "absences": 42,
+    "total": 61,
+    "skip_reason": "presences=19 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Hoplostethus mediterraneus mediterraneus",
+    "skip_reason": "Species column not in wide matrix: Hoplostethus mediterraneus mediterraneus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Hoplostethus mediterraneus mediterraneus",
+    "skip_reason": "Species column not in wide matrix: Hoplostethus mediterraneus mediterraneus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachinus draco",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachinus draco",
+    "available": false,
+    "presences": 10,
+    "absences": 51,
+    "total": 61,
+    "skip_reason": "presences=10 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lampanyctus crocodilus",
+    "skip_reason": "Species column not in wide matrix: Lampanyctus crocodilus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lampanyctus crocodilus",
+    "skip_reason": "Species column not in wide matrix: Lampanyctus crocodilus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pagellus acarne",
+    "available": false,
+    "presences": 19,
+    "absences": 42,
+    "total": 61,
+    "skip_reason": "presences=19 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pagellus acarne",
+    "available": true,
+    "presences": 30,
+    "absences": 31,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Eutrigla gurnardus",
+    "skip_reason": "Species column not in wide matrix: Eutrigla gurnardus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Eutrigla gurnardus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lesueurigobius friesii",
+    "skip_reason": "Species column not in wide matrix: Lesueurigobius friesii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lesueurigobius friesii",
+    "skip_reason": "Species column not in wide matrix: Lesueurigobius friesii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trigla lyra",
+    "skip_reason": "Species column not in wide matrix: Trigla lyra",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trigla lyra",
+    "skip_reason": "Species column not in wide matrix: Trigla lyra",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Fistularia commersonii",
+    "skip_reason": "Species column not in wide matrix: Fistularia commersonii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Fistularia commersonii",
+    "skip_reason": "Species column not in wide matrix: Fistularia commersonii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Labrus merula",
+    "skip_reason": "Species column not in wide matrix: Labrus merula",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Labrus merula",
+    "skip_reason": "Species column not in wide matrix: Labrus merula",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Nezumia sclerorhynchus",
+    "skip_reason": "Species column not in wide matrix: Nezumia sclerorhynchus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Nezumia sclerorhynchus",
+    "skip_reason": "Species column not in wide matrix: Nezumia sclerorhynchus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Parupeneus forsskali",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Parupeneus forsskali",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sciaena umbra",
+    "skip_reason": "Species column not in wide matrix: Sciaena umbra",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sciaena umbra",
+    "skip_reason": "Species column not in wide matrix: Sciaena umbra",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Blennius ocellaris",
+    "skip_reason": "Species column not in wide matrix: Blennius ocellaris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Blennius ocellaris",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Callionymus maculatus",
+    "skip_reason": "Species column not in wide matrix: Callionymus maculatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Callionymus maculatus",
+    "skip_reason": "Species column not in wide matrix: Callionymus maculatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scorpaena notata",
+    "skip_reason": "Species column not in wide matrix: Scorpaena notata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scorpaena notata",
+    "skip_reason": "Species column not in wide matrix: Scorpaena notata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lophius piscatorius",
+    "skip_reason": "Species column not in wide matrix: Lophius piscatorius",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lophius piscatorius",
+    "skip_reason": "Species column not in wide matrix: Lophius piscatorius",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trigloporus lastoviza",
+    "skip_reason": "Species column not in wide matrix: Trigloporus lastoviza",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trigloporus lastoviza",
+    "skip_reason": "Species column not in wide matrix: Trigloporus lastoviza",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Parablennius gattorugine",
+    "skip_reason": "Species column not in wide matrix: Parablennius gattorugine",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Parablennius gattorugine",
+    "skip_reason": "Species column not in wide matrix: Parablennius gattorugine",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Uranoscopus scaber",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Uranoscopus scaber",
+    "available": false,
+    "presences": 4,
+    "absences": 57,
+    "total": 61,
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Deltentosteus quadrimaculatus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Deltentosteus quadrimaculatus",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphodus roissali",
+    "skip_reason": "Species column not in wide matrix: Symphodus roissali",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphodus roissali",
+    "skip_reason": "Species column not in wide matrix: Symphodus roissali",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Dicologlossa cuneata",
+    "skip_reason": "Species column not in wide matrix: Dicologlossa cuneata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Dicologlossa cuneata",
+    "skip_reason": "Species column not in wide matrix: Dicologlossa cuneata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chelidonichthys lucerna",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chelidonichthys lucerna",
+    "available": false,
+    "presences": 13,
+    "absences": 48,
+    "total": 61,
+    "skip_reason": "presences=13 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Peristedion cataphractum",
+    "skip_reason": "Species column not in wide matrix: Peristedion cataphractum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Peristedion cataphractum",
+    "skip_reason": "Species column not in wide matrix: Peristedion cataphractum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Arnoglossus thori",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus thori",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Arnoglossus thori",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus thori",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Stomias boa boa",
+    "skip_reason": "Species column not in wide matrix: Stomias boa boa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Stomias boa boa",
+    "skip_reason": "Species column not in wide matrix: Stomias boa boa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gaidropsarus biscayensis",
+    "skip_reason": "Species column not in wide matrix: Gaidropsarus biscayensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gaidropsarus biscayensis",
+    "skip_reason": "Species column not in wide matrix: Gaidropsarus biscayensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Atherina boyeri",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Atherina boyeri",
+    "available": false,
+    "presences": 6,
+    "absences": 55,
+    "total": 61,
+    "skip_reason": "presences=6 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scomber scombrus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scomber scombrus",
+    "skip_reason": "Species column not in wide matrix: Scomber scombrus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chelon labrosus",
+    "skip_reason": "Species column not in wide matrix: Chelon labrosus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chelon labrosus",
+    "skip_reason": "Species column not in wide matrix: Chelon labrosus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lepidotrigla dieuzeidei",
+    "skip_reason": "Species column not in wide matrix: Lepidotrigla dieuzeidei",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lepidotrigla dieuzeidei",
+    "skip_reason": "Species column not in wide matrix: Lepidotrigla dieuzeidei",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Hippocampus guttulatus",
+    "skip_reason": "Species column not in wide matrix: Hippocampus guttulatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Hippocampus guttulatus",
+    "skip_reason": "Species column not in wide matrix: Hippocampus guttulatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphodus ocellatus",
+    "skip_reason": "Species column not in wide matrix: Symphodus ocellatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphodus ocellatus",
+    "skip_reason": "Species column not in wide matrix: Symphodus ocellatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Nettastoma melanurum",
+    "skip_reason": "Species column not in wide matrix: Nettastoma melanurum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Nettastoma melanurum",
+    "skip_reason": "Species column not in wide matrix: Nettastoma melanurum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachurus picturatus",
+    "skip_reason": "Species column not in wide matrix: Trachurus picturatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachurus picturatus",
+    "skip_reason": "Species column not in wide matrix: Trachurus picturatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gobius niger",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gobius niger",
+    "available": false,
+    "presences": 6,
+    "absences": 55,
+    "total": 61,
+    "skip_reason": "presences=6 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Argyropelecus hemigymnus",
+    "skip_reason": "Species column not in wide matrix: Argyropelecus hemigymnus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Argyropelecus hemigymnus",
+    "skip_reason": "Species column not in wide matrix: Argyropelecus hemigymnus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lepidorhombus whiffiagonis",
+    "skip_reason": "Species column not in wide matrix: Lepidorhombus whiffiagonis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lepidorhombus whiffiagonis",
+    "skip_reason": "Species column not in wide matrix: Lepidorhombus whiffiagonis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Synchiropus phaeton",
+    "skip_reason": "Species column not in wide matrix: Synchiropus phaeton",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Synchiropus phaeton",
+    "skip_reason": "Species column not in wide matrix: Synchiropus phaeton",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Epigonus denticulatus",
+    "skip_reason": "Species column not in wide matrix: Epigonus denticulatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Epigonus denticulatus",
+    "skip_reason": "Species column not in wide matrix: Epigonus denticulatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Glossanodon leioglossus",
+    "skip_reason": "Species column not in wide matrix: Glossanodon leioglossus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Glossanodon leioglossus",
+    "skip_reason": "Species column not in wide matrix: Glossanodon leioglossus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Molva dypterygia",
+    "skip_reason": "Species column not in wide matrix: Molva dypterygia",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Molva dypterygia",
+    "skip_reason": "Species column not in wide matrix: Molva dypterygia",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Salaria pavo",
+    "skip_reason": "Species column not in wide matrix: Salaria pavo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Salaria pavo",
+    "skip_reason": "Species column not in wide matrix: Salaria pavo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Arnoglossus rueppelii",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus rueppelii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Arnoglossus rueppelii",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus rueppelii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gobius cobitis",
+    "skip_reason": "Species column not in wide matrix: Gobius cobitis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gobius cobitis",
+    "skip_reason": "Species column not in wide matrix: Gobius cobitis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sprattus sprattus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sprattus sprattus",
+    "skip_reason": "Species column not in wide matrix: Sprattus sprattus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Notacanthus bonaparte",
+    "skip_reason": "Species column not in wide matrix: Notacanthus bonaparte",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Notacanthus bonaparte",
+    "skip_reason": "Species column not in wide matrix: Notacanthus bonaparte",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphodus rostratus",
+    "skip_reason": "Species column not in wide matrix: Symphodus rostratus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphodus rostratus",
+    "skip_reason": "Species column not in wide matrix: Symphodus rostratus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scorpaena scrofa",
+    "skip_reason": "Species column not in wide matrix: Scorpaena scrofa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scorpaena scrofa",
+    "skip_reason": "Species column not in wide matrix: Scorpaena scrofa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Merlangius merlangus",
+    "skip_reason": "Species column not in wide matrix: Merlangius merlangus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Merlangius merlangus",
+    "skip_reason": "Species column not in wide matrix: Merlangius merlangus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scorpaena maderensis",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scorpaena maderensis",
+    "skip_reason": "Species column not in wide matrix: Scorpaena maderensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Labrus viridis",
+    "skip_reason": "Species column not in wide matrix: Labrus viridis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Labrus viridis",
+    "skip_reason": "Species column not in wide matrix: Labrus viridis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gobius cruentatus",
+    "skip_reason": "Species column not in wide matrix: Gobius cruentatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gobius cruentatus",
+    "skip_reason": "Species column not in wide matrix: Gobius cruentatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Argyrosomus regius",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Argyrosomus regius",
+    "available": false,
+    "presences": 3,
+    "absences": 58,
+    "total": 61,
+    "skip_reason": "presences=3 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplodus cervinus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplodus cervinus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplodus cervinus cervinus",
+    "skip_reason": "Species column not in wide matrix: Diplodus cervinus cervinus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplodus cervinus cervinus",
+    "skip_reason": "Species column not in wide matrix: Diplodus cervinus cervinus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scorpaena elongata",
+    "skip_reason": "Species column not in wide matrix: Scorpaena elongata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scorpaena elongata",
+    "skip_reason": "Species column not in wide matrix: Scorpaena elongata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Parablennius incognitus",
+    "skip_reason": "Species column not in wide matrix: Parablennius incognitus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Parablennius incognitus",
+    "skip_reason": "Species column not in wide matrix: Parablennius incognitus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chauliodus sloani",
+    "skip_reason": "Species column not in wide matrix: Chauliodus sloani",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chauliodus sloani",
+    "skip_reason": "Species column not in wide matrix: Chauliodus sloani",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Solea solea",
+    "skip_reason": "Species column not in wide matrix: Solea solea",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Solea solea",
+    "skip_reason": "Species column not in wide matrix: Solea solea",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Epinephelus costae",
+    "skip_reason": "Species column not in wide matrix: Epinephelus costae",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Epinephelus costae",
+    "skip_reason": "Species column not in wide matrix: Epinephelus costae",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ceratoscopelus maderensis",
+    "skip_reason": "Species column not in wide matrix: Ceratoscopelus maderensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ceratoscopelus maderensis",
+    "skip_reason": "Species column not in wide matrix: Ceratoscopelus maderensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
     "species": "Pagrus pagrus",
     "available": false,
     "presences": 2,
@@ -63,6 +1530,400 @@
   {
     "source": "israel_trawl_night",
     "species": "Pagrus pagrus",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scorpaena porcus",
+    "skip_reason": "Species column not in wide matrix: Scorpaena porcus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scorpaena porcus",
+    "skip_reason": "Species column not in wide matrix: Scorpaena porcus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Microchirus variegatus",
+    "skip_reason": "Species column not in wide matrix: Microchirus variegatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Microchirus variegatus",
+    "skip_reason": "Species column not in wide matrix: Microchirus variegatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Echelus myrus",
+    "skip_reason": "Species column not in wide matrix: Echelus myrus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Echelus myrus",
+    "skip_reason": "Species column not in wide matrix: Echelus myrus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scomber colias",
+    "available": true,
+    "presences": 30,
+    "absences": 31,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scomber colias",
+    "available": false,
+    "presences": 15,
+    "absences": 46,
+    "total": 61,
+    "skip_reason": "presences=15 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Maurolicus muelleri",
+    "skip_reason": "Species column not in wide matrix: Maurolicus muelleri",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Maurolicus muelleri",
+    "skip_reason": "Species column not in wide matrix: Maurolicus muelleri",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Syngnathus abaster",
+    "skip_reason": "Species column not in wide matrix: Syngnathus abaster",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Syngnathus abaster",
+    "skip_reason": "Species column not in wide matrix: Syngnathus abaster",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachyrincus scabrus",
+    "skip_reason": "Species column not in wide matrix: Trachyrincus scabrus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachyrincus scabrus",
+    "skip_reason": "Species column not in wide matrix: Trachyrincus scabrus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphurus ligulatus",
+    "skip_reason": "Species column not in wide matrix: Symphurus ligulatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphurus ligulatus",
+    "skip_reason": "Species column not in wide matrix: Symphurus ligulatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Mora moro",
+    "skip_reason": "Species column not in wide matrix: Mora moro",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Mora moro",
+    "skip_reason": "Species column not in wide matrix: Mora moro",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Salmo trutta trutta",
+    "skip_reason": "Species column not in wide matrix: Salmo trutta trutta",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Salmo trutta trutta",
+    "skip_reason": "Species column not in wide matrix: Salmo trutta trutta",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Notoscopelus elongatus",
+    "skip_reason": "Species column not in wide matrix: Notoscopelus elongatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Notoscopelus elongatus",
+    "skip_reason": "Species column not in wide matrix: Notoscopelus elongatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Myctophum punctatum",
+    "skip_reason": "Species column not in wide matrix: Myctophum punctatum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Myctophum punctatum",
+    "skip_reason": "Species column not in wide matrix: Myctophum punctatum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chelidonichthys lastoviza",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chelidonichthys lastoviza",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Nezumia aequalis",
+    "skip_reason": "Species column not in wide matrix: Nezumia aequalis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Nezumia aequalis",
+    "skip_reason": "Species column not in wide matrix: Nezumia aequalis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Belone belone",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Belone belone",
+    "skip_reason": "Species column not in wide matrix: Belone belone",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Oedalechilus labeo",
+    "skip_reason": "Species column not in wide matrix: Oedalechilus labeo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Oedalechilus labeo",
+    "skip_reason": "Species column not in wide matrix: Oedalechilus labeo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Epigonus telescopus",
+    "skip_reason": "Species column not in wide matrix: Epigonus telescopus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Epigonus telescopus",
+    "skip_reason": "Species column not in wide matrix: Epigonus telescopus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Mycteroperca rubra",
+    "skip_reason": "Species column not in wide matrix: Mycteroperca rubra",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Mycteroperca rubra",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lagocephalus sceleratus",
+    "available": false,
+    "presences": 19,
+    "absences": 42,
+    "total": 61,
+    "skip_reason": "presences=19 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lagocephalus sceleratus",
+    "available": false,
+    "presences": 12,
+    "absences": 49,
+    "total": 61,
+    "skip_reason": "presences=12 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Benthosema glaciale",
+    "skip_reason": "Species column not in wide matrix: Benthosema glaciale",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Benthosema glaciale",
+    "skip_reason": "Species column not in wide matrix: Benthosema glaciale",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Synodus saurus",
+    "available": false,
+    "presences": 14,
+    "absences": 47,
+    "total": 61,
+    "skip_reason": "presences=14 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Synodus saurus",
+    "available": false,
+    "presences": 20,
+    "absences": 41,
+    "total": 61,
+    "skip_reason": "presences=20 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sardinella aurita",
+    "available": true,
+    "presences": 45,
+    "absences": 16,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sardinella aurita",
+    "available": false,
+    "presences": 14,
+    "absences": 47,
+    "total": 61,
+    "skip_reason": "presences=14 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diaphus metopoclampus",
+    "skip_reason": "Species column not in wide matrix: Diaphus metopoclampus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diaphus metopoclampus",
+    "skip_reason": "Species column not in wide matrix: Diaphus metopoclampus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chelidonichthys obscurus",
+    "skip_reason": "Species column not in wide matrix: Chelidonichthys obscurus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chelidonichthys obscurus",
+    "skip_reason": "Species column not in wide matrix: Chelidonichthys obscurus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sargocentron rubrum",
+    "skip_reason": "Species column not in wide matrix: Sargocentron rubrum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sargocentron rubrum",
+    "available": false,
+    "presences": 3,
+    "absences": 58,
+    "total": 61,
+    "skip_reason": "presences=3 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Aphia minuta",
+    "skip_reason": "Species column not in wide matrix: Aphia minuta",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Aphia minuta",
+    "skip_reason": "Species column not in wide matrix: Aphia minuta",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gnathophis mystax",
+    "skip_reason": "Species column not in wide matrix: Gnathophis mystax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gnathophis mystax",
+    "skip_reason": "Species column not in wide matrix: Gnathophis mystax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplodus vulgaris",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplodus vulgaris",
+    "available": false,
+    "presences": 11,
+    "absences": 50,
+    "total": 61,
+    "skip_reason": "presences=11 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chelon auratus",
+    "skip_reason": "Species column not in wide matrix: Chelon auratus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chelon auratus",
     "available": false,
     "presences": 0,
     "absences": 61,
@@ -89,120 +1950,49 @@
   },
   {
     "source": "israel_trawl_day",
-    "species": "Merluccius merluccius",
-    "available": false,
-    "presences": 2,
-    "absences": 59,
-    "total": 61,
-    "skip_reason": "presences=2 < MIN_RECORDS=25"
+    "species": "Xiphias gladius",
+    "skip_reason": "Species column not in wide matrix: Xiphias gladius",
+    "available": false
   },
   {
     "source": "israel_trawl_night",
-    "species": "Merluccius merluccius",
-    "available": false,
-    "presences": 6,
-    "absences": 55,
-    "total": 61,
-    "skip_reason": "presences=6 < MIN_RECORDS=25"
+    "species": "Xiphias gladius",
+    "skip_reason": "Species column not in wide matrix: Xiphias gladius",
+    "available": false
   },
   {
     "source": "israel_trawl_day",
-    "species": "Mullus barbatus",
-    "available": false,
-    "presences": 9,
-    "absences": 52,
-    "total": 61,
-    "skip_reason": "presences=9 < MIN_RECORDS=25"
+    "species": "Carapus acus",
+    "skip_reason": "Species column not in wide matrix: Carapus acus",
+    "available": false
   },
   {
     "source": "israel_trawl_night",
-    "species": "Mullus barbatus",
-    "available": false,
-    "presences": 8,
-    "absences": 53,
-    "total": 61,
-    "skip_reason": "presences=8 < MIN_RECORDS=25"
+    "species": "Carapus acus",
+    "skip_reason": "Species column not in wide matrix: Carapus acus",
+    "available": false
   },
   {
     "source": "israel_trawl_day",
-    "species": "Pagellus erythrinus",
-    "available": true,
-    "presences": 40,
-    "absences": 21,
-    "total": 61
+    "species": "Labrus mixtus",
+    "skip_reason": "Species column not in wide matrix: Labrus mixtus",
+    "available": false
   },
   {
     "source": "israel_trawl_night",
-    "species": "Pagellus erythrinus",
-    "available": true,
-    "presences": 57,
-    "absences": 4,
-    "total": 61
+    "species": "Labrus mixtus",
+    "skip_reason": "Species column not in wide matrix: Labrus mixtus",
+    "available": false
   },
   {
     "source": "israel_trawl_day",
-    "species": "Pagellus acarne",
-    "available": false,
-    "presences": 19,
-    "absences": 42,
-    "total": 61,
-    "skip_reason": "presences=19 < MIN_RECORDS=25"
+    "species": "Spondyliosoma cantharus",
+    "skip_reason": "Species column not in wide matrix: Spondyliosoma cantharus",
+    "available": false
   },
   {
     "source": "israel_trawl_night",
-    "species": "Pagellus acarne",
-    "available": true,
-    "presences": 30,
-    "absences": 31,
-    "total": 61
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Serranus hepatus",
-    "available": false,
-    "presences": 17,
-    "absences": 44,
-    "total": 61,
-    "skip_reason": "presences=17 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Serranus hepatus",
-    "available": true,
-    "presences": 25,
-    "absences": 36,
-    "total": 61
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Spicara smaris",
-    "available": false,
-    "presences": 16,
-    "absences": 45,
-    "total": 61,
-    "skip_reason": "presences=16 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Spicara smaris",
-    "available": false,
-    "presences": 15,
-    "absences": 46,
-    "total": 61,
-    "skip_reason": "presences=15 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Zeus faber",
-    "available": false,
-    "presences": 0,
-    "absences": 61,
-    "total": 61,
-    "skip_reason": "presences=0 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Zeus faber",
+    "species": "Spondyliosoma cantharus",
     "available": false,
     "presences": 0,
     "absences": 61,
@@ -211,28 +2001,263 @@
   },
   {
     "source": "israel_trawl_day",
-    "species": "Citharus linguatula",
-    "skip_reason": "Species column not in wide matrix: Citharus linguatula",
+    "species": "Centracanthus cirrus",
+    "skip_reason": "Species column not in wide matrix: Centracanthus cirrus",
     "available": false
   },
   {
     "source": "israel_trawl_night",
-    "species": "Citharus linguatula",
-    "skip_reason": "Species column not in wide matrix: Citharus linguatula",
+    "species": "Centracanthus cirrus",
+    "skip_reason": "Species column not in wide matrix: Centracanthus cirrus",
     "available": false
   },
   {
     "source": "israel_trawl_day",
-    "species": "Diplodus annularis",
-    "available": false,
-    "presences": 16,
-    "absences": 45,
-    "total": 61,
-    "skip_reason": "presences=16 < MIN_RECORDS=25"
+    "species": "Sarda sarda",
+    "skip_reason": "Species column not in wide matrix: Sarda sarda",
+    "available": false
   },
   {
     "source": "israel_trawl_night",
-    "species": "Diplodus annularis",
+    "species": "Sarda sarda",
+    "skip_reason": "Species column not in wide matrix: Sarda sarda",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Syngnathus tenuirostris",
+    "skip_reason": "Species column not in wide matrix: Syngnathus tenuirostris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Syngnathus tenuirostris",
+    "skip_reason": "Species column not in wide matrix: Syngnathus tenuirostris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Echiichthys vipera",
+    "skip_reason": "Species column not in wide matrix: Echiichthys vipera",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Echiichthys vipera",
+    "skip_reason": "Species column not in wide matrix: Echiichthys vipera",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachinus radiatus",
+    "skip_reason": "Species column not in wide matrix: Trachinus radiatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachinus radiatus",
+    "skip_reason": "Species column not in wide matrix: Trachinus radiatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Coryphoblennius galerita",
+    "skip_reason": "Species column not in wide matrix: Coryphoblennius galerita",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Coryphoblennius galerita",
+    "skip_reason": "Species column not in wide matrix: Coryphoblennius galerita",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Alosa fallax",
+    "skip_reason": "Species column not in wide matrix: Alosa fallax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Alosa fallax",
+    "skip_reason": "Species column not in wide matrix: Alosa fallax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Cyclothone braueri",
+    "skip_reason": "Species column not in wide matrix: Cyclothone braueri",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Cyclothone braueri",
+    "skip_reason": "Species column not in wide matrix: Cyclothone braueri",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Hygophum benoiti",
+    "skip_reason": "Species column not in wide matrix: Hygophum benoiti",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Hygophum benoiti",
+    "skip_reason": "Species column not in wide matrix: Hygophum benoiti",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ophichthus rufus",
+    "skip_reason": "Species column not in wide matrix: Ophichthus rufus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ophichthus rufus",
+    "skip_reason": "Species column not in wide matrix: Ophichthus rufus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Umbrina canariensis",
+    "skip_reason": "Species column not in wide matrix: Umbrina canariensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Umbrina canariensis",
+    "skip_reason": "Species column not in wide matrix: Umbrina canariensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gobius vittatus",
+    "skip_reason": "Species column not in wide matrix: Gobius vittatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gobius vittatus",
+    "skip_reason": "Species column not in wide matrix: Gobius vittatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scophthalmus maximus",
+    "skip_reason": "Species column not in wide matrix: Scophthalmus maximus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scophthalmus maximus",
+    "skip_reason": "Species column not in wide matrix: Scophthalmus maximus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lobianchia dofleini",
+    "skip_reason": "Species column not in wide matrix: Lobianchia dofleini",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lobianchia dofleini",
+    "skip_reason": "Species column not in wide matrix: Lobianchia dofleini",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lesueurigobius suerii",
+    "skip_reason": "Species column not in wide matrix: Lesueurigobius suerii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lesueurigobius suerii",
+    "skip_reason": "Species column not in wide matrix: Lesueurigobius suerii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ctenolabrus rupestris",
+    "skip_reason": "Species column not in wide matrix: Ctenolabrus rupestris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ctenolabrus rupestris",
+    "skip_reason": "Species column not in wide matrix: Ctenolabrus rupestris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Arnoglossus imperialis",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus imperialis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Arnoglossus imperialis",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus imperialis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gadella maraldi",
+    "skip_reason": "Species column not in wide matrix: Gadella maraldi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gadella maraldi",
+    "skip_reason": "Species column not in wide matrix: Gadella maraldi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gaidropsarus mediterraneus",
+    "skip_reason": "Species column not in wide matrix: Gaidropsarus mediterraneus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gaidropsarus mediterraneus",
+    "skip_reason": "Species column not in wide matrix: Gaidropsarus mediterraneus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diaphus rafinesquii",
+    "skip_reason": "Species column not in wide matrix: Diaphus rafinesquii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diaphus rafinesquii",
+    "skip_reason": "Species column not in wide matrix: Diaphus rafinesquii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Spicara maena",
+    "available": true,
+    "presences": 39,
+    "absences": 22,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Spicara maena",
+    "available": true,
+    "presences": 29,
+    "absences": 32,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Equulites klunzingeri",
     "available": false,
     "presences": 19,
     "absences": 42,
@@ -240,110 +2265,116 @@
     "skip_reason": "presences=19 < MIN_RECORDS=25"
   },
   {
-    "source": "israel_trawl_day",
-    "species": "Phycis blennoides",
-    "skip_reason": "Species column not in wide matrix: Phycis blennoides",
-    "available": false
-  },
-  {
     "source": "israel_trawl_night",
-    "species": "Phycis blennoides",
-    "skip_reason": "Species column not in wide matrix: Phycis blennoides",
-    "available": false
+    "species": "Equulites klunzingeri",
+    "available": false,
+    "presences": 20,
+    "absences": 41,
+    "total": 61,
+    "skip_reason": "presences=20 < MIN_RECORDS=25"
   },
   {
     "source": "israel_trawl_day",
-    "species": "Engraulis encrasicolus",
+    "species": "Auxis rochei",
     "available": false,
-    "presences": 17,
-    "absences": 44,
+    "presences": 1,
+    "absences": 60,
     "total": 61,
-    "skip_reason": "presences=17 < MIN_RECORDS=25"
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
   },
   {
     "source": "israel_trawl_night",
-    "species": "Engraulis encrasicolus",
-    "available": false,
-    "presences": 14,
-    "absences": 47,
-    "total": 61,
-    "skip_reason": "presences=14 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Sardina pilchardus",
-    "available": false,
-    "presences": 11,
-    "absences": 50,
-    "total": 61,
-    "skip_reason": "presences=11 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Sardina pilchardus",
-    "available": false,
-    "presences": 4,
-    "absences": 57,
-    "total": 61,
-    "skip_reason": "presences=4 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Sardinella aurita",
-    "available": true,
-    "presences": 45,
-    "absences": 16,
-    "total": 61
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Sardinella aurita",
-    "available": false,
-    "presences": 14,
-    "absences": 47,
-    "total": 61,
-    "skip_reason": "presences=14 < MIN_RECORDS=25"
-  },
-  {
-    "source": "israel_trawl_day",
-    "species": "Micromesistius poutassou",
-    "skip_reason": "Species column not in wide matrix: Micromesistius poutassou",
-    "available": false
-  },
-  {
-    "source": "israel_trawl_night",
-    "species": "Micromesistius poutassou",
-    "skip_reason": "Species column not in wide matrix: Micromesistius poutassou",
+    "species": "Auxis rochei",
+    "skip_reason": "Species column not in wide matrix: Auxis rochei",
     "available": false
   },
   {
     "source": "israel_trawl_day",
-    "species": "Trachurus mediterraneus",
-    "available": true,
-    "presences": 39,
-    "absences": 22,
-    "total": 61
+    "species": "Bothus podas",
+    "skip_reason": "Species column not in wide matrix: Bothus podas",
+    "available": false
   },
   {
     "source": "israel_trawl_night",
-    "species": "Trachurus mediterraneus",
-    "available": true,
-    "presences": 39,
-    "absences": 22,
-    "total": 61
+    "species": "Bothus podas",
+    "skip_reason": "Species column not in wide matrix: Bothus podas",
+    "available": false
   },
   {
     "source": "israel_trawl_day",
-    "species": "Trachurus trachurus",
-    "available": false,
-    "presences": 5,
-    "absences": 56,
-    "total": 61,
-    "skip_reason": "presences=5 < MIN_RECORDS=25"
+    "species": "Dentex macrophthalmus",
+    "skip_reason": "Species column not in wide matrix: Dentex macrophthalmus",
+    "available": false
   },
   {
     "source": "israel_trawl_night",
-    "species": "Trachurus trachurus",
+    "species": "Dentex macrophthalmus",
+    "skip_reason": "Species column not in wide matrix: Dentex macrophthalmus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symbolophorus veranyi",
+    "skip_reason": "Species column not in wide matrix: Symbolophorus veranyi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symbolophorus veranyi",
+    "skip_reason": "Species column not in wide matrix: Symbolophorus veranyi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphodus doderleini",
+    "skip_reason": "Species column not in wide matrix: Symphodus doderleini",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphodus doderleini",
+    "skip_reason": "Species column not in wide matrix: Symphodus doderleini",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Centrolophus niger",
+    "skip_reason": "Species column not in wide matrix: Centrolophus niger",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Centrolophus niger",
+    "skip_reason": "Species column not in wide matrix: Centrolophus niger",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Caranx crysos",
+    "available": false,
+    "presences": 24,
+    "absences": 37,
+    "total": 61,
+    "skip_reason": "presences=24 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Caranx crysos",
+    "available": false,
+    "presences": 7,
+    "absences": 54,
+    "total": 61,
+    "skip_reason": "presences=7 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Dentex maroccanus",
+    "skip_reason": "Species column not in wide matrix: Dentex maroccanus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Dentex maroccanus",
     "available": false,
     "presences": 1,
     "absences": 60,
@@ -352,7 +2383,2352 @@
   },
   {
     "source": "israel_trawl_day",
-    "species": "Scomber colias",
+    "species": "Pomadasys incisus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pomadasys incisus",
+    "available": false,
+    "presences": 4,
+    "absences": 57,
+    "total": 61,
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Synapturichthys kleinii",
+    "skip_reason": "Species column not in wide matrix: Synapturichthys kleinii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Synapturichthys kleinii",
+    "skip_reason": "Species column not in wide matrix: Synapturichthys kleinii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Saurida undosquamis",
+    "skip_reason": "Species column not in wide matrix: Saurida undosquamis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Saurida undosquamis",
+    "skip_reason": "Species column not in wide matrix: Saurida undosquamis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Syngnathus acus",
+    "skip_reason": "Species column not in wide matrix: Syngnathus acus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Syngnathus acus",
+    "skip_reason": "Species column not in wide matrix: Syngnathus acus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gobius fallax",
+    "skip_reason": "Species column not in wide matrix: Gobius fallax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gobius fallax",
+    "skip_reason": "Species column not in wide matrix: Gobius fallax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Buglossidium luteum",
+    "skip_reason": "Species column not in wide matrix: Buglossidium luteum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Buglossidium luteum",
+    "skip_reason": "Species column not in wide matrix: Buglossidium luteum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Monochirus hispidus",
+    "skip_reason": "Species column not in wide matrix: Monochirus hispidus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Monochirus hispidus",
+    "skip_reason": "Species column not in wide matrix: Monochirus hispidus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Hygophum hygomii",
+    "skip_reason": "Species column not in wide matrix: Hygophum hygomii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Hygophum hygomii",
+    "skip_reason": "Species column not in wide matrix: Hygophum hygomii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Nemichthys scolopaceus",
+    "skip_reason": "Species column not in wide matrix: Nemichthys scolopaceus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Nemichthys scolopaceus",
+    "skip_reason": "Species column not in wide matrix: Nemichthys scolopaceus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Epigonus constanciae",
+    "skip_reason": "Species column not in wide matrix: Epigonus constanciae",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Epigonus constanciae",
+    "skip_reason": "Species column not in wide matrix: Epigonus constanciae",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Jaydia smithi",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Jaydia smithi",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Arctozenus risso",
+    "skip_reason": "Species column not in wide matrix: Arctozenus risso",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Arctozenus risso",
+    "skip_reason": "Species column not in wide matrix: Arctozenus risso",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Solea senegalensis",
+    "skip_reason": "Species column not in wide matrix: Solea senegalensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Solea senegalensis",
+    "skip_reason": "Species column not in wide matrix: Solea senegalensis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Euthynnus alletteratus",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Euthynnus alletteratus",
+    "skip_reason": "Species column not in wide matrix: Euthynnus alletteratus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lepadogaster lepadogaster",
+    "skip_reason": "Species column not in wide matrix: Lepadogaster lepadogaster",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lepadogaster lepadogaster",
+    "skip_reason": "Species column not in wide matrix: Lepadogaster lepadogaster",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Cyclothone pygmaea",
+    "skip_reason": "Species column not in wide matrix: Cyclothone pygmaea",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Cyclothone pygmaea",
+    "skip_reason": "Species column not in wide matrix: Cyclothone pygmaea",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diaphus holti",
+    "skip_reason": "Species column not in wide matrix: Diaphus holti",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diaphus holti",
+    "skip_reason": "Species column not in wide matrix: Diaphus holti",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scophthalmus rhombus",
+    "skip_reason": "Species column not in wide matrix: Scophthalmus rhombus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scophthalmus rhombus",
+    "skip_reason": "Species column not in wide matrix: Scophthalmus rhombus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Anthias anthias",
+    "skip_reason": "Species column not in wide matrix: Anthias anthias",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Anthias anthias",
+    "skip_reason": "Species column not in wide matrix: Anthias anthias",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Etrumeus golanii",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Etrumeus golanii",
+    "skip_reason": "Species column not in wide matrix: Etrumeus golanii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Molva macrophthalma",
+    "skip_reason": "Species column not in wide matrix: Molva macrophthalma",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Molva macrophthalma",
+    "skip_reason": "Species column not in wide matrix: Molva macrophthalma",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sphyraena chrysotaenia",
+    "available": false,
+    "presences": 12,
+    "absences": 49,
+    "total": 61,
+    "skip_reason": "presences=12 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sphyraena chrysotaenia",
+    "available": false,
+    "presences": 14,
+    "absences": 47,
+    "total": 61,
+    "skip_reason": "presences=14 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sphyraena sphyraena",
+    "available": false,
+    "presences": 15,
+    "absences": 46,
+    "total": 61,
+    "skip_reason": "presences=15 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sphyraena sphyraena",
+    "available": false,
+    "presences": 9,
+    "absences": 52,
+    "total": 61,
+    "skip_reason": "presences=9 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lichia amia",
+    "skip_reason": "Species column not in wide matrix: Lichia amia",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lichia amia",
+    "skip_reason": "Species column not in wide matrix: Lichia amia",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ophidion barbatum",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ophidion barbatum",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Callionymus risso",
+    "skip_reason": "Species column not in wide matrix: Callionymus risso",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Callionymus risso",
+    "skip_reason": "Species column not in wide matrix: Callionymus risso",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Liza saliens",
+    "skip_reason": "Species column not in wide matrix: Liza saliens",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Liza saliens",
+    "skip_reason": "Species column not in wide matrix: Liza saliens",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scorpaena loppei",
+    "skip_reason": "Species column not in wide matrix: Scorpaena loppei",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scorpaena loppei",
+    "skip_reason": "Species column not in wide matrix: Scorpaena loppei",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Coris julis",
+    "skip_reason": "Species column not in wide matrix: Coris julis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Coris julis",
+    "skip_reason": "Species column not in wide matrix: Coris julis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Microchirus ocellatus",
+    "skip_reason": "Species column not in wide matrix: Microchirus ocellatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Microchirus ocellatus",
+    "skip_reason": "Species column not in wide matrix: Microchirus ocellatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Apogonichthyoides pharaonis",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Apogonichthyoides pharaonis",
+    "available": false,
+    "presences": 12,
+    "absences": 49,
+    "total": 61,
+    "skip_reason": "presences=12 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Bathysolea profundicola",
+    "skip_reason": "Species column not in wide matrix: Bathysolea profundicola",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Bathysolea profundicola",
+    "skip_reason": "Species column not in wide matrix: Bathysolea profundicola",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gonostoma denudatum",
+    "skip_reason": "Species column not in wide matrix: Gonostoma denudatum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gonostoma denudatum",
+    "skip_reason": "Species column not in wide matrix: Gonostoma denudatum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lepidion lepidion",
+    "skip_reason": "Species column not in wide matrix: Lepidion lepidion",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lepidion lepidion",
+    "skip_reason": "Species column not in wide matrix: Lepidion lepidion",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Callionymus pusillus",
+    "skip_reason": "Species column not in wide matrix: Callionymus pusillus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Callionymus pusillus",
+    "skip_reason": "Species column not in wide matrix: Callionymus pusillus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Atherinomorus forskalii",
+    "skip_reason": "Species column not in wide matrix: Atherinomorus forskalii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Atherinomorus forskalii",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scomberomorus commerson",
+    "available": false,
+    "presences": 19,
+    "absences": 42,
+    "total": 61,
+    "skip_reason": "presences=19 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scomberomorus commerson",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Crystallogobius linearis",
+    "skip_reason": "Species column not in wide matrix: Crystallogobius linearis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Crystallogobius linearis",
+    "skip_reason": "Species column not in wide matrix: Crystallogobius linearis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Alepocephalus rostratus",
+    "skip_reason": "Species column not in wide matrix: Alepocephalus rostratus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Alepocephalus rostratus",
+    "skip_reason": "Species column not in wide matrix: Alepocephalus rostratus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pagrus caeruleostictus",
+    "available": true,
+    "presences": 25,
+    "absences": 36,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pagrus caeruleostictus",
+    "available": false,
+    "presences": 15,
+    "absences": 46,
+    "total": 61,
+    "skip_reason": "presences=15 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphodus cinereus",
+    "skip_reason": "Species column not in wide matrix: Symphodus cinereus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphodus cinereus",
+    "skip_reason": "Species column not in wide matrix: Symphodus cinereus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ophisurus serpens",
+    "skip_reason": "Species column not in wide matrix: Ophisurus serpens",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ophisurus serpens",
+    "skip_reason": "Species column not in wide matrix: Ophisurus serpens",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Aulopus filamentosus",
+    "skip_reason": "Species column not in wide matrix: Aulopus filamentosus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Aulopus filamentosus",
+    "skip_reason": "Species column not in wide matrix: Aulopus filamentosus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Phycis phycis",
+    "skip_reason": "Species column not in wide matrix: Phycis phycis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Phycis phycis",
+    "skip_reason": "Species column not in wide matrix: Phycis phycis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gymnammodytes cicerelus",
+    "skip_reason": "Species column not in wide matrix: Gymnammodytes cicerelus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gymnammodytes cicerelus",
+    "skip_reason": "Species column not in wide matrix: Gymnammodytes cicerelus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Callanthias ruber",
+    "skip_reason": "Species column not in wide matrix: Callanthias ruber",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Callanthias ruber",
+    "skip_reason": "Species column not in wide matrix: Callanthias ruber",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Naucrates ductor",
+    "skip_reason": "Species column not in wide matrix: Naucrates ductor",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Naucrates ductor",
+    "skip_reason": "Species column not in wide matrix: Naucrates ductor",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lesueurigobius sanzi",
+    "skip_reason": "Species column not in wide matrix: Lesueurigobius sanzi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lesueurigobius sanzi",
+    "skip_reason": "Species column not in wide matrix: Lesueurigobius sanzi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Dactylopterus volitans",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Dactylopterus volitans",
+    "available": false,
+    "presences": 7,
+    "absences": 54,
+    "total": 61,
+    "skip_reason": "presences=7 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Liza aurata",
+    "skip_reason": "Species column not in wide matrix: Liza aurata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Liza aurata",
+    "skip_reason": "Species column not in wide matrix: Liza aurata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Dalophis imberbis",
+    "skip_reason": "Species column not in wide matrix: Dalophis imberbis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Dalophis imberbis",
+    "skip_reason": "Species column not in wide matrix: Dalophis imberbis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Benthocometes robustus",
+    "skip_reason": "Species column not in wide matrix: Benthocometes robustus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Benthocometes robustus",
+    "skip_reason": "Species column not in wide matrix: Benthocometes robustus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Facciolella oxyrhyncha",
+    "skip_reason": "Species column not in wide matrix: Facciolella oxyrhyncha",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Facciolella oxyrhyncha",
+    "skip_reason": "Species column not in wide matrix: Facciolella oxyrhyncha",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gouania willdenowi",
+    "skip_reason": "Species column not in wide matrix: Gouania willdenowi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gouania willdenowi",
+    "skip_reason": "Species column not in wide matrix: Gouania willdenowi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Microlipophrys adriaticus",
+    "skip_reason": "Species column not in wide matrix: Microlipophrys adriaticus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Microlipophrys adriaticus",
+    "skip_reason": "Species column not in wide matrix: Microlipophrys adriaticus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lithognathus mormyrus",
+    "available": true,
+    "presences": 32,
+    "absences": 29,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lithognathus mormyrus",
+    "available": true,
+    "presences": 44,
+    "absences": 17,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Vinciguerria attenuata",
+    "skip_reason": "Species column not in wide matrix: Vinciguerria attenuata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Vinciguerria attenuata",
+    "skip_reason": "Species column not in wide matrix: Vinciguerria attenuata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Microichthys coccoi",
+    "skip_reason": "Species column not in wide matrix: Microichthys coccoi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Microichthys coccoi",
+    "skip_reason": "Species column not in wide matrix: Microichthys coccoi",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ostorhinchus fasciatus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ostorhinchus fasciatus",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gaidropsarus vulgaris",
+    "skip_reason": "Species column not in wide matrix: Gaidropsarus vulgaris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gaidropsarus vulgaris",
+    "skip_reason": "Species column not in wide matrix: Gaidropsarus vulgaris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Electrona risso",
+    "skip_reason": "Species column not in wide matrix: Electrona risso",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Electrona risso",
+    "skip_reason": "Species column not in wide matrix: Electrona risso",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pagrus auriga",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pagrus auriga",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Deltentosteus collonianus",
+    "skip_reason": "Species column not in wide matrix: Deltentosteus collonianus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Deltentosteus collonianus",
+    "skip_reason": "Species column not in wide matrix: Deltentosteus collonianus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachyscorpia cristulata echinata",
+    "skip_reason": "Species column not in wide matrix: Trachyscorpia cristulata echinata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachyscorpia cristulata echinata",
+    "skip_reason": "Species column not in wide matrix: Trachyscorpia cristulata echinata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sillago suezensis",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sillago suezensis",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Brama brama",
+    "skip_reason": "Species column not in wide matrix: Brama brama",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Brama brama",
+    "skip_reason": "Species column not in wide matrix: Brama brama",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Acantholabrus palloni",
+    "skip_reason": "Species column not in wide matrix: Acantholabrus palloni",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Acantholabrus palloni",
+    "skip_reason": "Species column not in wide matrix: Acantholabrus palloni",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Alepes djedaba",
+    "available": false,
+    "presences": 15,
+    "absences": 46,
+    "total": 61,
+    "skip_reason": "presences=15 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Alepes djedaba",
+    "available": false,
+    "presences": 4,
+    "absences": 57,
+    "total": 61,
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Dentex dentex",
+    "skip_reason": "Species column not in wide matrix: Dentex dentex",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Dentex dentex",
+    "skip_reason": "Species column not in wide matrix: Dentex dentex",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lampanyctus pusillus",
+    "skip_reason": "Species column not in wide matrix: Lampanyctus pusillus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lampanyctus pusillus",
+    "skip_reason": "Species column not in wide matrix: Lampanyctus pusillus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Epinephelus aeneus",
+    "available": false,
+    "presences": 10,
+    "absences": 51,
+    "total": 61,
+    "skip_reason": "presences=10 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Epinephelus aeneus",
+    "available": false,
+    "presences": 11,
+    "absences": 50,
+    "total": 61,
+    "skip_reason": "presences=11 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sphoeroides pachygaster",
+    "skip_reason": "Species column not in wide matrix: Sphoeroides pachygaster",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sphoeroides pachygaster",
+    "skip_reason": "Species column not in wide matrix: Sphoeroides pachygaster",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Cheilodipterus novemstriatus",
+    "skip_reason": "Species column not in wide matrix: Cheilodipterus novemstriatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Cheilodipterus novemstriatus",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pomadasys stridens",
+    "available": false,
+    "presences": 5,
+    "absences": 56,
+    "total": 61,
+    "skip_reason": "presences=5 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pomadasys stridens",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Stromateus fiatola",
+    "skip_reason": "Species column not in wide matrix: Stromateus fiatola",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Stromateus fiatola",
+    "skip_reason": "Species column not in wide matrix: Stromateus fiatola",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Symphodus mediterraneus",
+    "skip_reason": "Species column not in wide matrix: Symphodus mediterraneus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Symphodus mediterraneus",
+    "skip_reason": "Species column not in wide matrix: Symphodus mediterraneus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplodus sargus sargus",
+    "skip_reason": "Species column not in wide matrix: Diplodus sargus sargus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplodus sargus sargus",
+    "skip_reason": "Species column not in wide matrix: Diplodus sargus sargus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Hippocampus hippocampus",
+    "skip_reason": "Species column not in wide matrix: Hippocampus hippocampus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Hippocampus hippocampus",
+    "skip_reason": "Species column not in wide matrix: Hippocampus hippocampus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pomatoschistus marmoratus",
+    "skip_reason": "Species column not in wide matrix: Pomatoschistus marmoratus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pomatoschistus marmoratus",
+    "skip_reason": "Species column not in wide matrix: Pomatoschistus marmoratus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sudis hyalina",
+    "skip_reason": "Species column not in wide matrix: Sudis hyalina",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sudis hyalina",
+    "skip_reason": "Species column not in wide matrix: Sudis hyalina",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ariosoma balearicum",
+    "skip_reason": "Species column not in wide matrix: Ariosoma balearicum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ariosoma balearicum",
+    "skip_reason": "Species column not in wide matrix: Ariosoma balearicum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachinus araneus",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachinus araneus",
+    "available": false,
+    "presences": 5,
+    "absences": 56,
+    "total": 61,
+    "skip_reason": "presences=5 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gonichthys cocco",
+    "skip_reason": "Species column not in wide matrix: Gonichthys cocco",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gonichthys cocco",
+    "skip_reason": "Species column not in wide matrix: Gonichthys cocco",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Apterichtus caecus",
+    "skip_reason": "Species column not in wide matrix: Apterichtus caecus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Apterichtus caecus",
+    "skip_reason": "Species column not in wide matrix: Apterichtus caecus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Syngnathus phlegon",
+    "skip_reason": "Species column not in wide matrix: Syngnathus phlegon",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Syngnathus phlegon",
+    "skip_reason": "Species column not in wide matrix: Syngnathus phlegon",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Bathypterois dubius",
+    "skip_reason": "Species column not in wide matrix: Bathypterois dubius",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Bathypterois dubius",
+    "skip_reason": "Species column not in wide matrix: Bathypterois dubius",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pomatoschistus minutus",
+    "skip_reason": "Species column not in wide matrix: Pomatoschistus minutus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pomatoschistus minutus",
+    "skip_reason": "Species column not in wide matrix: Pomatoschistus minutus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Dicentrarchus labrax",
+    "skip_reason": "Species column not in wide matrix: Dicentrarchus labrax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Dicentrarchus labrax",
+    "skip_reason": "Species column not in wide matrix: Dicentrarchus labrax",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Echiodon dentatus",
+    "skip_reason": "Species column not in wide matrix: Echiodon dentatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Echiodon dentatus",
+    "skip_reason": "Species column not in wide matrix: Echiodon dentatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sardinella maderensis",
+    "available": false,
+    "presences": 6,
+    "absences": 55,
+    "total": 61,
+    "skip_reason": "presences=6 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sardinella maderensis",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Liza ramada",
+    "skip_reason": "Species column not in wide matrix: Liza ramada",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Liza ramada",
+    "skip_reason": "Species column not in wide matrix: Liza ramada",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Echeneis naucrates",
+    "available": false,
+    "presences": 20,
+    "absences": 41,
+    "total": 61,
+    "skip_reason": "presences=20 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Echeneis naucrates",
+    "available": false,
+    "presences": 5,
+    "absences": 56,
+    "total": 61,
+    "skip_reason": "presences=5 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Nerophis maculatus",
+    "skip_reason": "Species column not in wide matrix: Nerophis maculatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Nerophis maculatus",
+    "skip_reason": "Species column not in wide matrix: Nerophis maculatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lobianchia gemellarii",
+    "skip_reason": "Species column not in wide matrix: Lobianchia gemellarii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lobianchia gemellarii",
+    "skip_reason": "Species column not in wide matrix: Lobianchia gemellarii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Microchirus boscanion",
+    "skip_reason": "Species column not in wide matrix: Microchirus boscanion",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Microchirus boscanion",
+    "skip_reason": "Species column not in wide matrix: Microchirus boscanion",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ophidion rochei",
+    "skip_reason": "Species column not in wide matrix: Ophidion rochei",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ophidion rochei",
+    "skip_reason": "Species column not in wide matrix: Ophidion rochei",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Xyrichtys novacula",
+    "skip_reason": "Species column not in wide matrix: Xyrichtys novacula",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Xyrichtys novacula",
+    "skip_reason": "Species column not in wide matrix: Xyrichtys novacula",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Evermannella balbo",
+    "skip_reason": "Species column not in wide matrix: Evermannella balbo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Evermannella balbo",
+    "skip_reason": "Species column not in wide matrix: Evermannella balbo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Zeugopterus regius",
+    "skip_reason": "Species column not in wide matrix: Zeugopterus regius",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Zeugopterus regius",
+    "skip_reason": "Species column not in wide matrix: Zeugopterus regius",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Molva molva",
+    "skip_reason": "Species column not in wide matrix: Molva molva",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Molva molva",
+    "skip_reason": "Species column not in wide matrix: Molva molva",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Dussumieria elopsoides",
+    "available": false,
+    "presences": 9,
+    "absences": 52,
+    "total": 61,
+    "skip_reason": "presences=9 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Dussumieria elopsoides",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trachipterus trachypterus",
+    "skip_reason": "Species column not in wide matrix: Trachipterus trachypterus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trachipterus trachypterus",
+    "skip_reason": "Species column not in wide matrix: Trachipterus trachypterus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Syngnathus taenionotus",
+    "skip_reason": "Species column not in wide matrix: Syngnathus taenionotus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Syngnathus taenionotus",
+    "skip_reason": "Species column not in wide matrix: Syngnathus taenionotus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sillago sihama",
+    "available": false,
+    "presences": 13,
+    "absences": 48,
+    "total": 61,
+    "skip_reason": "presences=13 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sillago sihama",
+    "available": false,
+    "presences": 24,
+    "absences": 37,
+    "total": 61,
+    "skip_reason": "presences=24 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Balistes capriscus",
+    "available": true,
+    "presences": 29,
+    "absences": 32,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Balistes capriscus",
+    "available": false,
+    "presences": 22,
+    "absences": 39,
+    "total": 61,
+    "skip_reason": "presences=22 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Bellottia apoda",
+    "skip_reason": "Species column not in wide matrix: Bellottia apoda",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Bellottia apoda",
+    "skip_reason": "Species column not in wide matrix: Bellottia apoda",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Muraena helena",
+    "skip_reason": "Species column not in wide matrix: Muraena helena",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Muraena helena",
+    "skip_reason": "Species column not in wide matrix: Muraena helena",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Cubiceps gracilis",
+    "skip_reason": "Species column not in wide matrix: Cubiceps gracilis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Cubiceps gracilis",
+    "skip_reason": "Species column not in wide matrix: Cubiceps gracilis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Herklotsichthys punctatus",
+    "available": false,
+    "presences": 4,
+    "absences": 57,
+    "total": 61,
+    "skip_reason": "presences=4 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Herklotsichthys punctatus",
+    "available": false,
+    "presences": 3,
+    "absences": 58,
+    "total": 61,
+    "skip_reason": "presences=3 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lestidiops jayakari jayakari",
+    "skip_reason": "Species column not in wide matrix: Lestidiops jayakari jayakari",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lestidiops jayakari jayakari",
+    "skip_reason": "Species column not in wide matrix: Lestidiops jayakari jayakari",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pomatomus saltatrix",
+    "skip_reason": "Species column not in wide matrix: Pomatomus saltatrix",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pomatomus saltatrix",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Dentex gibbosus",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Dentex gibbosus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Terapon puta",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Terapon puta",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Callionymus lyra",
+    "skip_reason": "Species column not in wide matrix: Callionymus lyra",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Callionymus lyra",
+    "skip_reason": "Species column not in wide matrix: Callionymus lyra",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Champsodon nudivittis",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Champsodon nudivittis",
+    "skip_reason": "Species column not in wide matrix: Champsodon nudivittis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Trichiurus lepturus",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Trichiurus lepturus",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Cataetyx alleni",
+    "skip_reason": "Species column not in wide matrix: Cataetyx alleni",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Cataetyx alleni",
+    "skip_reason": "Species column not in wide matrix: Cataetyx alleni",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gobius geniporus",
+    "skip_reason": "Species column not in wide matrix: Gobius geniporus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gobius geniporus",
+    "skip_reason": "Species column not in wide matrix: Gobius geniporus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Parablennius tentacularis",
+    "skip_reason": "Species column not in wide matrix: Parablennius tentacularis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Parablennius tentacularis",
+    "skip_reason": "Species column not in wide matrix: Parablennius tentacularis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Polyacanthonotus rissoanus",
+    "skip_reason": "Species column not in wide matrix: Polyacanthonotus rissoanus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Polyacanthonotus rissoanus",
+    "skip_reason": "Species column not in wide matrix: Polyacanthonotus rissoanus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sardinella gibbosa",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sardinella gibbosa",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Torquigener flavimaculosus",
+    "available": false,
+    "presences": 9,
+    "absences": 52,
+    "total": 61,
+    "skip_reason": "presences=9 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Torquigener flavimaculosus",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplodus puntazzo",
+    "skip_reason": "Species column not in wide matrix: Diplodus puntazzo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplodus puntazzo",
+    "skip_reason": "Species column not in wide matrix: Diplodus puntazzo",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Ichthyococcus ovatus",
+    "skip_reason": "Species column not in wide matrix: Ichthyococcus ovatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Ichthyococcus ovatus",
+    "skip_reason": "Species column not in wide matrix: Ichthyococcus ovatus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Notoscopelus bolini",
+    "skip_reason": "Species column not in wide matrix: Notoscopelus bolini",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Notoscopelus bolini",
+    "skip_reason": "Species column not in wide matrix: Notoscopelus bolini",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Platichthys flesus",
+    "skip_reason": "Species column not in wide matrix: Platichthys flesus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Platichthys flesus",
+    "skip_reason": "Species column not in wide matrix: Platichthys flesus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sparisoma cretense",
+    "skip_reason": "Species column not in wide matrix: Sparisoma cretense",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sparisoma cretense",
+    "skip_reason": "Species column not in wide matrix: Sparisoma cretense",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Serranus scriba",
+    "skip_reason": "Species column not in wide matrix: Serranus scriba",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Serranus scriba",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Syngnathus typhle",
+    "skip_reason": "Species column not in wide matrix: Syngnathus typhle",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Syngnathus typhle",
+    "skip_reason": "Species column not in wide matrix: Syngnathus typhle",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Arnoglossus kessleri",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus kessleri",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Arnoglossus kessleri",
+    "skip_reason": "Species column not in wide matrix: Arnoglossus kessleri",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Eutelichthys leptochirus",
+    "skip_reason": "Species column not in wide matrix: Eutelichthys leptochirus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Eutelichthys leptochirus",
+    "skip_reason": "Species column not in wide matrix: Eutelichthys leptochirus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lestidiops sphyrenoides",
+    "skip_reason": "Species column not in wide matrix: Lestidiops sphyrenoides",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lestidiops sphyrenoides",
+    "skip_reason": "Species column not in wide matrix: Lestidiops sphyrenoides",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Oxyurichthys petersii",
+    "skip_reason": "Species column not in wide matrix: Oxyurichthys petersii",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Oxyurichthys petersii",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Bathophilus nigerrimus",
+    "skip_reason": "Species column not in wide matrix: Bathophilus nigerrimus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Bathophilus nigerrimus",
+    "skip_reason": "Species column not in wide matrix: Bathophilus nigerrimus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lappanella fasciata",
+    "skip_reason": "Species column not in wide matrix: Lappanella fasciata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lappanella fasciata",
+    "skip_reason": "Species column not in wide matrix: Lappanella fasciata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Melanostigma atlanticum",
+    "skip_reason": "Species column not in wide matrix: Melanostigma atlanticum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Melanostigma atlanticum",
+    "skip_reason": "Species column not in wide matrix: Melanostigma atlanticum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Parapristipoma octolineatum",
+    "skip_reason": "Species column not in wide matrix: Parapristipoma octolineatum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Parapristipoma octolineatum",
+    "skip_reason": "Species column not in wide matrix: Parapristipoma octolineatum",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Nemipterus randalli",
+    "available": true,
+    "presences": 40,
+    "absences": 21,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Nemipterus randalli",
+    "available": true,
+    "presences": 52,
+    "absences": 9,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Physiculus dalwigki",
+    "skip_reason": "Species column not in wide matrix: Physiculus dalwigki",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Physiculus dalwigki",
+    "skip_reason": "Species column not in wide matrix: Physiculus dalwigki",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Saurida lessepsianus",
+    "available": true,
+    "presences": 52,
+    "absences": 9,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Saurida lessepsianus",
+    "available": true,
+    "presences": 51,
+    "absences": 10,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Seriola dumerili",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Seriola dumerili",
+    "available": false,
+    "presences": 3,
+    "absences": 58,
+    "total": 61,
+    "skip_reason": "presences=3 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pegusa lascaris",
+    "skip_reason": "Species column not in wide matrix: Pegusa lascaris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pegusa lascaris",
+    "skip_reason": "Species column not in wide matrix: Pegusa lascaris",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chlopsis bicolor",
+    "skip_reason": "Species column not in wide matrix: Chlopsis bicolor",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chlopsis bicolor",
+    "skip_reason": "Species column not in wide matrix: Chlopsis bicolor",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Polyprion americanus",
+    "skip_reason": "Species column not in wide matrix: Polyprion americanus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Polyprion americanus",
+    "skip_reason": "Species column not in wide matrix: Polyprion americanus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Mugil cephalus",
+    "skip_reason": "Species column not in wide matrix: Mugil cephalus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Mugil cephalus",
+    "skip_reason": "Species column not in wide matrix: Mugil cephalus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Serranus atricauda",
+    "skip_reason": "Species column not in wide matrix: Serranus atricauda",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Serranus atricauda",
+    "skip_reason": "Species column not in wide matrix: Serranus atricauda",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Decapterus russelli",
+    "available": true,
+    "presences": 46,
+    "absences": 15,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Decapterus russelli",
+    "available": true,
+    "presences": 44,
+    "absences": 17,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Odondebuenia balearica",
+    "skip_reason": "Species column not in wide matrix: Odondebuenia balearica",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Odondebuenia balearica",
+    "skip_reason": "Species column not in wide matrix: Odondebuenia balearica",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Grammonus ater",
+    "skip_reason": "Species column not in wide matrix: Grammonus ater",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Grammonus ater",
+    "skip_reason": "Species column not in wide matrix: Grammonus ater",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Callionymus filamentosus",
+    "available": false,
+    "presences": 21,
+    "absences": 40,
+    "total": 61,
+    "skip_reason": "presences=21 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Callionymus filamentosus",
+    "available": true,
+    "presences": 44,
+    "absences": 17,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Caranx rhonchus",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Caranx rhonchus",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lagocephalus suezensis",
+    "available": true,
+    "presences": 42,
+    "absences": 19,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lagocephalus suezensis",
+    "available": true,
+    "presences": 42,
+    "absences": 19,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pomatoschistus microps",
+    "skip_reason": "Species column not in wide matrix: Pomatoschistus microps",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pomatoschistus microps",
+    "skip_reason": "Species column not in wide matrix: Pomatoschistus microps",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Stephanolepis diaspros",
+    "available": true,
+    "presences": 36,
+    "absences": 25,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Stephanolepis diaspros",
+    "available": true,
+    "presences": 42,
+    "absences": 19,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Alectis alexandrina",
+    "available": false,
+    "presences": 3,
+    "absences": 58,
+    "total": 61,
+    "skip_reason": "presences=3 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Alectis alexandrina",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Paralepis coregonoides",
+    "skip_reason": "Species column not in wide matrix: Paralepis coregonoides",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Paralepis coregonoides",
+    "skip_reason": "Species column not in wide matrix: Paralepis coregonoides",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Vinciguerria poweriae",
+    "skip_reason": "Species column not in wide matrix: Vinciguerria poweriae",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Vinciguerria poweriae",
+    "skip_reason": "Species column not in wide matrix: Vinciguerria poweriae",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pseudaphya ferreri",
+    "skip_reason": "Species column not in wide matrix: Pseudaphya ferreri",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pseudaphya ferreri",
+    "skip_reason": "Species column not in wide matrix: Pseudaphya ferreri",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Gobius paganellus",
+    "skip_reason": "Species column not in wide matrix: Gobius paganellus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Gobius paganellus",
+    "skip_reason": "Species column not in wide matrix: Gobius paganellus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Diplecogaster bimaculata bimaculata",
+    "skip_reason": "Species column not in wide matrix: Diplecogaster bimaculata bimaculata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Diplecogaster bimaculata bimaculata",
+    "skip_reason": "Species column not in wide matrix: Diplecogaster bimaculata bimaculata",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Pegusa impar",
+    "skip_reason": "Species column not in wide matrix: Pegusa impar",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Pegusa impar",
+    "skip_reason": "Species column not in wide matrix: Pegusa impar",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Scomberesox saurus saurus",
+    "skip_reason": "Species column not in wide matrix: Scomberesox saurus saurus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Scomberesox saurus saurus",
+    "skip_reason": "Species column not in wide matrix: Scomberesox saurus saurus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Upeneus pori",
+    "available": true,
+    "presences": 36,
+    "absences": 25,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Upeneus pori",
+    "available": true,
+    "presences": 37,
+    "absences": 24,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Coelorinchus mediterraneus",
+    "skip_reason": "Species column not in wide matrix: Coelorinchus mediterraneus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Coelorinchus mediterraneus",
+    "skip_reason": "Species column not in wide matrix: Coelorinchus mediterraneus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Bregmaceros nectabanus",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Bregmaceros nectabanus",
+    "available": false,
+    "presences": 0,
+    "absences": 61,
+    "total": 61,
+    "skip_reason": "presences=0 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Mola mola",
+    "skip_reason": "Species column not in wide matrix: Mola mola",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Mola mola",
+    "skip_reason": "Species column not in wide matrix: Mola mola",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Umbrina cirrosa",
+    "available": false,
+    "presences": 2,
+    "absences": 59,
+    "total": 61,
+    "skip_reason": "presences=2 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Umbrina cirrosa",
+    "skip_reason": "Species column not in wide matrix: Umbrina cirrosa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Upeneus moluccensis",
+    "available": true,
+    "presences": 34,
+    "absences": 27,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Upeneus moluccensis",
+    "available": false,
+    "presences": 14,
+    "absences": 47,
+    "total": 61,
+    "skip_reason": "presences=14 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Sarpa salpa",
+    "skip_reason": "Species column not in wide matrix: Sarpa salpa",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Sarpa salpa",
+    "available": false,
+    "presences": 1,
+    "absences": 60,
+    "total": 61,
+    "skip_reason": "presences=1 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Nansenia oblita",
+    "skip_reason": "Species column not in wide matrix: Nansenia oblita",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Nansenia oblita",
+    "skip_reason": "Species column not in wide matrix: Nansenia oblita",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Schedophilus medusophagus",
+    "skip_reason": "Species column not in wide matrix: Schedophilus medusophagus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Schedophilus medusophagus",
+    "skip_reason": "Species column not in wide matrix: Schedophilus medusophagus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Borostomias antarcticus",
+    "skip_reason": "Species column not in wide matrix: Borostomias antarcticus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Borostomias antarcticus",
+    "skip_reason": "Species column not in wide matrix: Borostomias antarcticus",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Chromis chromis",
+    "skip_reason": "Species column not in wide matrix: Chromis chromis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Chromis chromis",
+    "skip_reason": "Species column not in wide matrix: Chromis chromis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Lagocephalus guentheri",
+    "available": true,
+    "presences": 31,
+    "absences": 30,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Lagocephalus guentheri",
+    "available": false,
+    "presences": 18,
+    "absences": 43,
+    "total": 61,
+    "skip_reason": "presences=18 < MIN_RECORDS=25"
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Plotosus lineatus",
     "available": true,
     "presences": 30,
     "absences": 31,
@@ -360,11 +4736,22 @@
   },
   {
     "source": "israel_trawl_night",
-    "species": "Scomber colias",
-    "available": false,
-    "presences": 15,
-    "absences": 46,
-    "total": 61,
-    "skip_reason": "presences=15 < MIN_RECORDS=25"
+    "species": "Plotosus lineatus",
+    "available": true,
+    "presences": 31,
+    "absences": 30,
+    "total": 61
+  },
+  {
+    "source": "israel_trawl_day",
+    "species": "Schedophilus ovalis",
+    "skip_reason": "Species column not in wide matrix: Schedophilus ovalis",
+    "available": false
+  },
+  {
+    "source": "israel_trawl_night",
+    "species": "Schedophilus ovalis",
+    "skip_reason": "Species column not in wide matrix: Schedophilus ovalis",
+    "available": false
   }
 ]

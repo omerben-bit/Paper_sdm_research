@@ -1,0 +1,7 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Callionymus.filamentosus_allData_RUN1_MAXNET","allData","RUN1","MAXNET","BOYCE",641,83.333,99.793,0.959,0.489,NA,"gbif","Callionymus filamentosus","Callionymus.filamentosus"
+"Callionymus.filamentosus_allData_RUN1_MAXNET","allData","RUN1","MAXNET","ROC",36.5,100,96.438,0.994,0.958,NA,"gbif","Callionymus filamentosus","Callionymus.filamentosus"
+"Callionymus.filamentosus_allData_RUN2_MAXNET","allData","RUN2","MAXNET","BOYCE",566,80,99.966,0.758,0.401,NA,"gbif","Callionymus filamentosus","Callionymus.filamentosus"
+"Callionymus.filamentosus_allData_RUN2_MAXNET","allData","RUN2","MAXNET","ROC",14.5,100,96.804,0.997,0.975,NA,"gbif","Callionymus filamentosus","Callionymus.filamentosus"
+"Callionymus.filamentosus_allData_RUN5_MAXNET","allData","RUN5","MAXNET","BOYCE",214,96.429,99.477,0.921,0.326,NA,"gbif","Callionymus filamentosus","Callionymus.filamentosus"
+"Callionymus.filamentosus_allData_RUN5_MAXNET","allData","RUN5","MAXNET","ROC",259,96.429,99.663,0.997,0.97,NA,"gbif","Callionymus filamentosus","Callionymus.filamentosus"

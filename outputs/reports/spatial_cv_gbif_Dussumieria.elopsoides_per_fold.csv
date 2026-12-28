@@ -1,0 +1,3 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Dussumieria.elopsoides_allData_RUN2_MAXNET","allData","RUN2","MAXNET","BOYCE",513,72.727,99.989,0.037,0.5,NA,"gbif","Dussumieria elopsoides","Dussumieria.elopsoides"
+"Dussumieria.elopsoides_allData_RUN2_MAXNET","allData","RUN2","MAXNET","ROC",242.5,100,99.909,1,0.988,NA,"gbif","Dussumieria elopsoides","Dussumieria.elopsoides"

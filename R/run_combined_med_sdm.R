@@ -200,6 +200,35 @@ combined_med_map_plot <- function(r, pa_pres, out_png, title) {
 
 run_one_combined_med <- function(species, env, reports_dir, maps_root, media_dir) {
   sp_name <- gsub(" ", ".", species)
+  summary_path <- file.path(reports_dir, "combined_med_fit_summary.csv")
+  if (file.exists(summary_path)) {
+    prev <- utils::read.csv(summary_path, stringsAsFactors = FALSE)
+    hit <- prev$species == species
+    if (any(hit) && prev$status[hit][1] %in% c("ok", "skipped")) {
+      combined_med_log("SKIP", species, "— existing combined Med summary row")
+      row <- prev[hit, , drop = FALSE][1, , drop = FALSE]
+      return(list(
+        species = species,
+        status = row$status,
+        mode = if ("mode" %in% names(row)) row$mode else NA_character_,
+        algorithms = if ("algorithms" %in% names(row)) row$algorithms else NA_character_,
+        n_presences = if ("n_presences" %in% names(row)) row$n_presences else NA_integer_,
+        n_absences = if ("n_absences" %in% names(row)) row$n_absences else NA_integer_,
+        skip_reason = if ("skip_reason" %in% names(row)) row$skip_reason else NA_character_,
+        map_tif = if ("map_tif" %in% names(row)) row$map_tif else NA_character_,
+        map_png = if ("map_png" %in% names(row)) row$map_png else NA_character_,
+        vi = {
+          vi_path_prev <- file.path(reports_dir, "combined_med_variable_importance.csv")
+          if (file.exists(vi_path_prev)) {
+            prev_vi <- utils::read.csv(vi_path_prev, stringsAsFactors = FALSE)
+            prev_vi[prev_vi$species == species, , drop = FALSE]
+          } else {
+            NULL
+          }
+        }
+      ))
+    }
+  }
   built <- build_combined_med_pa_table(species)
   meta <- built$meta
   if (!isTRUE(built$ok)) {

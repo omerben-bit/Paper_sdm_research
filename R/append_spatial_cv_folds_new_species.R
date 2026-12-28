@@ -20,9 +20,9 @@ ORIGINAL_TEN <- c(
   "Diplodus sargus", "Engraulis encrasicolus", "Sardina pilchardus",
   "Sardinella aurita", "Micromesistius poutassou", "Trachurus mediterraneus"
 )
-new_species <- setdiff(DATASET_SPECIES, ORIGINAL_TEN)
+new_species <- DATASET_SPECIES
 if (!length(new_species)) {
-  stop("No new species beyond the original ten.", call. = FALSE)
+  stop("No species in DATASET_SPECIES.", call. = FALSE)
 }
 
 block_id_from_xy <- function(x, y, blocks) {
@@ -95,13 +95,29 @@ gbif_presence_xy <- function(species) {
   if (!requireNamespace("arrow", quietly = TRUE)) {
     return(data.frame(x = numeric(), y = numeric()))
   }
-  paths <- list.files(RAW_GBIF_DIR, pattern = "\\.parquet$", full.names = TRUE)
+  slug <- gsub(" ", "_", species)
+  species_paths <- c(
+    file.path(RAW_GBIF_DIR, paste0(slug, ".parquet")),
+    file.path(RAW_GBIF_DIR, paste0(slug, "_partial.parquet"))
+  )
+  species_paths <- species_paths[file.exists(species_paths)]
+  paths <- if (length(species_paths)) {
+    species_paths
+  } else {
+    list.files(RAW_GBIF_DIR, pattern = "\\.parquet$", full.names = TRUE)
+  }
   if (!length(paths)) {
     return(data.frame(x = numeric(), y = numeric()))
   }
   keep <- c("scientificName", "focus_species", "decimalLongitude", "decimalLatitude", "species")
   read_one <- function(p) {
-    x <- arrow::read_parquet(p)
+    if (!file.exists(p) || isTRUE(file.info(p)$size < 8)) {
+      return(NULL)
+    }
+    x <- tryCatch(arrow::read_parquet(p), error = function(e) NULL)
+    if (is.null(x)) {
+      return(NULL)
+    }
     x <- x[, intersect(keep, names(x)), drop = FALSE]
     if ("focus_species" %in% names(x)) {
       x$scientificName <- dplyr::coalesce(x$focus_species, x$scientificName)
@@ -123,87 +139,82 @@ gbif_presence_xy <- function(species) {
     dplyr::distinct()
 }
 
+folds_has_species <- function(folds_csv, species) {
+  if (!file.exists(folds_csv)) {
+    return(FALSE)
+  }
+  existing <- readr::read_csv(folds_csv, show_col_types = FALSE)
+  species %in% existing$scientificName
+}
+
 for (sp in new_species) {
-  gbif_pts <- gbif_presence_xy(sp)
-  append_folds(
-    "data/processed/spatial_cv_folds_gbif.csv",
-    "data/processed/spatial_cv_blocks_gbif.geojson",
-    gbif_pts,
-    sp
-  )
+  if (!folds_has_species("data/processed/spatial_cv_folds_gbif.csv", sp)) {
+    gbif_pts <- gbif_presence_xy(sp)
+    append_folds(
+      "data/processed/spatial_cv_folds_gbif.csv",
+      "data/processed/spatial_cv_blocks_gbif.geojson",
+      gbif_pts,
+      sp
+    )
+  } else {
+    message("Folds already present for ", sp, " in spatial_cv_folds_gbif.csv")
+  }
 
-  medits_pts <- tryCatch(
-    {
-      pa <- build_medits_pa_table(sp, assign_folds = FALSE)
-      pa %>%
-        dplyr::filter(.data$presence == 1L) %>%
-        dplyr::transmute(x = .data$x, y = .data$y) %>%
-        dplyr::distinct()
-    },
-    error = function(e) {
-      message("MEDITS points skip ", sp, ": ", conditionMessage(e))
-      data.frame(x = numeric(), y = numeric())
-    }
-  )
-  append_folds(
-    "data/processed/spatial_cv_folds_medits.csv",
-    "data/processed/spatial_cv_blocks_medits.geojson",
-    medits_pts,
-    sp
-  )
-
-  obis_pts <- tryCatch(
-    {
-      raw <- load_obis_pa_raw(sp)
-      raw %>%
-        dplyr::filter(.data$presence == 1L) %>%
-        dplyr::filter(
-          .data$decimalLongitude >= STUDY_BBOX$xmin,
-          .data$decimalLongitude <= STUDY_BBOX$xmax,
-          .data$decimalLatitude >= STUDY_BBOX$ymin,
-          .data$decimalLatitude <= STUDY_BBOX$ymax
-        ) %>%
-        dplyr::transmute(x = .data$decimalLongitude, y = .data$decimalLatitude) %>%
-        dplyr::distinct()
-    },
-    error = function(e) {
-      message("OBIS points skip ", sp, ": ", conditionMessage(e))
-      data.frame(x = numeric(), y = numeric())
-    }
-  )
-  append_folds(
-    "data/processed/spatial_cv_folds_obis.csv",
-    "data/processed/spatial_cv_blocks_obis.geojson",
-    obis_pts,
-    sp
-  )
-
-  for (src in ISRAEL_TRAWL_SOURCES) {
-    it_pts <- tryCatch(
+  if (!folds_has_species("data/processed/spatial_cv_folds_medits.csv", sp)) {
+    medits_pts <- tryCatch(
       {
-        pa <- build_israel_trawl_pa_table(sp, source = src, assign_folds = FALSE)
+        pa <- build_medits_pa_table(sp, assign_folds = FALSE)
         pa %>%
           dplyr::filter(.data$presence == 1L) %>%
           dplyr::transmute(x = .data$x, y = .data$y) %>%
           dplyr::distinct()
       },
       error = function(e) {
-        message(src, " points skip ", sp, ": ", conditionMessage(e))
+        message("MEDITS points skip ", sp, ": ", conditionMessage(e))
         data.frame(x = numeric(), y = numeric())
       }
     )
-    folds_csv <- switch(
-      src,
-      israel_trawl_day = "data/processed/spatial_cv_folds_israel_trawl_day.csv",
-      israel_trawl_night = "data/processed/spatial_cv_folds_israel_trawl_night.csv"
+    append_folds(
+      "data/processed/spatial_cv_folds_medits.csv",
+      "data/processed/spatial_cv_blocks_medits.geojson",
+      medits_pts,
+      sp
     )
-    blocks_gj <- switch(
-      src,
-      israel_trawl_day = "data/processed/spatial_cv_blocks_israel_trawl_day.geojson",
-      israel_trawl_night = "data/processed/spatial_cv_blocks_israel_trawl_night.geojson"
-    )
-    append_folds(folds_csv, blocks_gj, it_pts, sp)
+  } else {
+    message("Folds already present for ", sp, " in spatial_cv_folds_medits.csv")
   }
+
+  if (!folds_has_species("data/processed/spatial_cv_folds_obis.csv", sp)) {
+    obis_pts <- tryCatch(
+      {
+        raw <- load_obis_pa_raw(sp)
+        raw %>%
+          dplyr::filter(.data$presence == 1L) %>%
+          dplyr::filter(
+            .data$decimalLongitude >= STUDY_BBOX$xmin,
+            .data$decimalLongitude <= STUDY_BBOX$xmax,
+            .data$decimalLatitude >= STUDY_BBOX$ymin,
+            .data$decimalLatitude <= STUDY_BBOX$ymax
+          ) %>%
+          dplyr::transmute(x = .data$decimalLongitude, y = .data$decimalLatitude) %>%
+          dplyr::distinct()
+      },
+      error = function(e) {
+        message("OBIS points skip ", sp, ": ", conditionMessage(e))
+        data.frame(x = numeric(), y = numeric())
+      }
+    )
+    append_folds(
+      "data/processed/spatial_cv_folds_obis.csv",
+      "data/processed/spatial_cv_blocks_obis.geojson",
+      obis_pts,
+      sp
+    )
+  } else {
+    message("Folds already present for ", sp, " in spatial_cv_folds_obis.csv")
+  }
+
+  # Israel day/night use full-sample fits; spatial folds are not assigned.
 }
 
 message("Done appending folds for: ", paste(new_species, collapse = "; "))

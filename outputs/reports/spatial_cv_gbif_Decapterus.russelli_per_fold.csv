@@ -1,0 +1,3 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Decapterus.russelli_allData_RUN2_MAXNET","allData","RUN2","MAXNET","BOYCE",323,100,99.977,0.954,-0.105,NA,"gbif","Decapterus russelli","Decapterus.russelli"
+"Decapterus.russelli_allData_RUN2_MAXNET","allData","RUN2","MAXNET","ROC",341,100,99.977,1,0.995,NA,"gbif","Decapterus russelli","Decapterus.russelli"

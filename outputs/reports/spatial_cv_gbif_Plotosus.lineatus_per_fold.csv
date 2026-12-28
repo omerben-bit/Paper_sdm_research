@@ -1,0 +1,7 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Plotosus.lineatus_allData_RUN1_MAXNET","allData","RUN1","MAXNET","BOYCE",533,77.778,98.403,0.709,0.865,NA,"gbif","Plotosus lineatus","Plotosus.lineatus"
+"Plotosus.lineatus_allData_RUN1_MAXNET","allData","RUN1","MAXNET","ROC",411.5,88.889,97.668,0.955,0.999,NA,"gbif","Plotosus lineatus","Plotosus.lineatus"
+"Plotosus.lineatus_allData_RUN2_MAXNET","allData","RUN2","MAXNET","BOYCE",294,96.429,99.943,0.81,0.492,NA,"gbif","Plotosus lineatus","Plotosus.lineatus"
+"Plotosus.lineatus_allData_RUN2_MAXNET","allData","RUN2","MAXNET","ROC",24.5,100,99.086,1,0.911,NA,"gbif","Plotosus lineatus","Plotosus.lineatus"
+"Plotosus.lineatus_allData_RUN5_MAXNET","allData","RUN5","MAXNET","BOYCE",141,97.143,99.582,0.943,0.103,NA,"gbif","Plotosus lineatus","Plotosus.lineatus"
+"Plotosus.lineatus_allData_RUN5_MAXNET","allData","RUN5","MAXNET","ROC",184,97.143,99.721,0.998,0.978,NA,"gbif","Plotosus lineatus","Plotosus.lineatus"

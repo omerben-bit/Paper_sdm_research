@@ -107,7 +107,17 @@ load_gbif_presence_folds <- function(
   if (!requireNamespace("arrow", quietly = TRUE)) {
     utils::install.packages("arrow", repos = "https://cloud.r-project.org")
   }
-  gbif_paths <- list.files(project_path(RAW_GBIF_DIR), pattern = "\\.parquet$", full.names = TRUE)
+  slug <- gsub(" ", "_", target_species)
+  species_paths <- c(
+    file.path(project_path(RAW_GBIF_DIR), paste0(slug, ".parquet")),
+    file.path(project_path(RAW_GBIF_DIR), paste0(slug, "_partial.parquet"))
+  )
+  species_paths <- species_paths[file.exists(species_paths)]
+  gbif_paths <- if (length(species_paths)) {
+    species_paths
+  } else {
+    list.files(project_path(RAW_GBIF_DIR), pattern = "\\.parquet$", full.names = TRUE)
+  }
   if (!length(gbif_paths)) {
     stop("No GBIF parquet in ", RAW_GBIF_DIR, call. = FALSE)
   }

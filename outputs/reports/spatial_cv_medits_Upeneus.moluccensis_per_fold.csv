@@ -1,0 +1,5 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Upeneus.moluccensis_allData_RUN4_GLM","allData","RUN4","GLM","TSS",505,100,100,1,-0.016,NA,"medits","Upeneus moluccensis","Upeneus.moluccensis"
+"Upeneus.moluccensis_allData_RUN4_GLM","allData","RUN4","GLM","ROC",500,100,100,1,0.492,NA,"medits","Upeneus moluccensis","Upeneus.moluccensis"
+"Upeneus.moluccensis_allData_RUN5_GLM","allData","RUN5","GLM","TSS",505,100,100,1,0.986,NA,"medits","Upeneus moluccensis","Upeneus.moluccensis"
+"Upeneus.moluccensis_allData_RUN5_GLM","allData","RUN5","GLM","ROC",500,100,100,1,0.993,NA,"medits","Upeneus moluccensis","Upeneus.moluccensis"

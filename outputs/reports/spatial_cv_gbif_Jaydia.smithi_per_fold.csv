@@ -1,0 +1,7 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Jaydia.smithi_allData_RUN1_MAXNET","allData","RUN1","MAXNET","BOYCE",798,0,99.943,-0.428,0.934,NA,"gbif","Jaydia smithi","Jaydia.smithi"
+"Jaydia.smithi_allData_RUN1_MAXNET","allData","RUN1","MAXNET","ROC",475,100,99.334,0.995,0.994,NA,"gbif","Jaydia smithi","Jaydia.smithi"
+"Jaydia.smithi_allData_RUN3_MAXNET","allData","RUN3","MAXNET","BOYCE",394,89.286,99.919,0.875,1,NA,"gbif","Jaydia smithi","Jaydia.smithi"
+"Jaydia.smithi_allData_RUN3_MAXNET","allData","RUN3","MAXNET","ROC",40.5,100,99.224,1,1,NA,"gbif","Jaydia smithi","Jaydia.smithi"
+"Jaydia.smithi_allData_RUN5_MAXNET","allData","RUN5","MAXNET","BOYCE",222,100,99.861,0.711,0.105,NA,"gbif","Jaydia smithi","Jaydia.smithi"
+"Jaydia.smithi_allData_RUN5_MAXNET","allData","RUN5","MAXNET","ROC",250.5,100,99.884,1,0.999,NA,"gbif","Jaydia smithi","Jaydia.smithi"

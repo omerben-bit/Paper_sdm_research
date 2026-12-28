@@ -1,0 +1,7 @@
+"full.name","PA","run","algo","metric.eval","cutoff","sensitivity","specificity","calibration","validation","evaluation","source","species","sp_name"
+"Dussumieria.elopsoides_allData_RUN4_GLM","allData","RUN4","GLM","TSS",505,100,100,1,-0.013,NA,"medits","Dussumieria elopsoides","Dussumieria.elopsoides"
+"Dussumieria.elopsoides_allData_RUN4_GLM","allData","RUN4","GLM","ROC",500,100,100,1,0.74,NA,"medits","Dussumieria elopsoides","Dussumieria.elopsoides"
+"Dussumieria.elopsoides_allData_RUN5_GLM","allData","RUN5","GLM","TSS",505,100,100,1,0.967,NA,"medits","Dussumieria elopsoides","Dussumieria.elopsoides"
+"Dussumieria.elopsoides_allData_RUN5_GLM","allData","RUN5","GLM","ROC",500,100,100,1,0.992,NA,"medits","Dussumieria elopsoides","Dussumieria.elopsoides"
+"Dussumieria.elopsoides_allData_RUN5_MAXNET","allData","RUN5","MAXNET","TSS",348,100,100,1,1,NA,"medits","Dussumieria elopsoides","Dussumieria.elopsoides"
+"Dussumieria.elopsoides_allData_RUN5_MAXNET","allData","RUN5","MAXNET","ROC",345,100,100,1,1,NA,"medits","Dussumieria elopsoides","Dussumieria.elopsoides"

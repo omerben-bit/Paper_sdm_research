@@ -41,6 +41,11 @@ def dataset_species_from_config() -> list[str]:
             return []
         return re.findall(r'"([^"]+)"', m.group(1))
 
+    csv_path = ROOT / "outputs" / "reports" / "species_over_30.csv"
+    if csv_path.exists():
+        df = pd.read_csv(csv_path)
+        if "species" in df.columns and len(df):
+            return [str(x) for x in df["species"].tolist()]
     dem = names_in_block("DATASET_SPECIES_DEMERSAL")
     pel = names_in_block("DATASET_SPECIES_PELAGIC")
     if dem or pel:
