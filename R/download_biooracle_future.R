@@ -148,7 +148,10 @@ build_biooracle_2100_sdm_env_stack <- function(
   if (file.exists(manifest_path)) {
     old <- utils::read.csv(manifest_path, stringsAsFactors = FALSE)
     old <- old[old$scenario_slug != scenario_slug, , drop = FALSE]
-    manifest_row <- rbind(old, manifest_row)
+    all_cols <- union(names(old), names(manifest_row))
+    for (nm in setdiff(all_cols, names(old))) old[[nm]] <- NA
+    for (nm in setdiff(all_cols, names(manifest_row))) manifest_row[[nm]] <- NA
+    manifest_row <- rbind(old[all_cols], manifest_row[all_cols])
   }
   utils::write.csv(manifest_row, manifest_path, row.names = FALSE)
   meta <- list(

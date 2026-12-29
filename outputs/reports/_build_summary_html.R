@@ -687,6 +687,24 @@ if (file.exists(kumo_metrics_path)) {
 }
 data_bundle$kumo_tabular <- kumo_bundle
 
+cross_path <- file.path(reports_dir, "cross_species_summary.csv")
+cross_bundle <- list(available = FALSE, rows = list(), note = "")
+if (file.exists(cross_path)) {
+  cross_df <- read.csv(cross_path, stringsAsFactors = FALSE)
+  cross_bundle$available <- TRUE
+  cross_bundle$rows <- lapply(seq_len(nrow(cross_df)), function(i) {
+    list(item = as.character(cross_df$item[i]), value = cross_df$value[i])
+  })
+  cross_bundle$note <- paste(
+    "Species scores are the mean hold-out validation score across folds and fitted algorithms.",
+    "Temperature importance is permutation importance recomputed on the saved combined-Med models.",
+    "Suitable area is the count of study-range cells at or above the combined-Med TSS cutoff, or the Boyce cutoff when TSS is not available.",
+    "2100 stacks replace thetao and tob with Bio-ORACLE temperature; oxygen and production stay at present CMEMS values.",
+    "The mean percent change is sensitive to species whose present suitable area is very small."
+  )
+}
+data_bundle$cross_species <- cross_bundle
+
 json_data <- jsonlite::toJSON(data_bundle, auto_unbox = TRUE, null = "null", na = "null")
 
 html_head <- '<!DOCTYPE html>
@@ -723,6 +741,11 @@ html_head <- '<!DOCTYPE html>
 <body>
 <h1>Spatial block cross-validation — species distribution models</h1>
 <p class="meta" id="meta-line"></p>
+<section id="panel-cross-species">
+  <h2>Cross-species summary</h2>
+  <p class="meta" id="cross-species-note"></p>
+  <div id="cross-species-table"></div>
+</section>
 <div class="controls">
   <div><label for="sel-source">Dataset</label><br><select id="sel-source"></select></div>
   <div><label for="sel-species">Species</label><br><select id="sel-species"></select></div>
@@ -1186,6 +1209,59 @@ function renderBiooracle2100() {
     futCap.textContent = `Suitable range 2100 — projected suitability (${maps.scenario_label})`;
   }
 }
+function crossValue(item) {
+  const rows = (DATA.cross_species && DATA.cross_species.rows) || [];
+  const hit = rows.find(r => r.item === item);
+  if (!hit || hit.value === null || hit.value === undefined || hit.value === "") return null;
+  const n = Number(hit.value);
+  return Number.isNaN(n) ? hit.value : n;
+}
+function fmtScore(n) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  return Number(n).toFixed(3);
+}
+function fmtPct(n) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  return Number(n).toFixed(2) + "%";
+}
+function fmtShare(n) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  return (Number(n) * 100).toFixed(1) + "%";
+}
+function renderCrossSpecies() {
+  const note = document.getElementById("cross-species-note");
+  const table = document.getElementById("cross-species-table");
+  if (!note || !table) return;
+  if (!DATA.cross_species || !DATA.cross_species.available) {
+    note.textContent = "Cross-species summary is not available yet.";
+    table.innerHTML = "";
+    return;
+  }
+  note.textContent = DATA.cross_species.note || "";
+  const nTemp = crossValue("temp_n_species");
+  const nTop = crossValue("temperature_top_n");
+  table.innerHTML = `
+    <h3>Validation</h3>
+    <table>
+      <tr><th>Score</th><th>Species</th><th>Mean</th><th>Median</th></tr>
+      <tr><td>MEDITS TSS</td><td>${fmt(crossValue("medits_tss_n_species"))}</td><td>${fmtScore(crossValue("medits_tss_mean"))}</td><td>${fmtScore(crossValue("medits_tss_median"))}</td></tr>
+      <tr><td>GBIF Boyce</td><td>${fmt(crossValue("gbif_boyce_n_species"))}</td><td>${fmtScore(crossValue("gbif_boyce_mean"))}</td><td>${fmtScore(crossValue("gbif_boyce_median"))}</td></tr>
+    </table>
+    <h3>Temperature effect — combined Med importance</h3>
+    <table>
+      <tr><th>Predictor</th><th>Species</th><th>Mean importance</th><th>Median importance</th></tr>
+      <tr><td>Near-surface temperature (thetao)</td><td>${fmt(nTemp)}</td><td>${fmtScore(crossValue("thetao_importance_mean"))}</td><td>${fmtScore(crossValue("thetao_importance_median"))}</td></tr>
+      <tr><td>Bottom temperature (tob)</td><td>${fmt(nTemp)}</td><td>${fmtScore(crossValue("tob_importance_mean"))}</td><td>${fmtScore(crossValue("tob_importance_median"))}</td></tr>
+    </table>
+    <p>Temperature is the top predictor for ${fmt(nTop)} of ${fmt(nTemp)} species (${fmtShare(crossValue("temperature_top_share"))}).</p>
+    <h3>2100 suitable-area change versus present</h3>
+    <table>
+      <tr><th>Scenario</th><th>Species</th><th>Mean change</th><th>Median change</th><th>Lose range</th><th>Gain range</th><th>Unchanged</th></tr>
+      <tr><td>RCP 2.6</td><td>${fmt(crossValue("rcp26_n_species"))}</td><td>${fmtPct(crossValue("rcp26_mean_pct"))}</td><td>${fmtPct(crossValue("rcp26_median_pct"))}</td><td>${fmt(crossValue("rcp26_n_lose"))}</td><td>${fmt(crossValue("rcp26_n_gain"))}</td><td>${fmt(crossValue("rcp26_n_unchanged"))}</td></tr>
+      <tr><td>RCP 4.5</td><td>${fmt(crossValue("rcp45_n_species"))}</td><td>${fmtPct(crossValue("rcp45_mean_pct"))}</td><td>${fmtPct(crossValue("rcp45_median_pct"))}</td><td>${fmt(crossValue("rcp45_n_lose"))}</td><td>${fmt(crossValue("rcp45_n_gain"))}</td><td>${fmt(crossValue("rcp45_n_unchanged"))}</td></tr>
+      <tr><td>RCP 8.5</td><td>${fmt(crossValue("rcp85_n_species"))}</td><td>${fmtPct(crossValue("rcp85_mean_pct"))}</td><td>${fmtPct(crossValue("rcp85_median_pct"))}</td><td>${fmt(crossValue("rcp85_n_lose"))}</td><td>${fmt(crossValue("rcp85_n_gain"))}</td><td>${fmt(crossValue("rcp85_n_unchanged"))}</td></tr>
+    </table>`;
+}
 function refresh() {
   renderSpeciesOptions();
   renderCounts();
@@ -1203,6 +1279,7 @@ function refresh() {
 }
 document.getElementById("meta-line").textContent =
   `${DATA.species.length} study species · Reports updated ${DATA.updated} · CMEMS + GEBCO env stack`;
+renderCrossSpecies();
 renderSourceOptions();
 selSource.addEventListener("change", refresh);
 selSpecies.addEventListener("change", () => { renderCounts(); renderValidation(); renderModelComparison(); renderVI(); });

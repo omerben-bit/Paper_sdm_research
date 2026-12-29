@@ -127,6 +127,31 @@ for (slug in scenario_slugs) {
       biooracle_2100_log("SKIP", species, slug, "— no current ensemble tif")
       next
     }
+    map_dir <- file.path(maps_root, sp_name, "biooracle_2100", sc$slug)
+    future_out <- file.path(map_dir, "combined_med_ensemble_2100.tif")
+    delta_png <- file.path(media_dir, paste0("delta_", sp_name, "_2100_", sc$slug, ".png"))
+    pct_png <- file.path(media_dir, paste0("pct_", sp_name, "_2100_", sc$slug, ".png"))
+    fut_png <- file.path(media_dir, paste0("future_", sp_name, "_2100_", sc$slug, ".png"))
+    delta_tif <- file.path(map_dir, "delta_suitability.tif")
+    pct_tif <- file.path(map_dir, "pct_change_suitability.tif")
+    if (!isTRUE(cli$force) && file.exists(future_out) && file.exists(delta_tif) && file.exists(pct_tif)) {
+      biooracle_2100_log("SKIP", species, slug, "— existing 2100 maps")
+      results[[length(results) + 1L]] <- data.frame(
+        species = species,
+        scenario_slug = slug,
+        scenario_label = sc$label,
+        rcp = sc$rcp,
+        env_stack = env_path,
+        future_tif = future_out,
+        delta_tif = delta_tif,
+        pct_tif = pct_tif,
+        future_png = fut_png,
+        delta_png = delta_png,
+        pct_png = pct_png,
+        stringsAsFactors = FALSE
+      )
+      next
+    }
     proj_name <- paste0("med_2100_", sc$slug)
     biooracle_2100_log("PROJECT", species, "|", sc$label)
     fut_tif <- tryCatch(
@@ -139,23 +164,26 @@ for (slug in scenario_slugs) {
     if (is.na(fut_tif) || !nzchar(fut_tif) || !file.exists(fut_tif)) {
       next
     }
-    map_dir <- file.path(maps_root, sp_name, "biooracle_2100", sc$slug)
     dir.create(map_dir, recursive = TRUE, showWarnings = FALSE)
-    future_out <- file.path(map_dir, "combined_med_ensemble_2100.tif")
     file.copy(fut_tif, future_out, overwrite = TRUE)
 
     current_r <- terra::rast(current_tif)
+    if (terra::nlyr(current_r) > 1L) {
+      current_r <- terra::mean(current_r, na.rm = TRUE)
+    }
     future_r <- terra::rast(future_out)
-    future_r <- terra::resample(future_r, current_r, method = "bilinear")
+    if (terra::nlyr(future_r) > 1L) {
+      future_r <- terra::mean(future_r, na.rm = TRUE)
+    }
+    if (!terra::compareGeom(future_r, current_r, stopOnError = FALSE)) {
+      future_r <- terra::resample(future_r, current_r, method = "bilinear")
+    }
     maps <- biooracle_2100_delta_maps(current_r, future_r)
     delta_tif <- file.path(map_dir, "delta_suitability.tif")
     pct_tif <- file.path(map_dir, "pct_change_suitability.tif")
     terra::writeRaster(maps$delta, delta_tif, overwrite = TRUE)
     terra::writeRaster(maps$pct, pct_tif, overwrite = TRUE)
 
-    delta_png <- file.path(media_dir, paste0("delta_", sp_name, "_2100_", sc$slug, ".png"))
-    pct_png <- file.path(media_dir, paste0("pct_", sp_name, "_2100_", sc$slug, ".png"))
-    fut_png <- file.path(media_dir, paste0("future_", sp_name, "_2100_", sc$slug, ".png"))
     biooracle_delta_map_png(
       future_r,
       fut_png,
@@ -191,6 +219,19 @@ for (slug in scenario_slugs) {
 
 summary_df <- if (length(results)) dplyr::bind_rows(results) else data.frame()
 summary_path <- file.path(reports_dir, "biooracle_2100_change_summary.csv")
+if (file.exists(summary_path)) {
+  prev <- utils::read.csv(summary_path, stringsAsFactors = FALSE)
+  if (nrow(summary_df)) {
+    keep <- prev[
+      !paste(prev$species, prev$scenario_slug) %in% paste(summary_df$species, summary_df$scenario_slug),
+      ,
+      drop = FALSE
+    ]
+    summary_df <- dplyr::bind_rows(keep, summary_df)
+  } else if (nrow(prev)) {
+    summary_df <- prev
+  }
+}
 utils::write.csv(summary_df, summary_path, row.names = FALSE)
 biooracle_2100_log("Wrote", summary_path, "(", nrow(summary_df), "rows)")
 biooracle_2100_log("DONE")
