@@ -1,0 +1,2444 @@
+"species","variable","response","suitability_low","suitability_high"
+"Anguilla anguilla","thetao","lowest in the middle",0.458100324916215,0.461274584636143
+"Anguilla anguilla","tob","lowest in the middle",0.536114977314876,0.717781856023845
+"Anguilla anguilla","nppv","rises",0.255495922908948,0.640524184932773
+"Anguilla anguilla","mlotst","peaks in the middle",0.247388530531716,0.247658751244629
+"Anguilla anguilla","o2","falls",0.4718136803039,0.0601899235930755
+"Anguilla anguilla","gebco_bathy","falls",0.25514777141719,0.229807027515197
+"Anguilla anguilla","gebco_slope","falls",0.302237320033208,0.179809729345179
+"Merluccius merluccius","thetao","falls",0.55837492629624,0.431790050183266
+"Merluccius merluccius","tob","peaks in the middle",0.404175217361747,0.441515913835439
+"Merluccius merluccius","nppv","flat",0.473968450679914,0.483342162864474
+"Merluccius merluccius","mlotst","flat",0.476169098832948,0.473932546018726
+"Merluccius merluccius","o2","falls",0.487492569762318,0.0888030936635682
+"Merluccius merluccius","gebco_bathy","rises",0.456245065141596,0.483233900228052
+"Merluccius merluccius","gebco_slope","flat",0.47269359426449,0.478042274152837
+"Trachurus trachurus","thetao","falls",0.463570125331351,0.275880838649727
+"Trachurus trachurus","tob","rises",0.351511525073794,0.448366251875292
+"Trachurus trachurus","nppv","rises",0.361651892826242,0.382204383182022
+"Trachurus trachurus","mlotst","rises",0.345413844186284,0.386967419869309
+"Trachurus trachurus","o2","falls",0.205880138816312,0.0761353553280056
+"Trachurus trachurus","gebco_bathy","flat",0.350643938485369,0.351255986643749
+"Trachurus trachurus","gebco_slope","flat",0.348033565185078,0.356568730771512
+"Epinephelus marginatus","thetao","rises",0.383929986875897,0.497238032734029
+"Epinephelus marginatus","tob","rises",0.476885867308379,0.528160154005264
+"Epinephelus marginatus","nppv","rises",0.441411836603943,0.547541319007138
+"Epinephelus marginatus","mlotst","rises",0.407874012265552,0.501354740969265
+"Epinephelus marginatus","o2","falls",0.479125354648701,0.0450347199433313
+"Epinephelus marginatus","gebco_bathy","mixed",0.454243908491352,0.43703719195263
+"Epinephelus marginatus","gebco_slope","flat",0.455930602328652,0.455034810493633
+"Thalassoma pavo","thetao","rises",0.191425930978118,0.375306119031792
+"Thalassoma pavo","tob","rises",0.14532784475468,0.593840880232795
+"Thalassoma pavo","nppv","rises",0.305146622710407,0.404469575986863
+"Thalassoma pavo","mlotst","rises",0.294134980650555,0.344379178251943
+"Thalassoma pavo","o2","peaks in the middle",0.30418094789908,0.00579501726428819
+"Thalassoma pavo","gebco_bathy","flat",0.321601862285687,0.32236070050462
+"Thalassoma pavo","gebco_slope","flat",0.324105852505754,0.310789904310095
+"Mullus barbatus","thetao","falls",0.370606699700511,0.287621474594563
+"Mullus barbatus","tob","rises",0.0456299824971288,0.547691076117626
+"Mullus barbatus","nppv","mixed",0.305263385467191,0.317623131730954
+"Mullus barbatus","mlotst","mixed",0.276078073020809,0.267467035108581
+"Mullus barbatus","o2","falls",0.232819996926051,0.175466278251605
+"Mullus barbatus","gebco_bathy","flat",0.286254571985769,0.280506458930639
+"Mullus barbatus","gebco_slope","flat",0.284092476866477,0.287420293130269
+"Phycis blennoides","thetao","falls",0.792107377079263,0.643775452988459
+"Phycis blennoides","tob","falls",0.702675257572659,0.0699328834790462
+"Phycis blennoides","nppv","rises",0.627821317515026,0.674563309980327
+"Phycis blennoides","mlotst","rises",0.394701946372561,0.65579519772123
+"Phycis blennoides","o2","falls",0.644709831103388,0.0213863334228753
+"Phycis blennoides","gebco_bathy","flat",0.629889760298345,0.64047176962772
+"Phycis blennoides","gebco_slope","flat",0.636790646536898,0.619769182119697
+"Serranus hepatus","thetao","rises",0.26107203248628,0.298727449673188
+"Serranus hepatus","tob","rises",0.0453929529528515,0.453193886844151
+"Serranus hepatus","nppv","rises",0.221956071931577,0.278252488545729
+"Serranus hepatus","mlotst","falls",0.225927015985511,0.184503188194319
+"Serranus hepatus","o2","falls",0.231877416368686,0.0912928120955334
+"Serranus hepatus","gebco_bathy","flat",0.20567525513017,0.209952620294474
+"Serranus hepatus","gebco_slope","flat",0.211459163990987,0.2143210786331
+"Alosa alosa","thetao","falls",0.462691225155837,0.0117246493562855
+"Alosa alosa","tob","rises",0.015346279644617,0.248551184088934
+"Alosa alosa","nppv","rises",0.0612559495331691,0.119021222761671
+"Alosa alosa","mlotst","flat",0.0375795067176461,0.0349586849946442
+"Alosa alosa","o2","falls",0.0412057751425491,0.0133464890886983
+"Alosa alosa","gebco_bathy","flat",0.0323840707732336,0.0492836887360371
+"Alosa alosa","gebco_slope","flat",0.0241774386237574,0.0289379693394829
+"Siganus rivulatus","thetao","falls",0.437485414952678,0.118973828148177
+"Siganus rivulatus","tob","rises",0.0138377829316952,0.540989057286443
+"Siganus rivulatus","nppv","rises",0.113528738692636,0.144975171260781
+"Siganus rivulatus","mlotst","rises",0.0773648432195451,0.146470544013976
+"Siganus rivulatus","o2","falls",0.173545650507334,0.000466551594060172
+"Siganus rivulatus","gebco_bathy","flat",0.11757833501829,0.122666653741532
+"Siganus rivulatus","gebco_slope","flat",0.121953830086992,0.121192984491184
+"Lophius budegassa","thetao","falls",0.697871032190408,0.48411914908837
+"Lophius budegassa","tob","falls",0.535444793322603,0.400851736241433
+"Lophius budegassa","nppv","flat",0.518415230355212,0.527085426971291
+"Lophius budegassa","mlotst","rises",0.453965253132657,0.533059353358564
+"Lophius budegassa","o2","falls",0.527900438756017,0.0236839454994621
+"Lophius budegassa","gebco_bathy","flat",0.518880858033631,0.524496967611521
+"Lophius budegassa","gebco_slope","flat",0.518946553470565,0.522297842810428
+"Helicolenus dactylopterus","thetao","falls",0.809249892516981,0.641034649209921
+"Helicolenus dactylopterus","tob","falls",0.682803345500559,0.201392518812249
+"Helicolenus dactylopterus","nppv","rises",0.635991428329908,0.728234209520545
+"Helicolenus dactylopterus","mlotst","rises",0.321900832801309,0.696359329485546
+"Helicolenus dactylopterus","o2","falls",0.671272320825191,0.0135388077361726
+"Helicolenus dactylopterus","gebco_bathy","rises",0.621744664593035,0.646039733448706
+"Helicolenus dactylopterus","gebco_slope","flat",0.648033696079182,0.635330860271077
+"Symphodus tinca","thetao","rises",0.232437317186716,0.281102620404979
+"Symphodus tinca","tob","rises",0.248120950222058,0.70471093915743
+"Symphodus tinca","nppv","flat",0.23170760763274,0.221400390182167
+"Symphodus tinca","mlotst","rises",0.166713257109045,0.342475476350263
+"Symphodus tinca","o2","rises",0.138216180757464,0.417581259902476
+"Symphodus tinca","gebco_bathy","flat",0.227793373376656,0.218590903302563
+"Symphodus tinca","gebco_slope","falls",0.235770178967413,0.215286303169433
+"Boops boops","thetao","falls",0.499589482691198,0.265825688785548
+"Boops boops","tob","lowest in the middle",0.364860777046089,0.569800137901823
+"Boops boops","nppv","rises",0.299274761001056,0.405604474326446
+"Boops boops","mlotst","rises",0.297914505545386,0.340623517437911
+"Boops boops","o2","falls",0.363121941283467,0.0788718498943125
+"Boops boops","gebco_bathy","flat",0.316220530778977,0.322770980622369
+"Boops boops","gebco_slope","flat",0.316206651164584,0.310069577197516
+"Trisopterus capelanus","thetao","falls",0.313558678573728,0.192754383336167
+"Trisopterus capelanus","tob","peaks in the middle",0.062931197319412,0.164041351845638
+"Trisopterus capelanus","nppv","rises",0.281914392094247,0.334530918385078
+"Trisopterus capelanus","mlotst","rises",0.259996292316164,0.296356577884344
+"Trisopterus capelanus","o2","rises",0.0233474841276635,0.0666601568508003
+"Trisopterus capelanus","gebco_bathy","mixed",0.24067680043017,0.255688640926765
+"Trisopterus capelanus","gebco_slope","falls",0.256582579081269,0.230803576636804
+"Capros aper","thetao","falls",0.757920036975431,0.523013785713727
+"Capros aper","tob","falls",0.580264533426033,0.348309309638684
+"Capros aper","nppv","rises",0.463357930329284,0.671248312208879
+"Capros aper","mlotst","rises",0.260723249719284,0.553858043449139
+"Capros aper","o2","falls",0.547848164247774,0.0119602387525382
+"Capros aper","gebco_bathy","rises",0.499852170297465,0.532119385879819
+"Capros aper","gebco_slope","flat",0.525333549155653,0.530896936624456
+"Trisopterus luscus","thetao","falls",0.127265626276652,0.00457438725146121
+"Trisopterus luscus","tob","falls",0.0279677067674088,0.00240950868966871
+"Trisopterus luscus","nppv","rises",0.00350317515512123,0.067828640166318
+"Trisopterus luscus","mlotst","flat",0.0146226719231005,0.00736278397288494
+"Trisopterus luscus","o2","flat",0.00998308893937468,0.00218886023447207
+"Trisopterus luscus","gebco_bathy","flat",0.00891883793681976,0.00965753778953199
+"Trisopterus luscus","gebco_slope","flat",0.0104778358706212,0.0113095483975532
+"Lepidotrigla cavillone","thetao","falls",0.445688679937743,0.423770608707183
+"Lepidotrigla cavillone","tob","peaks in the middle",0.0770304664852587,0.436955918240017
+"Lepidotrigla cavillone","nppv","rises",0.270815019473503,0.343679568546583
+"Lepidotrigla cavillone","mlotst","rises",0.219540855943227,0.289011740794727
+"Lepidotrigla cavillone","o2","falls",0.224347107259871,0.0440016242369325
+"Lepidotrigla cavillone","gebco_bathy","flat",0.278325218147092,0.279664050085002
+"Lepidotrigla cavillone","gebco_slope","flat",0.279985785694094,0.280338769524149
+"Oblada melanura","thetao","falls",0.384340635645423,0.311049498883614
+"Oblada melanura","tob","rises",0.123158870569009,0.630068462603386
+"Oblada melanura","nppv","rises",0.295738086216992,0.348276118637524
+"Oblada melanura","mlotst","rises",0.273462848765248,0.339856451086049
+"Oblada melanura","o2","peaks in the middle",0.286367311569556,0.111600651527344
+"Oblada melanura","gebco_bathy","flat",0.311447634704237,0.297243090053454
+"Oblada melanura","gebco_slope","flat",0.303073099727277,0.304519859769763
+"Engraulis encrasicolus","thetao","mixed",0.359520717731133,0.35426504334148
+"Engraulis encrasicolus","tob","lowest in the middle",0.327931331947987,0.460456437915081
+"Engraulis encrasicolus","nppv","falls",0.244214973797227,0.207008607462016
+"Engraulis encrasicolus","mlotst","lowest in the middle",0.243650852202267,0.241442215075398
+"Engraulis encrasicolus","o2","peaks in the middle",0.0521226034778883,0.220495560126401
+"Engraulis encrasicolus","gebco_bathy","flat",0.207195952798748,0.208198176396045
+"Engraulis encrasicolus","gebco_slope","mixed",0.197144303491137,0.205198135427702
+"Spicara flexuosa","thetao","mixed",0.192974262227402,0.187944890501838
+"Spicara flexuosa","tob","rises",0.0453291025491304,0.500238632654158
+"Spicara flexuosa","nppv","rises",0.162100512953154,0.28771208295037
+"Spicara flexuosa","mlotst","falls",0.180582527548993,0.138445866345373
+"Spicara flexuosa","o2","falls",0.180404748483148,0.0623641265900982
+"Spicara flexuosa","gebco_bathy","flat",0.180889825093825,0.178856305721831
+"Spicara flexuosa","gebco_slope","flat",0.175861335105898,0.16995249761291
+"Sardina pilchardus","thetao","falls",0.340819502659312,0.178098449228888
+"Sardina pilchardus","tob","lowest in the middle",0.218678611181607,0.527656834691896
+"Sardina pilchardus","nppv","flat",0.184434093810576,0.201588182440735
+"Sardina pilchardus","mlotst","rises",0.169918103868865,0.214338022461997
+"Sardina pilchardus","o2","falls",0.11195237710497,0.0917506521675259
+"Sardina pilchardus","gebco_bathy","mixed",0.201537421567241,0.182325062084552
+"Sardina pilchardus","gebco_slope","flat",0.183687281503278,0.186297705136051
+"Cepola macrophthalma","thetao","mixed",0.412531440363661,0.400131084336479
+"Cepola macrophthalma","tob","rises",0.172911803476603,0.392068301005355
+"Cepola macrophthalma","nppv","mixed",0.27105930782841,0.276614814195467
+"Cepola macrophthalma","mlotst","falls",0.265574622503577,0.216614057060924
+"Cepola macrophthalma","o2","peaks in the middle",0.141780594516714,0.0693895460012842
+"Cepola macrophthalma","gebco_bathy","flat",0.230591767604006,0.235308905045158
+"Cepola macrophthalma","gebco_slope","flat",0.238955468650861,0.231903915803253
+"Trachurus mediterraneus","thetao","rises",0.257045824962645,0.454425363592003
+"Trachurus mediterraneus","tob","rises",0.0589937471228369,0.452949129708121
+"Trachurus mediterraneus","nppv","rises",0.217186709048385,0.276952254982421
+"Trachurus mediterraneus","mlotst","mixed",0.221249257057669,0.20212603002552
+"Trachurus mediterraneus","o2","falls",0.138676163857245,0.0885914563003477
+"Trachurus mediterraneus","gebco_bathy","flat",0.227161301923529,0.229906877354796
+"Trachurus mediterraneus","gebco_slope","flat",0.220329816406366,0.225235142562753
+"Pagellus erythrinus","thetao","falls",0.273740724039061,0.198997853269561
+"Pagellus erythrinus","tob","rises",0.144549014126454,0.509445217794001
+"Pagellus erythrinus","nppv","rises",0.157654099148351,0.265992133285895
+"Pagellus erythrinus","mlotst","mixed",0.166512738757539,0.167929948077534
+"Pagellus erythrinus","o2","falls",0.240417562802459,0.0719457301717344
+"Pagellus erythrinus","gebco_bathy","flat",0.18723440547838,0.186523997807119
+"Pagellus erythrinus","gebco_slope","flat",0.184437483432849,0.182325168875791
+"Zeus faber","thetao","falls",0.559515970907288,0.428532012963181
+"Zeus faber","tob","lowest in the middle",0.436074170634287,0.514267910874463
+"Zeus faber","nppv","rises",0.327651149694545,0.449007258275527
+"Zeus faber","mlotst","rises",0.27627533073779,0.372471402440384
+"Zeus faber","o2","falls",0.322127295023122,0.0385552770776447
+"Zeus faber","gebco_bathy","flat",0.350852858518279,0.35823937388029
+"Zeus faber","gebco_slope","flat",0.353495732089098,0.360130775084965
+"Arnoglossus laterna","thetao","falls",0.452869467345772,0.42349234364765
+"Arnoglossus laterna","tob","lowest in the middle",0.364536434514248,0.541881259631252
+"Arnoglossus laterna","nppv","mixed",0.334892120673432,0.326776076201296
+"Arnoglossus laterna","mlotst","falls",0.335391955803999,0.30722749622823
+"Arnoglossus laterna","o2","peaks in the middle",0.150388143849187,0.0656146094688033
+"Arnoglossus laterna","gebco_bathy","rises",0.267386400928269,0.305500291811757
+"Arnoglossus laterna","gebco_slope","mixed",0.292123645868129,0.280676296221861
+"Lepidorhombus boscii","thetao","falls",0.712536055329223,0.554196218708002
+"Lepidorhombus boscii","tob","falls",0.5494875151222,0.051514845659445
+"Lepidorhombus boscii","nppv","rises",0.56506949531312,0.657132904149865
+"Lepidorhombus boscii","mlotst","rises",0.251303369644957,0.653158066162555
+"Lepidorhombus boscii","o2","falls",0.587503272566761,0.0326640039548906
+"Lepidorhombus boscii","gebco_bathy","rises",0.573673569980858,0.597867251563788
+"Lepidorhombus boscii","gebco_slope","flat",0.591289123825046,0.583164551598165
+"Argentina sphyraena","thetao","falls",0.828512561823371,0.55687621815814
+"Argentina sphyraena","tob","falls",0.533512755401659,0.2620466668801
+"Argentina sphyraena","nppv","rises",0.478137002675321,0.504719377984561
+"Argentina sphyraena","mlotst","rises",0.280284425214208,0.54767818199618
+"Argentina sphyraena","o2","falls",0.542964038121164,0.0148219624438493
+"Argentina sphyraena","gebco_bathy","rises",0.462318526647086,0.507817078094116
+"Argentina sphyraena","gebco_slope","flat",0.488365279896562,0.481158160085792
+"Apogon imberbis","thetao","lowest in the middle",0.391008138691074,0.402888899849163
+"Apogon imberbis","tob","rises",0.137001244328039,0.602807396101653
+"Apogon imberbis","nppv","rises",0.292584878918194,0.458085924088606
+"Apogon imberbis","mlotst","rises",0.255035071229457,0.39713011194958
+"Apogon imberbis","o2","falls",0.310751541556078,0.00995236703487614
+"Apogon imberbis","gebco_bathy","falls",0.315220437758015,0.289475790810382
+"Apogon imberbis","gebco_slope","falls",0.32162350148255,0.292931813775952
+"Spicara smaris","thetao","falls",0.41525015736553,0.325069488178398
+"Spicara smaris","tob","rises",0.105167283238153,0.538814965190633
+"Spicara smaris","nppv","rises",0.262042505568787,0.31627108769816
+"Spicara smaris","mlotst","mixed",0.263374652973793,0.25476411997653
+"Spicara smaris","o2","falls",0.237545255922415,0.0301285140970875
+"Spicara smaris","gebco_bathy","flat",0.269578815107079,0.269952782503102
+"Spicara smaris","gebco_slope","flat",0.271909910975623,0.27083038059796
+"Macroramphosus scolopax","thetao","falls",0.804807859525062,0.58133540147052
+"Macroramphosus scolopax","tob","falls",0.679456227981046,0.432666643461678
+"Macroramphosus scolopax","nppv","rises",0.46935362773306,0.641126118564557
+"Macroramphosus scolopax","mlotst","rises",0.276001668342228,0.497262449611293
+"Macroramphosus scolopax","o2","falls",0.488641360743777,0.00591596859550912
+"Macroramphosus scolopax","gebco_bathy","rises",0.493373007400111,0.521296116214816
+"Macroramphosus scolopax","gebco_slope","flat",0.488972696792675,0.48767313544947
+"Hymenocephalus italicus","thetao","rises",0.668991930165254,0.806156217136896
+"Hymenocephalus italicus","tob","peaks in the middle",0.109712436339475,0.143173635174878
+"Hymenocephalus italicus","nppv","rises",0.678116438435665,0.793221406789033
+"Hymenocephalus italicus","mlotst","rises",0.549505936515262,0.773685969505691
+"Hymenocephalus italicus","o2","falls",0.706851235219304,0.0809603665897912
+"Hymenocephalus italicus","gebco_bathy","flat",0.771131998236068,0.772490732382702
+"Hymenocephalus italicus","gebco_slope","mixed",0.782307943637845,0.781799796991095
+"Siganus luridus","thetao","lowest in the middle",0.442888290789698,0.286741416159433
+"Siganus luridus","tob","rises",0.0915057912367487,0.515930637379697
+"Siganus luridus","nppv","rises",0.205015614937751,0.27795875331403
+"Siganus luridus","mlotst","rises",0.193476855493371,0.278496411938154
+"Siganus luridus","o2","falls",0.30501250780522,0.000830172405949257
+"Siganus luridus","gebco_bathy","mixed",0.257789523543658,0.261521473676553
+"Siganus luridus","gebco_slope","flat",0.243952498075022,0.253891034270693
+"Mullus surmuletus","thetao","falls",0.574411110322075,0.307034295210781
+"Mullus surmuletus","tob","rises",0.344406072685198,0.517637314029963
+"Mullus surmuletus","nppv","rises",0.313539113085559,0.487532407492407
+"Mullus surmuletus","mlotst","mixed",0.338842633078614,0.358663418656637
+"Mullus surmuletus","o2","falls",0.470572319510305,0.0435468011022148
+"Mullus surmuletus","gebco_bathy","mixed",0.37374653688704,0.387251865057986
+"Mullus surmuletus","gebco_slope","lowest in the middle",0.3831949549101,0.413376785587338
+"Citharus linguatula","thetao","falls",0.316619404936514,0.252130107007279
+"Citharus linguatula","tob","rises",0.0568946293247688,0.513097980138458
+"Citharus linguatula","nppv","rises",0.239989840006543,0.406647973732453
+"Citharus linguatula","mlotst","rises",0.209653813130401,0.24721578836656
+"Citharus linguatula","o2","falls",0.261494222334815,0.0264608479480025
+"Citharus linguatula","gebco_bathy","rises",0.242465894577896,0.263770317341765
+"Citharus linguatula","gebco_slope","flat",0.25958018121551,0.261631458794333
+"Chelidonichthys cuculus","thetao","falls",0.816007320506974,0.424463843003095
+"Chelidonichthys cuculus","tob","falls",0.477365361314364,0.322414492676914
+"Chelidonichthys cuculus","nppv","flat",0.362840782299922,0.374932531055694
+"Chelidonichthys cuculus","mlotst","rises",0.259830483220361,0.406548928220756
+"Chelidonichthys cuculus","o2","falls",0.422495979015595,0.00735774062160118
+"Chelidonichthys cuculus","gebco_bathy","rises",0.334353166902799,0.3662402160457
+"Chelidonichthys cuculus","gebco_slope","flat",0.360678580110348,0.365449265441071
+"Pterois miles","thetao","lowest in the middle",0.43379487603171,0.204220280213819
+"Pterois miles","tob","rises",0.0203343698069009,0.528181340806087
+"Pterois miles","nppv","flat",0.186100577852138,0.201529788374073
+"Pterois miles","mlotst","rises",0.127065508079006,0.201942289904576
+"Pterois miles","o2","falls",0.251266405413587,0.00422264161366819
+"Pterois miles","gebco_bathy","flat",0.190052205468549,0.18302897085852
+"Pterois miles","gebco_slope","flat",0.185845463867839,0.193472876108228
+"Micromesistius poutassou","thetao","falls",0.752199559566709,0.411591054345309
+"Micromesistius poutassou","tob","falls",0.614443646876275,0.014811300861909
+"Micromesistius poutassou","nppv","rises",0.601679590102471,0.669219181163914
+"Micromesistius poutassou","mlotst","rises",0.49213407068446,0.671773212813753
+"Micromesistius poutassou","o2","falls",0.599727450122502,0.0258807348425993
+"Micromesistius poutassou","gebco_bathy","rises",0.562457016724991,0.610735582801593
+"Micromesistius poutassou","gebco_slope","flat",0.608600120885893,0.596655761155953
+"Conger conger","thetao","falls",0.713803492412299,0.535970942003497
+"Conger conger","tob","lowest in the middle",0.534350535957564,0.483487001443003
+"Conger conger","nppv","rises",0.500895507005924,0.672357281499773
+"Conger conger","mlotst","falls",0.516817347760299,0.480676009785122
+"Conger conger","o2","falls",0.485668347145572,0.0429082602777688
+"Conger conger","gebco_bathy","flat",0.535076128428859,0.525103510776368
+"Conger conger","gebco_slope","flat",0.522809497825129,0.529138326201688
+"Serranus cabrilla","thetao","falls",0.757685449955148,0.207476675591007
+"Serranus cabrilla","tob","rises",0.204839519159616,0.492016078961383
+"Serranus cabrilla","nppv","rises",0.18224721793314,0.421321497967624
+"Serranus cabrilla","mlotst","rises",0.17924140303287,0.220865909160178
+"Serranus cabrilla","o2","falls",0.337864710227176,0.00224388192846985
+"Serranus cabrilla","gebco_bathy","mixed",0.258434756762428,0.249719970684534
+"Serranus cabrilla","gebco_slope","lowest in the middle",0.245226242171859,0.2637932188039
+"Coelorinchus caelorhincus","thetao","rises",0.666509246891203,0.723942535902143
+"Coelorinchus caelorhincus","tob","falls",0.877085010766325,0.136875124116818
+"Coelorinchus caelorhincus","nppv","rises",0.68623160082022,0.817489844083001
+"Coelorinchus caelorhincus","mlotst","rises",0.402290275228933,0.744857740963719
+"Coelorinchus caelorhincus","o2","falls",0.759569157594576,0.0445805945794531
+"Coelorinchus caelorhincus","gebco_bathy","flat",0.735432562631532,0.738929279664103
+"Coelorinchus caelorhincus","gebco_slope","mixed",0.743094947679971,0.750946959812549
+"Sparus aurata","thetao","lowest in the middle",0.36668536457246,0.295163789494287
+"Sparus aurata","tob","lowest in the middle",0.260670109447565,0.543744749712678
+"Sparus aurata","nppv","rises",0.225180584178278,0.307074881420525
+"Sparus aurata","mlotst","mixed",0.224277579955006,0.222064863345647
+"Sparus aurata","o2","falls",0.32598260991845,0.113992376636332
+"Sparus aurata","gebco_bathy","falls",0.246196257986995,0.214412970534425
+"Sparus aurata","gebco_slope","flat",0.243545553635214,0.245963687002508
+"Chlorophthalmus agassizi","thetao","falls",0.702846613157365,0.669715915292428
+"Chlorophthalmus agassizi","tob","falls",0.809875699165974,0.156850592706964
+"Chlorophthalmus agassizi","nppv","rises",0.665123102398302,0.748548609721058
+"Chlorophthalmus agassizi","mlotst","rises",0.471254365680769,0.715383329046574
+"Chlorophthalmus agassizi","o2","falls",0.75994403402329,0.0238648442938732
+"Chlorophthalmus agassizi","gebco_bathy","flat",0.715092856096703,0.715774945027308
+"Chlorophthalmus agassizi","gebco_slope","flat",0.71672704473987,0.711650688116607
+"Lepidopus caudatus","thetao","falls",0.786544866666879,0.616626304162373
+"Lepidopus caudatus","tob","falls",0.823457276152088,0.362604650704635
+"Lepidopus caudatus","nppv","rises",0.598831633485951,0.778230642364049
+"Lepidopus caudatus","mlotst","rises",0.556207371596114,0.657479978980077
+"Lepidopus caudatus","o2","falls",0.585170907550472,0.00992619041627603
+"Lepidopus caudatus","gebco_bathy","flat",0.615879162805541,0.627401671629005
+"Lepidopus caudatus","gebco_slope","flat",0.612983525995185,0.608654027737376
+"Symphurus nigrescens","thetao","falls",0.625025045713661,0.56190986356618
+"Symphurus nigrescens","tob","falls",0.553553153270206,0.326445743493478
+"Symphurus nigrescens","nppv","rises",0.516041825161405,0.629100256751517
+"Symphurus nigrescens","mlotst","falls",0.509016001254737,0.436616413538734
+"Symphurus nigrescens","o2","falls",0.364151046589367,0.0122058753902372
+"Symphurus nigrescens","gebco_bathy","flat",0.526400268001351,0.514554605858725
+"Symphurus nigrescens","gebco_slope","flat",0.520195517581011,0.5147950294983
+"Pagellus bogaraveo","thetao","falls",0.643799223988,0.523524058463663
+"Pagellus bogaraveo","tob","falls",0.611477112863017,0.464558172592592
+"Pagellus bogaraveo","nppv","rises",0.510545119475911,0.650767792403131
+"Pagellus bogaraveo","mlotst","rises",0.498579851528437,0.59388176965351
+"Pagellus bogaraveo","o2","falls",0.425461187362617,0.0529799023857854
+"Pagellus bogaraveo","gebco_bathy","rises",0.504216860515303,0.540827262492645
+"Pagellus bogaraveo","gebco_slope","flat",0.524578528123426,0.524683384579143
+"Gadiculus argenteus","thetao","falls",0.662179010602231,0.611258049498737
+"Gadiculus argenteus","tob","falls",0.495489653421051,0.138850905688471
+"Gadiculus argenteus","nppv","rises",0.611637353586146,0.661435692580548
+"Gadiculus argenteus","mlotst","rises",0.282210727480106,0.69089857614665
+"Gadiculus argenteus","o2","falls",0.560105769411248,0.0422970070607763
+"Gadiculus argenteus","gebco_bathy","rises",0.604579418878077,0.63093655057201
+"Gadiculus argenteus","gebco_slope","flat",0.620135233735764,0.625841213840846
+"Diplodus annularis","thetao","mixed",0.141598408901244,0.148143026134615
+"Diplodus annularis","tob","rises",0.0980437541755669,0.558883142992887
+"Diplodus annularis","nppv","rises",0.120129900235903,0.31907406361639
+"Diplodus annularis","mlotst","falls",0.16224700210485,0.141691207875315
+"Diplodus annularis","o2","falls",0.281866348711579,0.125715657184945
+"Diplodus annularis","gebco_bathy","mixed",0.174851802684791,0.160315320313844
+"Diplodus annularis","gebco_slope","flat",0.163178864148057,0.150114861835159
+"Hoplostethus mediterraneus mediterraneus","thetao","mixed",0.696696715607001,0.678312445831833
+"Hoplostethus mediterraneus mediterraneus","tob","falls",0.883185434645152,0.0493657120545581
+"Hoplostethus mediterraneus mediterraneus","nppv","rises",0.672840033979131,0.822988178998249
+"Hoplostethus mediterraneus mediterraneus","mlotst","peaks in the middle",0.505030828843113,0.711913816301797
+"Hoplostethus mediterraneus mediterraneus","o2","falls",0.809568790443549,0.0252710136430224
+"Hoplostethus mediterraneus mediterraneus","gebco_bathy","flat",0.749116062945247,0.752038556008644
+"Hoplostethus mediterraneus mediterraneus","gebco_slope","mixed",0.761108214547563,0.752439692544707
+"Trachinus draco","thetao","falls",0.445332593818012,0.212208028727163
+"Trachinus draco","tob","lowest in the middle",0.243424050842554,0.465342106970116
+"Trachinus draco","nppv","rises",0.184276112415127,0.261752685380931
+"Trachinus draco","mlotst","mixed",0.185760369604973,0.171816565092761
+"Trachinus draco","o2","falls",0.296647946935579,0.0639470294617198
+"Trachinus draco","gebco_bathy","flat",0.217666947544279,0.212882905839952
+"Trachinus draco","gebco_slope","rises",0.2124125885892,0.232717763924529
+"Lampanyctus crocodilus","thetao","lowest in the middle",0.625563482346401,0.74216276518544
+"Lampanyctus crocodilus","tob","falls",0.799979275036879,0.0198012766600144
+"Lampanyctus crocodilus","nppv","rises",0.634376787035215,0.758503749801692
+"Lampanyctus crocodilus","mlotst","rises",0.446916887510626,0.691603711740586
+"Lampanyctus crocodilus","o2","falls",0.640410834355607,0.0568771959639485
+"Lampanyctus crocodilus","gebco_bathy","mixed",0.708625853035572,0.690095092788821
+"Lampanyctus crocodilus","gebco_slope","mixed",0.712748794294002,0.702797988069604
+"Pagellus acarne","thetao","falls",0.55070838593184,0.380872190336476
+"Pagellus acarne","tob","lowest in the middle",0.444085708550971,0.502451971083268
+"Pagellus acarne","nppv","rises",0.347708426697622,0.526762888813174
+"Pagellus acarne","mlotst","falls",0.358067658614743,0.337801994738279
+"Pagellus acarne","o2","falls",0.455345136575472,0.027748241513578
+"Pagellus acarne","gebco_bathy","flat",0.373889397672993,0.381698575209966
+"Pagellus acarne","gebco_slope","flat",0.371421984003143,0.373594416844341
+"Eutrigla gurnardus","thetao","mixed",0.508608607295481,0.510206505696595
+"Eutrigla gurnardus","tob","peaks in the middle",0.204542323347763,0.240982251323239
+"Eutrigla gurnardus","nppv","falls",0.341291321275114,0.229841498143776
+"Eutrigla gurnardus","mlotst","mixed",0.220914504460452,0.209007555740793
+"Eutrigla gurnardus","o2","peaks in the middle",0.124763621278455,0.0529378609405341
+"Eutrigla gurnardus","gebco_bathy","rises",0.208671005359408,0.229033178805626
+"Eutrigla gurnardus","gebco_slope","falls",0.227039338220017,0.202821647914518
+"Lesueurigobius friesii","thetao","mixed",0.376559218376162,0.360756836368453
+"Lesueurigobius friesii","tob","mixed",0.316941507672744,0.324420538897775
+"Lesueurigobius friesii","nppv","mixed",0.398770249634552,0.405830217133023
+"Lesueurigobius friesii","mlotst","lowest in the middle",0.386303640596117,0.454385598519762
+"Lesueurigobius friesii","o2","falls",0.34152432187885,0.0825194914203241
+"Lesueurigobius friesii","gebco_bathy","rises",0.259949334486065,0.289660809224878
+"Lesueurigobius friesii","gebco_slope","falls",0.270770690317574,0.246660214967146
+"Trigla lyra","thetao","falls",0.783902791756829,0.425686481951912
+"Trigla lyra","tob","falls",0.565186243802027,0.529169195706088
+"Trigla lyra","nppv","rises",0.482642841120614,0.584070049213533
+"Trigla lyra","mlotst","rises",0.278707787447183,0.537747305321483
+"Trigla lyra","o2","falls",0.392015931869015,0.018672835823881
+"Trigla lyra","gebco_bathy","rises",0.478984666765457,0.541145191528274
+"Trigla lyra","gebco_slope","mixed",0.518035399168162,0.52910767198177
+"Fistularia commersonii","thetao","falls",0.239477585198231,0.207081013105792
+"Fistularia commersonii","tob","rises",0.0345968319015467,0.537170949789926
+"Fistularia commersonii","nppv","rises",0.183315210188301,0.257278259787567
+"Fistularia commersonii","mlotst","mixed",0.199250075029795,0.216503689121419
+"Fistularia commersonii","o2","falls",0.31920661648496,0.0217578766892445
+"Fistularia commersonii","gebco_bathy","mixed",0.229908557474728,0.22302994965878
+"Fistularia commersonii","gebco_slope","flat",0.210307292367686,0.219308533541384
+"Labrus merula","thetao","falls",0.287935658377654,0.194405075425719
+"Labrus merula","tob","rises",0.0809017890699821,0.501956764933266
+"Labrus merula","nppv","peaks in the middle",0.175046220879248,0.397911783853338
+"Labrus merula","mlotst","mixed",0.200881485713398,0.198354227512473
+"Labrus merula","o2","falls",0.404406795488737,0.0385055532588902
+"Labrus merula","gebco_bathy","falls",0.197721533637064,0.174906737250704
+"Labrus merula","gebco_slope","falls",0.217357567987914,0.194544257049196
+"Nezumia sclerorhynchus","thetao","lowest in the middle",0.667386884373726,0.647308791090565
+"Nezumia sclerorhynchus","tob","falls",0.71335419623397,0.00674751990337026
+"Nezumia sclerorhynchus","nppv","rises",0.583295191799146,0.690131418992863
+"Nezumia sclerorhynchus","mlotst","peaks in the middle",0.0484220840637862,0.593091119557992
+"Nezumia sclerorhynchus","o2","falls",0.626037534649087,0.00595130076769076
+"Nezumia sclerorhynchus","gebco_bathy","flat",0.65147481863511,0.643880182585445
+"Nezumia sclerorhynchus","gebco_slope","mixed",0.654310862371088,0.634369126811825
+"Parupeneus forsskali","thetao","falls",0.814456736578544,0.0306966888864744
+"Parupeneus forsskali","tob","rises",0.000145523635771023,0.693254111279406
+"Parupeneus forsskali","nppv","rises",0.00302746605832358,0.0386839109533907
+"Parupeneus forsskali","mlotst","mixed",0.0139462335399366,0.0244203758044362
+"Parupeneus forsskali","o2","falls",0.089671641152256,5.48294435215257e-06
+"Parupeneus forsskali","gebco_bathy","flat",0.0345400995534063,0.0284048692609013
+"Parupeneus forsskali","gebco_slope","flat",0.0309083996789635,0.0406837449306307
+"Sciaena umbra","thetao","rises",0.259497793294276,0.347030313756353
+"Sciaena umbra","tob","lowest in the middle",0.419814061841294,0.539084435499114
+"Sciaena umbra","nppv","rises",0.216105535007057,0.568104765966778
+"Sciaena umbra","mlotst","rises",0.271452782568067,0.341349785241218
+"Sciaena umbra","o2","mixed",0.306939659917354,0.318011695721361
+"Sciaena umbra","gebco_bathy","falls",0.326138178662222,0.257036684753959
+"Sciaena umbra","gebco_slope","flat",0.310997308490045,0.318447248390615
+"Blennius ocellaris","thetao","falls",0.550348412731464,0.28395344647211
+"Blennius ocellaris","tob","lowest in the middle",0.311610572297939,0.511285721106072
+"Blennius ocellaris","nppv","rises",0.227286614534019,0.311476363343535
+"Blennius ocellaris","mlotst","falls",0.165709069338848,0.145276713700074
+"Blennius ocellaris","o2","falls",0.22129982420605,0.0279039890438841
+"Blennius ocellaris","gebco_bathy","flat",0.254125001644473,0.241246427180061
+"Blennius ocellaris","gebco_slope","mixed",0.239159876844094,0.258718842527753
+"Callionymus maculatus","thetao","falls",0.502231059012527,0.262423439239669
+"Callionymus maculatus","tob","rises",0.282471330962321,0.376468271847373
+"Callionymus maculatus","nppv","falls",0.341329773008561,0.25805308124664
+"Callionymus maculatus","mlotst","falls",0.316036118928074,0.281470256999275
+"Callionymus maculatus","o2","falls",0.128286510338408,0.0322271103470623
+"Callionymus maculatus","gebco_bathy","rises",0.253243114444335,0.275036146814018
+"Callionymus maculatus","gebco_slope","mixed",0.266213430163439,0.265960016221887
+"Scorpaena notata","thetao","falls",0.381192117026424,0.349272503517307
+"Scorpaena notata","tob","rises",0.10665668929651,0.529809737088536
+"Scorpaena notata","nppv","rises",0.198084915341301,0.275005198939914
+"Scorpaena notata","mlotst","falls",0.189929054740749,0.161147471275706
+"Scorpaena notata","o2","falls",0.103174914346893,0.0438623414592183
+"Scorpaena notata","gebco_bathy","flat",0.206304378932846,0.19916053083627
+"Scorpaena notata","gebco_slope","flat",0.207239586397921,0.211460803881057
+"Lophius piscatorius","thetao","falls",0.7384850436544,0.394761683303118
+"Lophius piscatorius","tob","falls",0.445203515464801,0.216828917390951
+"Lophius piscatorius","nppv","rises",0.4109360363636,0.5317054980612
+"Lophius piscatorius","mlotst","rises",0.41117746741783,0.437094200770004
+"Lophius piscatorius","o2","falls",0.336910072692404,0.0196296211370825
+"Lophius piscatorius","gebco_bathy","mixed",0.446831226305009,0.454895308501606
+"Lophius piscatorius","gebco_slope","mixed",0.445349104667523,0.461255129434282
+"Trigloporus lastoviza","thetao","falls",0.306511532134277,0.161060507473944
+"Trigloporus lastoviza","tob","rises",0.11549593949186,0.508014349906749
+"Trigloporus lastoviza","nppv","rises",0.176937801625059,0.3232877869654
+"Trigloporus lastoviza","mlotst","falls",0.15573851903552,0.131116506675555
+"Trigloporus lastoviza","o2","falls",0.429525981896541,0.0254202564968432
+"Trigloporus lastoviza","gebco_bathy","flat",0.224893485234138,0.220466011165911
+"Trigloporus lastoviza","gebco_slope","rises",0.216764739342841,0.240738028399316
+"Parablennius gattorugine","thetao","lowest in the middle",0.337768346093886,0.287297084777638
+"Parablennius gattorugine","tob","rises",0.0651834717106457,0.686831146363385
+"Parablennius gattorugine","nppv","rises",0.221188501183164,0.274454670566284
+"Parablennius gattorugine","mlotst","rises",0.179674386847594,0.246824488117292
+"Parablennius gattorugine","o2","peaks in the middle",0.166294570968575,0.156356178742004
+"Parablennius gattorugine","gebco_bathy","falls",0.248497577631924,0.198794114777816
+"Parablennius gattorugine","gebco_slope","falls",0.22828793996592,0.203885628519774
+"Uranoscopus scaber","thetao","falls",0.558076994440675,0.193716772410326
+"Uranoscopus scaber","tob","peaks in the middle",0.068017923421376,0.401242134105874
+"Uranoscopus scaber","nppv","rises",0.175359149780346,0.290022868822432
+"Uranoscopus scaber","mlotst","falls",0.204317895682438,0.160885936253001
+"Uranoscopus scaber","o2","falls",0.345101196871065,0.02118825097629
+"Uranoscopus scaber","gebco_bathy","mixed",0.218685365099345,0.215128003356998
+"Uranoscopus scaber","gebco_slope","rises",0.212623264360793,0.242966695795586
+"Deltentosteus quadrimaculatus","thetao","falls",0.376387526046637,0.203904446718585
+"Deltentosteus quadrimaculatus","tob","lowest in the middle",0.392184287233914,0.559116287704554
+"Deltentosteus quadrimaculatus","nppv","rises",0.182166677543479,0.391019305558988
+"Deltentosteus quadrimaculatus","mlotst","mixed",0.149486581502094,0.168078621500027
+"Deltentosteus quadrimaculatus","o2","falls",0.202009075204468,0.0292561681205509
+"Deltentosteus quadrimaculatus","gebco_bathy","rises",0.228553832417724,0.250612956846354
+"Deltentosteus quadrimaculatus","gebco_slope","rises",0.23520254749091,0.255517595365403
+"Symphodus roissali","thetao","falls",0.301035998142899,0.259963449377468
+"Symphodus roissali","tob","rises",0.205228096111027,0.685181248659522
+"Symphodus roissali","nppv","rises",0.245463649181382,0.36220676120699
+"Symphodus roissali","mlotst","mixed",0.237307324257952,0.24716480785417
+"Symphodus roissali","o2","rises",0.236923380319026,0.351770486328447
+"Symphodus roissali","gebco_bathy","mixed",0.266373416015914,0.253616141744469
+"Symphodus roissali","gebco_slope","falls",0.267627936876227,0.231129077291399
+"Dicologlossa cuneata","thetao","lowest in the middle",0.209961652211589,0.0654487052142911
+"Dicologlossa cuneata","tob","lowest in the middle",0.152350998663952,0.146540912046571
+"Dicologlossa cuneata","nppv","rises",0.0272634444763532,0.103841002867534
+"Dicologlossa cuneata","mlotst","falls",0.0726137934883954,0.0254098849698119
+"Dicologlossa cuneata","o2","peaks in the middle",0.0377958913090705,0.00470226181464236
+"Dicologlossa cuneata","gebco_bathy","flat",0.0531949923636823,0.0411700380309871
+"Dicologlossa cuneata","gebco_slope","flat",0.0475661335133553,0.0417206454684269
+"Chelidonichthys lucerna","thetao","falls",0.376863536473836,0.275432258703339
+"Chelidonichthys lucerna","tob","rises",0.15545917994371,0.536007265388016
+"Chelidonichthys lucerna","nppv","flat",0.259233149414732,0.257888492451854
+"Chelidonichthys lucerna","mlotst","rises",0.263213388259991,0.293872323698667
+"Chelidonichthys lucerna","o2","peaks in the middle",0.170448954795127,0.174916983377339
+"Chelidonichthys lucerna","gebco_bathy","rises",0.234586476581309,0.257962848118038
+"Chelidonichthys lucerna","gebco_slope","mixed",0.256407608255467,0.23884044490935
+"Peristedion cataphractum","thetao","lowest in the middle",0.807322887427652,0.692460773554464
+"Peristedion cataphractum","tob","peaks in the middle",0.219980280717792,0.184575237442026
+"Peristedion cataphractum","nppv","rises",0.492124139925966,0.73380680707532
+"Peristedion cataphractum","mlotst","rises",0.404180516989006,0.600615750580807
+"Peristedion cataphractum","o2","falls",0.59818038154606,0.0030873537333399
+"Peristedion cataphractum","gebco_bathy","flat",0.593405325216545,0.596509922416717
+"Peristedion cataphractum","gebco_slope","mixed",0.59648687134872,0.610233133295952
+"Arnoglossus thori","thetao","falls",0.572881245553665,0.341507939418505
+"Arnoglossus thori","tob","rises",0.0649343334992678,0.478074939629525
+"Arnoglossus thori","nppv","rises",0.177346648972678,0.267165019700371
+"Arnoglossus thori","mlotst","rises",0.0959645860350106,0.178918858669814
+"Arnoglossus thori","o2","falls",0.203519650023244,0.0672353090159888
+"Arnoglossus thori","gebco_bathy","mixed",0.210755168979098,0.204381388212131
+"Arnoglossus thori","gebco_slope","rises",0.217326985382072,0.241638248026564
+"Stomias boa boa","thetao","rises",0.655221386933933,0.787809710533382
+"Stomias boa boa","tob","peaks in the middle",0.669453562599921,0.000373722489952844
+"Stomias boa boa","nppv","rises",0.686268738745215,0.871878863193467
+"Stomias boa boa","mlotst","peaks in the middle",0.630660559822358,0.593869797066354
+"Stomias boa boa","o2","falls",0.588482968692973,0.0224161742501409
+"Stomias boa boa","gebco_bathy","flat",0.725202286003833,0.72163216239021
+"Stomias boa boa","gebco_slope","mixed",0.731599683466646,0.728090005895895
+"Gaidropsarus biscayensis","thetao","falls",0.566055600538646,0.204321727352213
+"Gaidropsarus biscayensis","tob","falls",0.473248380820206,0.0992379039482163
+"Gaidropsarus biscayensis","nppv","rises",0.522494002150623,0.59892696291468
+"Gaidropsarus biscayensis","mlotst","falls",0.594232047468374,0.332355303539342
+"Gaidropsarus biscayensis","o2","rises",0.011667623476522,0.039803463766964
+"Gaidropsarus biscayensis","gebco_bathy","rises",0.45386945256174,0.483348026698252
+"Gaidropsarus biscayensis","gebco_slope","falls",0.441393591611578,0.40944220755434
+"Atherina boyeri","thetao","falls",0.265331075024565,0.201012497367861
+"Atherina boyeri","tob","rises",0.304101624610046,0.721236648364814
+"Atherina boyeri","nppv","rises",0.196510467893461,0.266716421375913
+"Atherina boyeri","mlotst","rises",0.150649989905123,0.299520219892978
+"Atherina boyeri","o2","rises",0.182861000948028,0.317196860468487
+"Atherina boyeri","gebco_bathy","mixed",0.183777233589134,0.195491467925423
+"Atherina boyeri","gebco_slope","falls",0.205076198293605,0.167245554951815
+"Scomber scombrus","thetao","lowest in the middle",0.187310472531254,0.258274608157091
+"Scomber scombrus","tob","rises",0.152274445747334,0.396427116352981
+"Scomber scombrus","nppv","rises",0.167523581030929,0.203159427263579
+"Scomber scombrus","mlotst","mixed",0.14472480810542,0.150154127115126
+"Scomber scombrus","o2","peaks in the middle",0.0204839067812251,0.119133631592153
+"Scomber scombrus","gebco_bathy","mixed",0.131120643065747,0.14547216620088
+"Scomber scombrus","gebco_slope","flat",0.14862533471656,0.156675069267449
+"Chelon labrosus","thetao","falls",0.281928305194029,0.130878703060321
+"Chelon labrosus","tob","rises",0.0728188364296349,0.634804266752845
+"Chelon labrosus","nppv","rises",0.165394487872356,0.376701145088044
+"Chelon labrosus","mlotst","rises",0.146975653208391,0.17168137041134
+"Chelon labrosus","o2","falls",0.298237270373135,0.0791821650753349
+"Chelon labrosus","gebco_bathy","falls",0.181259794842661,0.138695160620674
+"Chelon labrosus","gebco_slope","flat",0.182717547223007,0.177488184877903
+"Lepidotrigla dieuzeidei","thetao","falls",0.845849963046314,0.239831112753236
+"Lepidotrigla dieuzeidei","tob","rises",0.216876646139987,0.477926304003045
+"Lepidotrigla dieuzeidei","nppv","rises",0.336418987556632,0.452751786632195
+"Lepidotrigla dieuzeidei","mlotst","rises",0.154658632087121,0.425476433221102
+"Lepidotrigla dieuzeidei","o2","falls",0.620884666621277,0.00915697564288678
+"Lepidotrigla dieuzeidei","gebco_bathy","flat",0.368745240675663,0.3746376403226
+"Lepidotrigla dieuzeidei","gebco_slope","flat",0.360779082832509,0.367105215748868
+"Hippocampus guttulatus","thetao","lowest in the middle",0.33829799614908,0.686247184504059
+"Hippocampus guttulatus","tob","rises",0.349448305914332,0.552454405666952
+"Hippocampus guttulatus","nppv","rises",0.354561118937492,0.417278495972607
+"Hippocampus guttulatus","mlotst","falls",0.373091708744522,0.317892766735632
+"Hippocampus guttulatus","o2","rises",0.234044842869506,0.50584968753251
+"Hippocampus guttulatus","gebco_bathy","rises",0.312139595667618,0.356890027706138
+"Hippocampus guttulatus","gebco_slope","flat",0.359787824750801,0.350723559733037
+"Symphodus ocellatus","thetao","lowest in the middle",0.290917134697784,0.372262873739821
+"Symphodus ocellatus","tob","rises",0.336894883789017,0.735578479821249
+"Symphodus ocellatus","nppv","peaks in the middle",0.27518261625267,0.355374902203506
+"Symphodus ocellatus","mlotst","peaks in the middle",0.248511016745754,0.27613872140454
+"Symphodus ocellatus","o2","rises",0.167690488890068,0.496201081823376
+"Symphodus ocellatus","gebco_bathy","peaks in the middle",0.208474562859426,0.245603706069599
+"Symphodus ocellatus","gebco_slope","flat",0.297405159486281,0.284117635491441
+"Nettastoma melanurum","thetao","lowest in the middle",0.818575348504201,0.729009227038705
+"Nettastoma melanurum","tob","peaks in the middle",0.209363508971226,0.118968788424144
+"Nettastoma melanurum","nppv","rises",0.641325685068073,0.772770450926841
+"Nettastoma melanurum","mlotst","peaks in the middle",0.517585699460979,0.654780216470881
+"Nettastoma melanurum","o2","falls",0.750760530593152,2.84305609969631e-05
+"Nettastoma melanurum","gebco_bathy","flat",0.739804371116933,0.727062885954483
+"Nettastoma melanurum","gebco_slope","mixed",0.736457362530868,0.736073469526838
+"Trachurus picturatus","thetao","falls",0.653962129187122,0.399454437744584
+"Trachurus picturatus","tob","lowest in the middle",0.646221903751811,0.510752873788501
+"Trachurus picturatus","nppv","rises",0.474795916065957,0.635082596263356
+"Trachurus picturatus","mlotst","rises",0.45671595775987,0.514225754339904
+"Trachurus picturatus","o2","falls",0.474741577372307,0.032529188706729
+"Trachurus picturatus","gebco_bathy","flat",0.49080528102115,0.494796424188848
+"Trachurus picturatus","gebco_slope","falls",0.483910883761663,0.452712700362391
+"Gobius niger","thetao","falls",0.197898317790266,0.11958083237638
+"Gobius niger","tob","rises",0.13227625454134,0.478339596009195
+"Gobius niger","nppv","rises",0.101687032174236,0.290706072313728
+"Gobius niger","mlotst","falls",0.143962922592921,0.0741830702762253
+"Gobius niger","o2","falls",0.251230836839799,0.114728304006856
+"Gobius niger","gebco_bathy","falls",0.142266790537364,0.111216795818625
+"Gobius niger","gebco_slope","flat",0.127122314266616,0.120734616192452
+"Argyropelecus hemigymnus","thetao","rises",0.305546930034993,0.42224841090289
+"Argyropelecus hemigymnus","tob","falls",0.396974411238898,0.00642694794796981
+"Argyropelecus hemigymnus","nppv","peaks in the middle",0.367492683380414,0.604686941423546
+"Argyropelecus hemigymnus","mlotst","rises",0.3860465151031,0.420423484232836
+"Argyropelecus hemigymnus","o2","falls",0.402264171812822,0.0160368183166692
+"Argyropelecus hemigymnus","gebco_bathy","falls",0.457234008612335,0.435549670213243
+"Argyropelecus hemigymnus","gebco_slope","flat",0.451885952848889,0.446058810192576
+"Lepidorhombus whiffiagonis","thetao","falls",0.75323928281282,0.65076810180683
+"Lepidorhombus whiffiagonis","tob","falls",0.704447610211587,0.0711752884471442
+"Lepidorhombus whiffiagonis","nppv","falls",0.600101214255243,0.347098449753427
+"Lepidorhombus whiffiagonis","mlotst","rises",0.340125705624363,0.600998632781063
+"Lepidorhombus whiffiagonis","o2","falls",0.607060363939385,0.0509600850332377
+"Lepidorhombus whiffiagonis","gebco_bathy","rises",0.540207751773174,0.6020848036575
+"Lepidorhombus whiffiagonis","gebco_slope","mixed",0.575064773699106,0.593523216136755
+"Synchiropus phaeton","thetao","lowest in the middle",0.59077509468508,0.793036536571371
+"Synchiropus phaeton","tob","peaks in the middle",0.0962961542817148,0.1429873161775
+"Synchiropus phaeton","nppv","rises",0.452209240724615,0.75800148505261
+"Synchiropus phaeton","mlotst","rises",0.317471783726164,0.647607974071948
+"Synchiropus phaeton","o2","falls",0.583383640629007,0.0247197476600076
+"Synchiropus phaeton","gebco_bathy","rises",0.594418803142903,0.614681312402782
+"Synchiropus phaeton","gebco_slope","mixed",0.622562008859542,0.606125925455962
+"Epigonus denticulatus","thetao","falls",0.1369641808963,0.0551953731192711
+"Epigonus denticulatus","tob","peaks in the middle",0.102942878617091,2.12736171705738e-05
+"Epigonus denticulatus","nppv","peaks in the middle",0.118734984831463,0.257259033765524
+"Epigonus denticulatus","mlotst","falls",0.192940364789266,0.0928583097540366
+"Epigonus denticulatus","o2","falls",0.117977598983918,0.00684493885056282
+"Epigonus denticulatus","gebco_bathy","flat",0.146483229553814,0.137076498273148
+"Epigonus denticulatus","gebco_slope","flat",0.14548010820977,0.14099183904642
+"Glossanodon leioglossus","thetao","rises",0.590248908474316,0.640768971480523
+"Glossanodon leioglossus","tob","peaks in the middle",0.0827250441061023,0.00530248586766695
+"Glossanodon leioglossus","nppv","rises",0.461591036105986,0.84893841296137
+"Glossanodon leioglossus","mlotst","falls",0.368964376202578,0.278675216740634
+"Glossanodon leioglossus","o2","falls",0.310864784608758,0.000359053707296312
+"Glossanodon leioglossus","gebco_bathy","rises",0.580447363847557,0.608193270512076
+"Glossanodon leioglossus","gebco_slope","falls",0.577837648730943,0.543518501361074
+"Molva dypterygia","thetao","rises",0.451084878358163,0.703501305661941
+"Molva dypterygia","tob","peaks in the middle",0.13210803387661,0.0040332073792125
+"Molva dypterygia","nppv","rises",0.694442579331776,0.72392036265458
+"Molva dypterygia","mlotst","rises",0.526866597490411,0.570827718767992
+"Molva dypterygia","o2","rises",0.219009439593199,0.23947061724409
+"Molva dypterygia","gebco_bathy","flat",0.705896078191994,0.710952117070989
+"Molva dypterygia","gebco_slope","falls",0.712769632415373,0.691215200769913
+"Salaria pavo","thetao","lowest in the middle",0.35900187704131,0.283196698160008
+"Salaria pavo","tob","rises",0.162232793294196,0.753837320936631
+"Salaria pavo","nppv","flat",0.220743963198098,0.2137455049326
+"Salaria pavo","mlotst","peaks in the middle",0.175872558549539,0.184223200441318
+"Salaria pavo","o2","rises",0.169099107064787,0.395815322384167
+"Salaria pavo","gebco_bathy","falls",0.242952617615687,0.146402249476689
+"Salaria pavo","gebco_slope","falls",0.230587944337603,0.178184206591664
+"Arnoglossus rueppelii","thetao","falls",0.818223706923049,0.387081568214244
+"Arnoglossus rueppelii","tob","falls",0.545670106231386,0.480218530538737
+"Arnoglossus rueppelii","nppv","rises",0.438496049826591,0.672119232999582
+"Arnoglossus rueppelii","mlotst","rises",0.23642966394701,0.495202211716228
+"Arnoglossus rueppelii","o2","falls",0.704184719687823,0.00529557609774095
+"Arnoglossus rueppelii","gebco_bathy","rises",0.48773699533729,0.510856819847652
+"Arnoglossus rueppelii","gebco_slope","falls",0.505788154284557,0.483771305790738
+"Gobius cobitis","thetao","falls",0.445686590418332,0.215121251548329
+"Gobius cobitis","tob","rises",0.0954901737452127,0.700039085088038
+"Gobius cobitis","nppv","mixed",0.220336031211091,0.231984974552326
+"Gobius cobitis","mlotst","rises",0.173868450596922,0.284173170276648
+"Gobius cobitis","o2","lowest in the middle",0.236252746832809,0.253155446750062
+"Gobius cobitis","gebco_bathy","falls",0.22143485073105,0.171213735119258
+"Gobius cobitis","gebco_slope","falls",0.230534413196516,0.183384578488867
+"Sprattus sprattus","thetao","falls",0.191173520469316,0.0241243171569451
+"Sprattus sprattus","tob","rises",0.051805378239561,0.180958195029643
+"Sprattus sprattus","nppv","falls",0.0652511453289327,0.0292324152791019
+"Sprattus sprattus","mlotst","falls",0.082258606850409,0.0237047461720637
+"Sprattus sprattus","o2","peaks in the middle",0.031896346685591,0.280429594145998
+"Sprattus sprattus","gebco_bathy","flat",0.0375526256536563,0.0473988067217301
+"Sprattus sprattus","gebco_slope","flat",0.0471673141586708,0.0467568928037035
+"Notacanthus bonaparte","thetao","falls",0.77740200438599,0.561199594757571
+"Notacanthus bonaparte","tob","falls",0.894214768757823,1.41815626683847e-05
+"Notacanthus bonaparte","nppv","rises",0.768661136194672,0.846604932342627
+"Notacanthus bonaparte","mlotst","falls",0.756957485594271,0.735039569459029
+"Notacanthus bonaparte","o2","falls",0.573511785754061,0.0368694132782561
+"Notacanthus bonaparte","gebco_bathy","flat",0.801547002221713,0.807662824822526
+"Notacanthus bonaparte","gebco_slope","flat",0.810463227852032,0.803496106137426
+"Symphodus rostratus","thetao","rises",0.126073364197113,0.307601204328447
+"Symphodus rostratus","tob","rises",0.061829038119985,0.683807776865536
+"Symphodus rostratus","nppv","rises",0.200137208835777,0.491542240969166
+"Symphodus rostratus","mlotst","mixed",0.1903685026244,0.198922435448657
+"Symphodus rostratus","o2","falls",0.243657604352788,0.0305357064690114
+"Symphodus rostratus","gebco_bathy","mixed",0.222188839537431,0.218748029274972
+"Symphodus rostratus","gebco_slope","falls",0.233691846326949,0.204378323568387
+"Scorpaena scrofa","thetao","falls",0.724741978372431,0.29891952119544
+"Scorpaena scrofa","tob","rises",0.281620939628162,0.607603148312426
+"Scorpaena scrofa","nppv","rises",0.285319919182707,0.359337513421751
+"Scorpaena scrofa","mlotst","rises",0.234360756233198,0.269908511650944
+"Scorpaena scrofa","o2","falls",0.390943761869075,0.0309011442255054
+"Scorpaena scrofa","gebco_bathy","rises",0.301078636044808,0.326453825917341
+"Scorpaena scrofa","gebco_slope","mixed",0.327112528412087,0.33907617597145
+"Merlangius merlangus","thetao","rises",0.0116964322400053,0.0517447550623444
+"Merlangius merlangus","tob","rises",0.00629092446750216,0.0393172523837338
+"Merlangius merlangus","nppv","falls",0.0442563128754426,0.00206511445040249
+"Merlangius merlangus","mlotst","flat",0.0330424950532341,0.01843891798575
+"Merlangius merlangus","o2","rises",0.017137110902706,0.782385851798983
+"Merlangius merlangus","gebco_bathy","flat",0.0179693504169599,0.0160316202298614
+"Merlangius merlangus","gebco_slope","flat",0.0198216947952749,0.0163970213790576
+"Scorpaena maderensis","thetao","falls",0.243806188999128,0.210144932098517
+"Scorpaena maderensis","tob","rises",0.0268259315106674,0.648219654440434
+"Scorpaena maderensis","nppv","rises",0.196072769677664,0.383464016329917
+"Scorpaena maderensis","mlotst","rises",0.173672386528596,0.238811332292655
+"Scorpaena maderensis","o2","falls",0.22972680025613,0.00557797859591705
+"Scorpaena maderensis","gebco_bathy","falls",0.22641399445722,0.20021217278726
+"Scorpaena maderensis","gebco_slope","falls",0.222601491414873,0.171278647932365
+"Labrus viridis","thetao","lowest in the middle",0.307849911097931,0.449328857588798
+"Labrus viridis","tob","rises",0.331533907549977,0.503970931433468
+"Labrus viridis","nppv","peaks in the middle",0.174971788113532,0.547244121723609
+"Labrus viridis","mlotst","rises",0.220408719849606,0.248034833605486
+"Labrus viridis","o2","falls",0.294814750201938,0.0621442641119458
+"Labrus viridis","gebco_bathy","falls",0.253557191369883,0.185436738596076
+"Labrus viridis","gebco_slope","falls",0.249500661943214,0.204318495269633
+"Gobius cruentatus","thetao","lowest in the middle",0.248801465837729,0.394072287440084
+"Gobius cruentatus","tob","rises",0.184734765898903,0.771853613168817
+"Gobius cruentatus","nppv","falls",0.188593326900319,0.13682836569551
+"Gobius cruentatus","mlotst","rises",0.14294728517651,0.165677813385494
+"Gobius cruentatus","o2","rises",0.0927004017970065,0.423712129205944
+"Gobius cruentatus","gebco_bathy","mixed",0.0901128077145308,0.0978530324507015
+"Gobius cruentatus","gebco_slope","falls",0.202194913485663,0.124469281134735
+"Argyrosomus regius","thetao","falls",0.129089138924835,0.00162208594385471
+"Argyrosomus regius","tob","rises",0.000499180531488189,0.111595746622994
+"Argyrosomus regius","nppv","flat",0.00182039038143067,0.0106791706865042
+"Argyrosomus regius","mlotst","flat",0.00388046744092656,0.000846203533090258
+"Argyrosomus regius","o2","flat",0.00589511686317205,0.000341779044616807
+"Argyrosomus regius","gebco_bathy","flat",0.00396143542185286,0.00284290757582403
+"Argyrosomus regius","gebco_slope","flat",0.0032713310822319,0.00285514929351997
+"Diplodus cervinus","thetao","falls",0.0785803971084942,0.00425246662571792
+"Diplodus cervinus","tob","rises",1.01046159283421e-06,0.0294847747245537
+"Diplodus cervinus","nppv","peaks in the middle",0.00241335145070976,0.196169432790843
+"Diplodus cervinus","mlotst","flat",0.0213906077006548,0.00809952096024466
+"Diplodus cervinus","o2","mixed",0.01895958748823,0.000241238935266856
+"Diplodus cervinus","gebco_bathy","flat",0.0162576955193853,0.00960421686855407
+"Diplodus cervinus","gebco_slope","flat",0.0125310112774472,0.013768441213888
+"Diplodus cervinus cervinus","thetao","rises",0.08937646079601,0.147893482604099
+"Diplodus cervinus cervinus","tob","peaks in the middle",0.047837957240603,0.0472877157084472
+"Diplodus cervinus cervinus","nppv","rises",0.027442735837048,0.647965635624697
+"Diplodus cervinus cervinus","mlotst","falls",0.0993736944632141,0.0747232859900191
+"Diplodus cervinus cervinus","o2","falls",0.267363919985673,0.0156239930387469
+"Diplodus cervinus cervinus","gebco_bathy","falls",0.0765997371444912,0.0564012962557601
+"Diplodus cervinus cervinus","gebco_slope","flat",0.0738771687799733,0.0674203067096569
+"Scorpaena elongata","thetao","falls",0.649771567885227,0.622837728745334
+"Scorpaena elongata","tob","falls",0.515017501696242,0.239071999288254
+"Scorpaena elongata","nppv","rises",0.432213768833466,0.691622380345889
+"Scorpaena elongata","mlotst","rises",0.249086195354448,0.548511846826783
+"Scorpaena elongata","o2","falls",0.50611044654809,0.00720711808072834
+"Scorpaena elongata","gebco_bathy","rises",0.460740775259678,0.504303351959171
+"Scorpaena elongata","gebco_slope","rises",0.482189137221825,0.505141758650398
+"Parablennius incognitus","thetao","falls",0.249390691702376,0.109382620796432
+"Parablennius incognitus","tob","rises",0.0441148025016128,0.782301664106287
+"Parablennius incognitus","nppv","flat",0.136984155517516,0.148024785479605
+"Parablennius incognitus","mlotst","mixed",0.0840095974146838,0.10066554031152
+"Parablennius incognitus","o2","rises",0.0928234468749637,0.203728969108879
+"Parablennius incognitus","gebco_bathy","falls",0.13323971233237,0.0903647722822338
+"Parablennius incognitus","gebco_slope","flat",0.138520627367663,0.13542981062703
+"Chauliodus sloani","thetao","lowest in the middle",0.70639481879918,0.747045656443634
+"Chauliodus sloani","tob","falls",0.812841817328948,0.0799025584367072
+"Chauliodus sloani","nppv","rises",0.679614013239545,0.80676382780709
+"Chauliodus sloani","mlotst","rises",0.561779729777487,0.734399663510353
+"Chauliodus sloani","o2","falls",0.58417159157951,0.0222190901284508
+"Chauliodus sloani","gebco_bathy","flat",0.692421485516128,0.686611191984339
+"Chauliodus sloani","gebco_slope","falls",0.698827148551188,0.676934752711577
+"Solea solea","thetao","lowest in the middle",0.22927935541427,0.114189773099085
+"Solea solea","tob","lowest in the middle",0.133844485978776,0.519879472745147
+"Solea solea","nppv","rises",0.0516495172479662,0.126791603796677
+"Solea solea","mlotst","mixed",0.0619824315144454,0.0756682075672071
+"Solea solea","o2","mixed",0.051567665969599,0.0409310993858036
+"Solea solea","gebco_bathy","flat",0.0893256574638014,0.0797655720471196
+"Solea solea","gebco_slope","flat",0.0792970320228818,0.0816733887607436
+"Epinephelus costae","thetao","mixed",0.162588802508684,0.15873677319604
+"Epinephelus costae","tob","rises",0.038864949010129,0.475921061507456
+"Epinephelus costae","nppv","peaks in the middle",0.162590857742404,0.392294207686127
+"Epinephelus costae","mlotst","falls",0.22037897672774,0.158239836249552
+"Epinephelus costae","o2","falls",0.277365063263135,0.0161008466703897
+"Epinephelus costae","gebco_bathy","falls",0.233626064653493,0.197553112670595
+"Epinephelus costae","gebco_slope","mixed",0.238501118742973,0.235564165738301
+"Ceratoscopelus maderensis","thetao","rises",0.420489525888026,0.759606353636008
+"Ceratoscopelus maderensis","tob","falls",0.828585744705655,0.0294370738719603
+"Ceratoscopelus maderensis","nppv","rises",0.633579294565976,0.856944084294407
+"Ceratoscopelus maderensis","mlotst","rises",0.447104992977817,0.577530726234276
+"Ceratoscopelus maderensis","o2","falls",0.552894285331068,0.0432331524813348
+"Ceratoscopelus maderensis","gebco_bathy","rises",0.639317442967702,0.660321782326784
+"Ceratoscopelus maderensis","gebco_slope","mixed",0.671075444370825,0.653016576578272
+"Pagrus pagrus","thetao","rises",0.340812672060452,0.406539990219953
+"Pagrus pagrus","tob","lowest in the middle",0.434106765376966,0.525819984843065
+"Pagrus pagrus","nppv","rises",0.250636329749361,0.550606670785118
+"Pagrus pagrus","mlotst","falls",0.406730192925808,0.292267341614728
+"Pagrus pagrus","o2","falls",0.390206701667836,0.0322286895132552
+"Pagrus pagrus","gebco_bathy","falls",0.344885044171419,0.298599339368867
+"Pagrus pagrus","gebco_slope","mixed",0.317425499444564,0.305474117378071
+"Scorpaena porcus","thetao","falls",0.327741935545663,0.152940651230079
+"Scorpaena porcus","tob","rises",0.209665071811713,0.550415865100641
+"Scorpaena porcus","nppv","rises",0.185469630533209,0.259910947996482
+"Scorpaena porcus","mlotst","falls",0.196472041441991,0.165572258759452
+"Scorpaena porcus","o2","falls",0.454689929436378,0.167086725949786
+"Scorpaena porcus","gebco_bathy","flat",0.199991209321363,0.205938018713227
+"Scorpaena porcus","gebco_slope","flat",0.221115791014246,0.217639500760956
+"Microchirus variegatus","thetao","rises",0.397553930468421,0.69838485160047
+"Microchirus variegatus","tob","lowest in the middle",0.210033429837334,0.415515296278727
+"Microchirus variegatus","nppv","mixed",0.196551325572277,0.189003284853892
+"Microchirus variegatus","mlotst","rises",0.102549354186388,0.128150922726669
+"Microchirus variegatus","o2","peaks in the middle",0.0333853502363161,0.0376220129302403
+"Microchirus variegatus","gebco_bathy","mixed",0.152101876537328,0.165052936957442
+"Microchirus variegatus","gebco_slope","flat",0.164028948128015,0.181979062362872
+"Echelus myrus","thetao","falls",0.756618611037118,0.298773270294146
+"Echelus myrus","tob","rises",0.307086507287226,0.592156415766461
+"Echelus myrus","nppv","rises",0.26855075891042,0.602040409439576
+"Echelus myrus","mlotst","falls",0.289870525793124,0.182863651152925
+"Echelus myrus","o2","falls",0.306338984204207,0.000238106396568718
+"Echelus myrus","gebco_bathy","mixed",0.338186490381844,0.321524805909445
+"Echelus myrus","gebco_slope","rises",0.321773062101629,0.345395327292563
+"Scomber colias","thetao","falls",0.451907994077408,0.268745265171554
+"Scomber colias","tob","lowest in the middle",0.298651486679213,0.562600319625452
+"Scomber colias","nppv","mixed",0.242227763247678,0.254095216740605
+"Scomber colias","mlotst","falls",0.299171802424583,0.163103747543796
+"Scomber colias","o2","peaks in the middle",0.149454414197397,0.0628948352432727
+"Scomber colias","gebco_bathy","rises",0.195917454776438,0.215941762488482
+"Scomber colias","gebco_slope","flat",0.223952954053254,0.22652346643723
+"Maurolicus muelleri","thetao","rises",0.587742369715173,0.867552101373443
+"Maurolicus muelleri","tob","falls",0.567458662237067,0.0340903360475443
+"Maurolicus muelleri","nppv","rises",0.608239832954294,0.687318228491665
+"Maurolicus muelleri","mlotst","rises",0.404879485963961,0.692448226487253
+"Maurolicus muelleri","o2","falls",0.324143227586237,0.036834334257736
+"Maurolicus muelleri","gebco_bathy","rises",0.569381291899333,0.610531384382823
+"Maurolicus muelleri","gebco_slope","falls",0.608831069556296,0.566628730973742
+"Syngnathus abaster","thetao","rises",0.147448939980356,0.2748589316155
+"Syngnathus abaster","tob","rises",0.216976681228418,0.322355518839476
+"Syngnathus abaster","nppv","rises",0.123778932029952,0.265083789772203
+"Syngnathus abaster","mlotst","falls",0.307150080174817,0.0650608159082755
+"Syngnathus abaster","o2","flat",0.141902357343426,0.150255760752339
+"Syngnathus abaster","gebco_bathy","mixed",0.159193749921201,0.140989396849497
+"Syngnathus abaster","gebco_slope","falls",0.159287349466339,0.130563052316864
+"Trachyrincus scabrus","thetao","falls",0.799690212199174,0.0218060923580415
+"Trachyrincus scabrus","tob","falls",0.663644589941749,0.0766463075694344
+"Trachyrincus scabrus","nppv","rises",0.492327660479224,0.716737150899028
+"Trachyrincus scabrus","mlotst","rises",0.297537892700014,0.340526960313361
+"Trachyrincus scabrus","o2","falls",0.952942781000669,0.0210309381673159
+"Trachyrincus scabrus","gebco_bathy","mixed",0.532770277162629,0.548680235232382
+"Trachyrincus scabrus","gebco_slope","flat",0.557919776056579,0.547102413021333
+"Symphurus ligulatus","thetao","lowest in the middle",0.68943259549542,0.913675405576128
+"Symphurus ligulatus","tob","rises",0.175435856597961,0.807301719309108
+"Symphurus ligulatus","nppv","rises",0.731618432734187,0.826324495991606
+"Symphurus ligulatus","mlotst","peaks in the middle",0.408317594636712,0.647594445513627
+"Symphurus ligulatus","o2","falls",0.0939124170162095,0.0282990664461583
+"Symphurus ligulatus","gebco_bathy","mixed",0.757526740306382,0.757042637381003
+"Symphurus ligulatus","gebco_slope","falls",0.761841380493945,0.731738472790148
+"Mora moro","thetao","flat",0.768180812901025,0.759101157460172
+"Mora moro","tob","falls",0.909778375565722,3.73691050686918e-05
+"Mora moro","nppv","flat",0.748738239974882,0.760086876794899
+"Mora moro","mlotst","peaks in the middle",0.692747535020618,0.538953924433886
+"Mora moro","o2","falls",0.504474177939525,0.0466682783357875
+"Mora moro","gebco_bathy","mixed",0.7564758418032,0.756433666849463
+"Mora moro","gebco_slope","rises",0.761970886210423,0.782075415992015
+"Notoscopelus elongatus","thetao","peaks in the middle",0.593591548334353,0.730560477731168
+"Notoscopelus elongatus","tob","falls",0.886144091626573,0.0571392637765299
+"Notoscopelus elongatus","nppv","rises",0.723720153928661,0.885915235291898
+"Notoscopelus elongatus","mlotst","falls",0.763139655876145,0.736551792402256
+"Notoscopelus elongatus","o2","falls",0.458067232469133,0.0204494312312777
+"Notoscopelus elongatus","gebco_bathy","mixed",0.734712651212404,0.751145987904049
+"Notoscopelus elongatus","gebco_slope","mixed",0.753274599432944,0.737616274570658
+"Myctophum punctatum","thetao","rises",0.515152491019027,0.716133585128706
+"Myctophum punctatum","tob","falls",0.84047169343897,0.143113715061127
+"Myctophum punctatum","nppv","rises",0.709971218249022,0.84231703531635
+"Myctophum punctatum","mlotst","rises",0.577839734414203,0.711841262614316
+"Myctophum punctatum","o2","falls",0.566756861856719,0.0947147383074913
+"Myctophum punctatum","gebco_bathy","rises",0.659361972497348,0.709515980468445
+"Myctophum punctatum","gebco_slope","flat",0.727931184423835,0.716064485444667
+"Chelidonichthys lastoviza","thetao","falls",0.274972422145175,0.0298090561766658
+"Chelidonichthys lastoviza","tob","rises",2.89431755538542e-06,0.292272167630855
+"Chelidonichthys lastoviza","nppv","rises",0.0311831419292749,0.0847516300096036
+"Chelidonichthys lastoviza","mlotst","mixed",0.0296705384653232,0.0125032601873896
+"Chelidonichthys lastoviza","o2","mixed",0.00564152259307548,0.00404915672505828
+"Chelidonichthys lastoviza","gebco_bathy","mixed",0.013453891645324,0.027130632723057
+"Chelidonichthys lastoviza","gebco_slope","flat",0.0433036427279606,0.0332502711953437
+"Nezumia aequalis","thetao","rises",0.474456309574287,0.828743677654413
+"Nezumia aequalis","tob","falls",0.76863006831453,0.0143781906867258
+"Nezumia aequalis","nppv","rises",0.480932134549209,0.766906804956449
+"Nezumia aequalis","mlotst","rises",0.527436814427842,0.665384220146776
+"Nezumia aequalis","o2","falls",0.41006825469077,0.0832258232706471
+"Nezumia aequalis","gebco_bathy","mixed",0.602265038552328,0.610064256841005
+"Nezumia aequalis","gebco_slope","falls",0.627391430517131,0.600001041094491
+"Belone belone","thetao","lowest in the middle",0.469956354163621,0.434017741907646
+"Belone belone","tob","rises",0.404638883984849,0.742915983602882
+"Belone belone","nppv","rises",0.281212098534917,0.359744109420309
+"Belone belone","mlotst","rises",0.227313426223501,0.421014674458896
+"Belone belone","o2","rises",0.232508026747379,0.383440881694007
+"Belone belone","gebco_bathy","peaks in the middle",0.243813518812535,0.232360614953706
+"Belone belone","gebco_slope","falls",0.307867864144598,0.244081451196963
+"Oedalechilus labeo","thetao","rises",0.190421871097115,0.440096982884904
+"Oedalechilus labeo","tob","rises",0.079372146278583,0.694779903824119
+"Oedalechilus labeo","nppv","flat",0.249105398754727,0.232607410750731
+"Oedalechilus labeo","mlotst","rises",0.166346019893118,0.289867317712394
+"Oedalechilus labeo","o2","peaks in the middle",0.18076010412967,0.025406803918575
+"Oedalechilus labeo","gebco_bathy","falls",0.259028556074456,0.23692120995834
+"Oedalechilus labeo","gebco_slope","flat",0.248459680029367,0.251361325414275
+"Epigonus telescopus","thetao","mixed",0.596180833418611,0.612895335495399
+"Epigonus telescopus","tob","falls",0.976650753227195,0.00156280736683576
+"Epigonus telescopus","nppv","rises",0.647186444991307,0.819993920144312
+"Epigonus telescopus","mlotst","peaks in the middle",0.540856194325083,0.585837854265579
+"Epigonus telescopus","o2","falls",0.735845445511491,0.01168455601197
+"Epigonus telescopus","gebco_bathy","flat",0.720636062855615,0.715472457279857
+"Epigonus telescopus","gebco_slope","flat",0.730416131297163,0.727513774313911
+"Mycteroperca rubra","thetao","falls",0.106985305880611,0.0147799297277337
+"Mycteroperca rubra","tob","rises",4.02759541245565e-06,0.389512667062909
+"Mycteroperca rubra","nppv","peaks in the middle",0.00728190182377365,0.26755960993126
+"Mycteroperca rubra","mlotst","falls",0.0837807694978468,0.00651450924893264
+"Mycteroperca rubra","o2","falls",0.0647200870075464,5.58812356561774e-05
+"Mycteroperca rubra","gebco_bathy","mixed",0.0460635998674909,0.0325401623928058
+"Mycteroperca rubra","gebco_slope","flat",0.0290757891710599,0.0433768738249467
+"Lagocephalus sceleratus","thetao","rises",0.00429978783317206,0.340727079327236
+"Lagocephalus sceleratus","tob","rises",0.0440053231786235,0.513592271175066
+"Lagocephalus sceleratus","nppv","rises",0.20008579743229,0.237874781542726
+"Lagocephalus sceleratus","mlotst","rises",0.195056825666993,0.24641857884205
+"Lagocephalus sceleratus","o2","rises",0.200829870047427,0.260703165111083
+"Lagocephalus sceleratus","gebco_bathy","flat",0.218756668983426,0.215355483728447
+"Lagocephalus sceleratus","gebco_slope","flat",0.213232087100818,0.209441988561599
+"Benthosema glaciale","thetao","peaks in the middle",0.542183632547711,0.138057020039839
+"Benthosema glaciale","tob","falls",0.747504327475883,0.000505753316755899
+"Benthosema glaciale","nppv","rises",0.568016890564144,0.825731952972503
+"Benthosema glaciale","mlotst","rises",0.549259833798156,0.645457497546497
+"Benthosema glaciale","o2","falls",0.892969913421742,0.0393313297385864
+"Benthosema glaciale","gebco_bathy","mixed",0.617083788694348,0.618279276623292
+"Benthosema glaciale","gebco_slope","falls",0.634128470800787,0.613357612078204
+"Synodus saurus","thetao","falls",0.331457274143705,0.210352561333375
+"Synodus saurus","tob","rises",0.035686818260771,0.521081039134824
+"Synodus saurus","nppv","rises",0.156200147526184,0.496943117217772
+"Synodus saurus","mlotst","falls",0.260421363130956,0.182601262379188
+"Synodus saurus","o2","falls",0.602257242436009,2.57155020741231e-05
+"Synodus saurus","gebco_bathy","flat",0.241732967797622,0.253069935983767
+"Synodus saurus","gebco_slope","falls",0.263625079460557,0.211394323888946
+"Sardinella aurita","thetao","rises",0.156500327146073,0.371315087343583
+"Sardinella aurita","tob","lowest in the middle",0.415953472470506,0.486932555185816
+"Sardinella aurita","nppv","rises",0.191443895365542,0.578637469998894
+"Sardinella aurita","mlotst","falls",0.397408937042046,0.11724031024891
+"Sardinella aurita","o2","falls",0.355370671276813,0.0333415485527463
+"Sardinella aurita","gebco_bathy","rises",0.234375699294818,0.262207082649688
+"Sardinella aurita","gebco_slope","flat",0.266339779470694,0.278182723817731
+"Diaphus metopoclampus","thetao","rises",0.0797803231048871,0.81430202370554
+"Diaphus metopoclampus","tob","falls",0.73191448239061,0.000363052035335248
+"Diaphus metopoclampus","nppv","falls",0.591706655328594,0.0639867342958035
+"Diaphus metopoclampus","mlotst","rises",0.480700227036431,0.723432089673827
+"Diaphus metopoclampus","o2","peaks in the middle",0.522455246257777,0.818099319541226
+"Diaphus metopoclampus","gebco_bathy","falls",0.705311291415989,0.673042085018892
+"Diaphus metopoclampus","gebco_slope","falls",0.732001357951237,0.67533012973772
+"Chelidonichthys obscurus","thetao","falls",0.631349793586205,0.0499226612244712
+"Chelidonichthys obscurus","tob","lowest in the middle",0.308415275491002,0.440944020835913
+"Chelidonichthys obscurus","nppv","rises",0.0201395505926653,0.374508379972267
+"Chelidonichthys obscurus","mlotst","mixed",0.0973582198176033,0.0916308447489972
+"Chelidonichthys obscurus","o2","falls",0.0321583412347263,0.00120026570721676
+"Chelidonichthys obscurus","gebco_bathy","flat",0.104410163026827,0.11087542023021
+"Chelidonichthys obscurus","gebco_slope","flat",0.106574716972218,0.116214630835284
+"Sargocentron rubrum","thetao","peaks in the middle",0.00976667828371639,0.0902754023699284
+"Sargocentron rubrum","tob","rises",0.120204346637762,0.304872303860048
+"Sargocentron rubrum","nppv","rises",0.101453746258346,0.126768086469675
+"Sargocentron rubrum","mlotst","rises",0.0666014805439554,0.195990507358066
+"Sargocentron rubrum","o2","falls",0.598435815400114,2.16005724179914e-06
+"Sargocentron rubrum","gebco_bathy","falls",0.146552531340504,0.119121905263482
+"Sargocentron rubrum","gebco_slope","falls",0.143867354903507,0.123006131763729
+"Aphia minuta","thetao","rises",0.0971116189449833,0.207368702771006
+"Aphia minuta","tob","rises",0.130887327151238,0.194308566004848
+"Aphia minuta","nppv","rises",0.123728164362734,0.195204996505407
+"Aphia minuta","mlotst","falls",0.258418879870112,0.0433341878752214
+"Aphia minuta","o2","falls",0.465210542317544,0.185547330771819
+"Aphia minuta","gebco_bathy","mixed",0.145332050399162,0.155691648434039
+"Aphia minuta","gebco_slope","flat",0.131987983714111,0.128380406371095
+"Gnathophis mystax","thetao","flat",0.592397205966304,0.60245736831914
+"Gnathophis mystax","tob","falls",0.872094361419451,0.348303149257547
+"Gnathophis mystax","nppv","rises",0.54105847104479,0.932812695520237
+"Gnathophis mystax","mlotst","falls",0.667539995680487,0.335190098037216
+"Gnathophis mystax","o2","falls",0.678307743326033,0.000100753797423967
+"Gnathophis mystax","gebco_bathy","rises",0.572408389155862,0.59625326403265
+"Gnathophis mystax","gebco_slope","flat",0.593041312530663,0.596387812096486
+"Diplodus vulgaris","thetao","lowest in the middle",0.350575390730438,0.250100545240427
+"Diplodus vulgaris","tob","rises",0.215784001923659,0.6104591645614
+"Diplodus vulgaris","nppv","rises",0.207061779487803,0.319005143304702
+"Diplodus vulgaris","mlotst","flat",0.226279051777184,0.224336330815156
+"Diplodus vulgaris","o2","peaks in the middle",0.208926600800967,0.0472067641837889
+"Diplodus vulgaris","gebco_bathy","flat",0.232418406923858,0.23304095242235
+"Diplodus vulgaris","gebco_slope","flat",0.240866027859462,0.234270573628752
+"Chelon auratus","thetao","falls",0.147617641325401,0.0197296931161245
+"Chelon auratus","tob","rises",0.00140774291422015,0.203128004824181
+"Chelon auratus","nppv","rises",0.0149096404543486,0.24332649977666
+"Chelon auratus","mlotst","falls",0.0472308405344785,0.0096813253914594
+"Chelon auratus","o2","falls",0.0511417624959765,0.0178127352953146
+"Chelon auratus","gebco_bathy","flat",0.0387117870660654,0.0341738483148275
+"Chelon auratus","gebco_slope","flat",0.0386113660618805,0.0410937705946012
+"Xiphias gladius","thetao","rises",0.0865243306027954,0.821104425539968
+"Xiphias gladius","tob","falls",0.522763948161732,0.333336860959071
+"Xiphias gladius","nppv","rises",0.324408370799273,0.858533456675046
+"Xiphias gladius","mlotst","falls",0.649871167010357,0.431962321478596
+"Xiphias gladius","o2","rises",0.150601942480458,0.263173466148675
+"Xiphias gladius","gebco_bathy","peaks in the middle",0.34557444494557,0.326489100610647
+"Xiphias gladius","gebco_slope","falls",0.418904957721872,0.302654278323075
+"Carapus acus","thetao","falls",0.600602006609734,0.526458745946857
+"Carapus acus","tob","peaks in the middle",0.380857639607466,0.280294526859196
+"Carapus acus","nppv","rises",0.229354263479235,0.743409906567142
+"Carapus acus","mlotst","falls",0.363069636476805,0.187387283218661
+"Carapus acus","o2","falls",0.293982922856514,0.000242811583177372
+"Carapus acus","gebco_bathy","mixed",0.392209398447291,0.384576555653011
+"Carapus acus","gebco_slope","lowest in the middle",0.424214633994939,0.47602573269024
+"Labrus mixtus","thetao","falls",0.438756229233123,0.0405191196832419
+"Labrus mixtus","tob","rises",0.0674154627401799,0.362240798793757
+"Labrus mixtus","nppv","peaks in the middle",0.07313028837425,0.197807334023142
+"Labrus mixtus","mlotst","flat",0.0895551868860853,0.102930606410175
+"Labrus mixtus","o2","falls",0.106001665951661,0.0270643758990723
+"Labrus mixtus","gebco_bathy","rises",0.0625326963767318,0.0857286124094336
+"Labrus mixtus","gebco_slope","falls",0.0956422306687218,0.0667528477421346
+"Spondyliosoma cantharus","thetao","falls",0.504515852981118,0.388542880828373
+"Spondyliosoma cantharus","tob","lowest in the middle",0.666665217087731,0.369866780425258
+"Spondyliosoma cantharus","nppv","rises",0.182491235031261,0.35716318873957
+"Spondyliosoma cantharus","mlotst","falls",0.237469816281439,0.202836488964955
+"Spondyliosoma cantharus","o2","falls",0.173259651941144,0.0314874029728241
+"Spondyliosoma cantharus","gebco_bathy","flat",0.257429360246055,0.241639254544941
+"Spondyliosoma cantharus","gebco_slope","flat",0.250692152300863,0.244015191383654
+"Centracanthus cirrus","thetao","peaks in the middle",0.355619928948541,0.404130878698567
+"Centracanthus cirrus","tob","peaks in the middle",0.350385651363847,0.264977711388434
+"Centracanthus cirrus","nppv","rises",0.335847124759042,0.388860634154263
+"Centracanthus cirrus","mlotst","rises",0.217203226452897,0.395282166419025
+"Centracanthus cirrus","o2","falls",0.752133130385587,0.00120151771196857
+"Centracanthus cirrus","gebco_bathy","mixed",0.451005914271952,0.439751860409458
+"Centracanthus cirrus","gebco_slope","falls",0.515690162616691,0.486548996075805
+"Sarda sarda","thetao","mixed",0.120380238882407,0.112253978949324
+"Sarda sarda","tob","rises",0.0450889209184446,0.0974773912617429
+"Sarda sarda","nppv","peaks in the middle",0.0738725147393212,0.560558026402739
+"Sarda sarda","mlotst","falls",0.118213138739286,0.076381193144001
+"Sarda sarda","o2","falls",0.114448503519054,0.0367794729145207
+"Sarda sarda","gebco_bathy","mixed",0.0851759179612612,0.0974517041043534
+"Sarda sarda","gebco_slope","mixed",0.110067556436225,0.114215247181344
+"Syngnathus tenuirostris","thetao","falls",0.544386766431118,0.14172922603224
+"Syngnathus tenuirostris","tob","rises",0.147718110960934,0.875362795205918
+"Syngnathus tenuirostris","nppv","rises",0.138545915263536,0.194086794669011
+"Syngnathus tenuirostris","mlotst","flat",0.138905165414912,0.138765960330313
+"Syngnathus tenuirostris","o2","flat",0.138765960330313,0.138765960330313
+"Syngnathus tenuirostris","gebco_bathy","peaks in the middle",0.0807198322994035,0.0385332481247264
+"Syngnathus tenuirostris","gebco_slope","falls",0.155336845750164,0.0624456235331299
+"Echiichthys vipera","thetao","falls",0.3593630416264,0.172479505604027
+"Echiichthys vipera","tob","lowest in the middle",0.317615086848009,0.445137962246954
+"Echiichthys vipera","nppv","rises",0.0820361157161162,0.233221351441498
+"Echiichthys vipera","mlotst","mixed",0.106345034646752,0.125926916845117
+"Echiichthys vipera","o2","falls",0.123996887707803,0.0245514183605685
+"Echiichthys vipera","gebco_bathy","falls",0.117437930950333,0.0787888388148811
+"Echiichthys vipera","gebco_slope","flat",0.108011530612616,0.108859171985749
+"Trachinus radiatus","thetao","falls",0.160154618884463,0.0990409139441813
+"Trachinus radiatus","tob","rises",0.0129900307404264,0.52372234878427
+"Trachinus radiatus","nppv","rises",0.0816263698748427,0.133826244015595
+"Trachinus radiatus","mlotst","falls",0.10918381444852,0.0845540935040539
+"Trachinus radiatus","o2","falls",0.238598578667341,0.000149971152601644
+"Trachinus radiatus","gebco_bathy","mixed",0.121743624157689,0.1414885383815
+"Trachinus radiatus","gebco_slope","mixed",0.174796399966625,0.165978379506444
+"Coryphoblennius galerita","thetao","lowest in the middle",0.367751350908098,0.217022135781103
+"Coryphoblennius galerita","tob","rises",0.0501536648779573,0.799262010488787
+"Coryphoblennius galerita","nppv","flat",0.184864430002983,0.198209336650386
+"Coryphoblennius galerita","mlotst","rises",0.122807909460044,0.143893099174027
+"Coryphoblennius galerita","o2","rises",0.145974100872413,0.338728049307664
+"Coryphoblennius galerita","gebco_bathy","peaks in the middle",0.13785947294898,0.107433010292212
+"Coryphoblennius galerita","gebco_slope","mixed",0.187661550764135,0.170632996856194
+"Alosa fallax","thetao","falls",0.284611249570203,0.0146443595019053
+"Alosa fallax","tob","lowest in the middle",0.288184963854642,0.228443672840845
+"Alosa fallax","nppv","falls",0.114493645753402,0.0503586086762031
+"Alosa fallax","mlotst","falls",0.136953821576463,0.0598262678073886
+"Alosa fallax","o2","rises",0.0122253906757238,0.0527240010408668
+"Alosa fallax","gebco_bathy","mixed",0.0677281263026821,0.0737581991907851
+"Alosa fallax","gebco_slope","mixed",0.073901206881158,0.0595927388152231
+"Cyclothone braueri","thetao","rises",0.331041448978166,0.46491382001421
+"Cyclothone braueri","tob","falls",0.849289610099558,0.180755245655243
+"Cyclothone braueri","nppv","rises",0.422862867506823,0.622264364240419
+"Cyclothone braueri","mlotst","falls",0.569371754681881,0.429146770833117
+"Cyclothone braueri","o2","falls",0.678759277549512,0.0117356967337679
+"Cyclothone braueri","gebco_bathy","flat",0.475933382936631,0.4698454009688
+"Cyclothone braueri","gebco_slope","flat",0.47623381447138,0.480699688448037
+"Hygophum benoiti","thetao","peaks in the middle",0.498523843966436,0.583349027726425
+"Hygophum benoiti","tob","peaks in the middle",0.279625910358106,0.0889801532350964
+"Hygophum benoiti","nppv","rises",0.672328302191214,0.826637196197829
+"Hygophum benoiti","mlotst","rises",0.565803351681085,0.711624012887918
+"Hygophum benoiti","o2","falls",0.678352070541399,0.0369554467116415
+"Hygophum benoiti","gebco_bathy","rises",0.661660937168397,0.689991116378443
+"Hygophum benoiti","gebco_slope","mixed",0.692390523666184,0.69738391392379
+"Ophichthus rufus","thetao","falls",0.444702787420473,0.0839955038618896
+"Ophichthus rufus","tob","falls",0.233376383270655,0.124190248332663
+"Ophichthus rufus","nppv","rises",0.256222465415148,0.848520361951108
+"Ophichthus rufus","mlotst","falls",0.297002376854361,0.126303607095092
+"Ophichthus rufus","o2","falls",0.532346467352717,0.000897981873994831
+"Ophichthus rufus","gebco_bathy","mixed",0.296202239266229,0.282845742855189
+"Ophichthus rufus","gebco_slope","mixed",0.296696193683103,0.289042489580513
+"Umbrina canariensis","thetao","falls",0.159713709041591,0.00547827116753052
+"Umbrina canariensis","tob","falls",0.0432300348405925,0.015178758838553
+"Umbrina canariensis","nppv","rises",0.00435880862495576,0.123325192825219
+"Umbrina canariensis","mlotst","falls",0.0408537743928296,0.00738267385384167
+"Umbrina canariensis","o2","mixed",0.0141995241609445,0.00154271515009396
+"Umbrina canariensis","gebco_bathy","flat",0.0248981812117646,0.02069785282624
+"Umbrina canariensis","gebco_slope","flat",0.0172402366592323,0.0227212887904746
+"Gobius vittatus","thetao","lowest in the middle",0.260058567999004,0.13047426013763
+"Gobius vittatus","tob","rises",0.0352344968331846,0.399180970193822
+"Gobius vittatus","nppv","rises",0.0650048361935312,0.0996526765254286
+"Gobius vittatus","mlotst","rises",0.0565643032014219,0.112038491003061
+"Gobius vittatus","o2","peaks in the middle",0.032831932294338,0.00953880062268037
+"Gobius vittatus","gebco_bathy","mixed",0.0494119652886268,0.0384178381036096
+"Gobius vittatus","gebco_slope","falls",0.0713759125373341,0.034401013036219
+"Scophthalmus maximus","thetao","falls",0.26668012330462,0.0268661941098103
+"Scophthalmus maximus","tob","rises",0.0490455585700424,0.140588603775583
+"Scophthalmus maximus","nppv","flat",0.0491017870895109,0.0458596380434069
+"Scophthalmus maximus","mlotst","flat",0.0565172022329124,0.0397985445982667
+"Scophthalmus maximus","o2","rises",0.0188383695253268,0.162919549146991
+"Scophthalmus maximus","gebco_bathy","rises",0.0186181268064786,0.0457895954709785
+"Scophthalmus maximus","gebco_slope","flat",0.0520714956049749,0.0407997052863098
+"Lobianchia dofleini","thetao","rises",0.0572526379017879,0.763728803248708
+"Lobianchia dofleini","tob","falls",0.849059353927498,0.00431782576074631
+"Lobianchia dofleini","nppv","rises",0.594014147326908,0.73039323690821
+"Lobianchia dofleini","mlotst","rises",0.512879246628836,0.623126725254165
+"Lobianchia dofleini","o2","falls",0.574742323236119,0.278892480196445
+"Lobianchia dofleini","gebco_bathy","rises",0.571143564036737,0.621657271901899
+"Lobianchia dofleini","gebco_slope","mixed",0.644017464004017,0.646726016351962
+"Lesueurigobius suerii","thetao","rises",0.0502087290082783,0.774784268549558
+"Lesueurigobius suerii","tob","rises",0.230569253707665,0.551785964433227
+"Lesueurigobius suerii","nppv","rises",0.357993500593048,0.40642428556649
+"Lesueurigobius suerii","mlotst","falls",0.438369790203359,0.203716472361413
+"Lesueurigobius suerii","o2","peaks in the middle",0.0910338450005332,0.375965033572958
+"Lesueurigobius suerii","gebco_bathy","rises",0.286499181206465,0.328969617878811
+"Lesueurigobius suerii","gebco_slope","falls",0.34566316705264,0.302601264984178
+"Ctenolabrus rupestris","thetao","falls",0.61259137259625,0.00114692524497447
+"Ctenolabrus rupestris","tob","rises",0.0219256884596459,0.095055237710052
+"Ctenolabrus rupestris","nppv","mixed",0.0241873046304944,0.0432522596984172
+"Ctenolabrus rupestris","mlotst","flat",0.016922748533528,0.0310652726750165
+"Ctenolabrus rupestris","o2","flat",0.0237340028013139,0.0104901387810973
+"Ctenolabrus rupestris","gebco_bathy","mixed",0.0154246460465449,0.00607920988924725
+"Ctenolabrus rupestris","gebco_slope","flat",0.0234819205350544,0.0145728329434715
+"Arnoglossus imperialis","thetao","falls",0.714227898862311,0.0902625561441912
+"Arnoglossus imperialis","tob","lowest in the middle",0.307434172589569,0.251027447264514
+"Arnoglossus imperialis","nppv","rises",0.0194965403234126,0.299178009759781
+"Arnoglossus imperialis","mlotst","falls",0.143819568466612,0.0888552252183019
+"Arnoglossus imperialis","o2","falls",0.274464664917321,0.00360999526192021
+"Arnoglossus imperialis","gebco_bathy","rises",0.173845387266784,0.208042427614986
+"Arnoglossus imperialis","gebco_slope","mixed",0.210745285382257,0.223198470287094
+"Gadella maraldi","thetao","peaks in the middle",0.344459941195761,0.26212802499653
+"Gadella maraldi","tob","peaks in the middle",0.304731721780668,0.0100679233799533
+"Gadella maraldi","nppv","peaks in the middle",0.394160683356006,0.500176829878437
+"Gadella maraldi","mlotst","rises",0.277555190918802,0.357745528314306
+"Gadella maraldi","o2","falls",0.206064497916184,0.0365880913025809
+"Gadella maraldi","gebco_bathy","mixed",0.398683746995927,0.399277006013936
+"Gadella maraldi","gebco_slope","flat",0.401155528042294,0.395603508316915
+"Gaidropsarus mediterraneus","thetao","lowest in the middle",0.393530500516218,0.480753097219399
+"Gaidropsarus mediterraneus","tob","peaks in the middle",0.0406802086303677,0.444653927440402
+"Gaidropsarus mediterraneus","nppv","rises",0.364676161749276,0.466125852241584
+"Gaidropsarus mediterraneus","mlotst","falls",0.503770903632215,0.241367413229305
+"Gaidropsarus mediterraneus","o2","peaks in the middle",0.32891180816436,0.540275827925594
+"Gaidropsarus mediterraneus","gebco_bathy","mixed",0.421705057774779,0.417461221984252
+"Gaidropsarus mediterraneus","gebco_slope","rises",0.405036175969116,0.428968864599679
+"Diaphus rafinesquii","thetao","rises",0.497503077134403,0.727449701546743
+"Diaphus rafinesquii","tob","falls",0.902757160646654,0.193391155059014
+"Diaphus rafinesquii","nppv","rises",0.638883366295562,0.683639441456743
+"Diaphus rafinesquii","mlotst","peaks in the middle",0.216447290255562,0.616218448353883
+"Diaphus rafinesquii","o2","falls",0.530308221018049,0.0184764343337437
+"Diaphus rafinesquii","gebco_bathy","mixed",0.650534935307702,0.638539130258618
+"Diaphus rafinesquii","gebco_slope","flat",0.655298647248223,0.640921279051649
+"Spicara maena","thetao","falls",0.348491805009653,0.307633476295276
+"Spicara maena","tob","rises",0.36510083631051,0.617270091419915
+"Spicara maena","nppv","rises",0.294714556838246,0.550395989497372
+"Spicara maena","mlotst","rises",0.313666133242075,0.343834678251297
+"Spicara maena","o2","falls",0.328522577750127,0.106566752924127
+"Spicara maena","gebco_bathy","flat",0.333177181701007,0.335663749603494
+"Spicara maena","gebco_slope","flat",0.332132859547586,0.319887649447842
+"Equulites klunzingeri","thetao","flat",6.5975906156191e-05,0.0118890051334369
+"Equulites klunzingeri","tob","flat",7.4965262658457e-05,0.0111921863439279
+"Equulites klunzingeri","nppv","flat",0.000248912252104573,0.00164236574052686
+"Equulites klunzingeri","mlotst","flat",0.000313218434912131,0.000411777161227668
+"Equulites klunzingeri","o2","flat",0.00063670442205817,0.000167488843995559
+"Equulites klunzingeri","gebco_bathy","flat",0.000375751635548738,0.00057994625179606
+"Equulites klunzingeri","gebco_slope","flat",0.000455563861829504,0.000511137375223508
+"Auxis rochei","thetao","rises",0.00960176072774299,0.518636637466936
+"Auxis rochei","tob","falls",0.439428010815875,0.0138467403719276
+"Auxis rochei","nppv","rises",0.0770994666397025,0.873980291892764
+"Auxis rochei","mlotst","falls",0.495285541598058,0.031974334902675
+"Auxis rochei","o2","falls",0.279535410604943,0.0174183326934011
+"Auxis rochei","gebco_bathy","rises",0.137502745237152,0.196473023789256
+"Auxis rochei","gebco_slope","falls",0.184172402034529,0.151599006024826
+"Bothus podas","thetao","lowest in the middle",0.381482937542768,0.350489143879268
+"Bothus podas","tob","lowest in the middle",0.487069814674462,0.584673496602336
+"Bothus podas","nppv","rises",0.288396257704045,0.533940255291657
+"Bothus podas","mlotst","mixed",0.321827901194663,0.335041083758069
+"Bothus podas","o2","falls",0.417510437561916,0.00298269220583445
+"Bothus podas","gebco_bathy","mixed",0.310153840563337,0.322449969869994
+"Bothus podas","gebco_slope","falls",0.35395142031335,0.306488755007996
+"Dentex macrophthalmus","thetao","rises",0.153659682053558,0.26502844981296
+"Dentex macrophthalmus","tob","peaks in the middle",0.379629743905026,0.592891997570032
+"Dentex macrophthalmus","nppv","falls",0.182613298683328,0.00958505399477771
+"Dentex macrophthalmus","mlotst","falls",0.21035464027018,0.136060696851872
+"Dentex macrophthalmus","o2","falls",0.246716343938367,0.040934757318074
+"Dentex macrophthalmus","gebco_bathy","peaks in the middle",0.152334131601205,0.146493633664908
+"Dentex macrophthalmus","gebco_slope","mixed",0.187500177465953,0.185996408771824
+"Symbolophorus veranyi","thetao","rises",0.638603759844075,0.774548442427365
+"Symbolophorus veranyi","tob","falls",0.555308667555476,0.000247738358922053
+"Symbolophorus veranyi","nppv","rises",0.73274184888574,0.825369933243901
+"Symbolophorus veranyi","mlotst","peaks in the middle",0.689910325313493,0.711381817505228
+"Symbolophorus veranyi","o2","falls",0.500936676557157,0.0265758898302824
+"Symbolophorus veranyi","gebco_bathy","rises",0.679264968032687,0.720493350129429
+"Symbolophorus veranyi","gebco_slope","falls",0.740995156109642,0.717445073157531
+"Symphodus doderleini","thetao","falls",0.104853958956403,0.0478041130501854
+"Symphodus doderleini","tob","rises",0.0444866691181876,0.224133953219254
+"Symphodus doderleini","nppv","rises",0.0541158748375082,0.46719002473826
+"Symphodus doderleini","mlotst","falls",0.117726377772326,0.0795195185640545
+"Symphodus doderleini","o2","falls",0.356115909081883,0.000214662499914721
+"Symphodus doderleini","gebco_bathy","rises",0.0757545530646311,0.0960582132088336
+"Symphodus doderleini","gebco_slope","flat",0.102117824334806,0.0864000784552539
+"Centrolophus niger","thetao","lowest in the middle",0.725663103983711,0.803763418099197
+"Centrolophus niger","tob","peaks in the middle",0.267183151567331,0.0599332625569034
+"Centrolophus niger","nppv","rises",0.694269182176139,0.773846030854919
+"Centrolophus niger","mlotst","rises",0.640450450593968,0.726608186239694
+"Centrolophus niger","o2","falls",0.561731420973118,0.0668293902101728
+"Centrolophus niger","gebco_bathy","rises",0.698847772226008,0.719125733649521
+"Centrolophus niger","gebco_slope","flat",0.716084695331781,0.702309916115011
+"Caranx crysos","thetao","lowest in the middle",0.200895897710934,0.153645623118248
+"Caranx crysos","tob","rises",0.000508254028680626,0.623922299616393
+"Caranx crysos","nppv","peaks in the middle",0.0169714992084052,0.0752631063346629
+"Caranx crysos","mlotst","falls",0.105570794205272,0.04615699267807
+"Caranx crysos","o2","falls",0.0945067956867308,0.0039943996740069
+"Caranx crysos","gebco_bathy","mixed",0.112674433420696,0.114543509226949
+"Caranx crysos","gebco_slope","falls",0.0980510043366604,0.0776804410751651
+"Dentex maroccanus","thetao","rises",0.00010682723807261,0.604889757431772
+"Dentex maroccanus","tob","lowest in the middle",0.92393176155642,0.582139071261608
+"Dentex maroccanus","nppv","rises",0.097177222242408,0.178785288728028
+"Dentex maroccanus","mlotst","rises",0.181010790060461,0.320408646356369
+"Dentex maroccanus","o2","rises",0.0570637365828593,0.854786524604112
+"Dentex maroccanus","gebco_bathy","flat",0.18326523348071,0.18695373391395
+"Dentex maroccanus","gebco_slope","rises",0.183711147969664,0.21953593858111
+"Pomadasys incisus","thetao","flat",0.0119631936546744,0.0144029295151697
+"Pomadasys incisus","tob","rises",0.000372462833287783,0.0724141527467575
+"Pomadasys incisus","nppv","peaks in the middle",0.00790030948574175,0.189183595664251
+"Pomadasys incisus","mlotst","falls",0.106953745409269,0.00389126505465966
+"Pomadasys incisus","o2","falls",0.0260925200801678,0.000161114513705457
+"Pomadasys incisus","gebco_bathy","flat",0.0151405840647263,0.0194827672467398
+"Pomadasys incisus","gebco_slope","flat",0.0214320265212041,0.0189387233758877
+"Synapturichthys kleinii","thetao","rises",0.0209882240014993,0.0470390623968248
+"Synapturichthys kleinii","tob","peaks in the middle",0.00323900226603394,0.177333325109666
+"Synapturichthys kleinii","nppv","rises",0.0242581157060775,0.0447490949243048
+"Synapturichthys kleinii","mlotst","mixed",0.014186245423711,0.0270840545747768
+"Synapturichthys kleinii","o2","falls",0.147480422740998,0.0925091647972246
+"Synapturichthys kleinii","gebco_bathy","mixed",0.0222823653903827,0.0340050823925116
+"Synapturichthys kleinii","gebco_slope","mixed",0.0666300070620225,0.0624861446789077
+"Saurida undosquamis","thetao","rises",3.82949547275666e-05,0.544021393738035
+"Saurida undosquamis","tob","rises",0.072877404304472,0.252469978780911
+"Saurida undosquamis","nppv","falls",0.152361216663787,0.102183161459828
+"Saurida undosquamis","mlotst","falls",0.399842600643839,0.0190566388295761
+"Saurida undosquamis","o2","falls",0.243738047250402,0.028622562425409
+"Saurida undosquamis","gebco_bathy","flat",0.174441391733945,0.184435949070084
+"Saurida undosquamis","gebco_slope","rises",0.139986798613755,0.186448603957313
+"Syngnathus acus","thetao","lowest in the middle",0.216427760331563,0.303098365552858
+"Syngnathus acus","tob","rises",0.0500437902492798,0.468710639615466
+"Syngnathus acus","nppv","rises",0.158364732272873,0.370218629730938
+"Syngnathus acus","mlotst","falls",0.249065909057013,0.0708349664397092
+"Syngnathus acus","o2","falls",0.325169546104238,0.0949540288062886
+"Syngnathus acus","gebco_bathy","rises",0.171555470124926,0.214279254895378
+"Syngnathus acus","gebco_slope","mixed",0.208213322040396,0.219484096385194
+"Gobius fallax","thetao","falls",0.297889735675787,0.053718747736984
+"Gobius fallax","tob","rises",0.0138719648164711,0.609481508325785
+"Gobius fallax","nppv","falls",0.108048827145222,0.0362566140327897
+"Gobius fallax","mlotst","peaks in the middle",0.0755040510295094,0.0730835638882152
+"Gobius fallax","o2","peaks in the middle",0.0905354081693144,0.0724699527409918
+"Gobius fallax","gebco_bathy","mixed",0.0581237798529637,0.064590181204953
+"Gobius fallax","gebco_slope","falls",0.114919516784073,0.0599395248348611
+"Buglossidium luteum","thetao","rises",0.185222337237852,0.541470185291463
+"Buglossidium luteum","tob","lowest in the middle",0.110219206837216,0.21666636504675
+"Buglossidium luteum","nppv","flat",0.0753842095191053,0.0846828106014946
+"Buglossidium luteum","mlotst","flat",0.0722984942787866,0.0707076184845392
+"Buglossidium luteum","o2","peaks in the middle",0.0308011863907928,0.101034617612108
+"Buglossidium luteum","gebco_bathy","flat",0.063400174316567,0.0707592075023735
+"Buglossidium luteum","gebco_slope","flat",0.0737505210933878,0.0625684112287075
+"Monochirus hispidus","thetao","rises",0.0971933070751212,0.318046933239388
+"Monochirus hispidus","tob","rises",0.0600086800674325,0.504190504692933
+"Monochirus hispidus","nppv","rises",0.122755514077729,0.243500218343323
+"Monochirus hispidus","mlotst","falls",0.122074243764159,0.0835216585811618
+"Monochirus hispidus","o2","rises",0.147946792246225,0.189276868746065
+"Monochirus hispidus","gebco_bathy","falls",0.230872317539852,0.153814304004398
+"Monochirus hispidus","gebco_slope","mixed",0.148136637120057,0.153998318515332
+"Hygophum hygomii","thetao","rises",0.498609398995896,0.720762323624468
+"Hygophum hygomii","tob","falls",0.563801602066483,0.385005764016553
+"Hygophum hygomii","nppv","flat",0.681729327226375,0.686914602637847
+"Hygophum hygomii","mlotst","rises",0.633443772581435,0.674180687849503
+"Hygophum hygomii","o2","falls",0.613038239944061,0.0568012910392434
+"Hygophum hygomii","gebco_bathy","rises",0.660623435627276,0.682640048706543
+"Hygophum hygomii","gebco_slope","flat",0.683277287579007,0.672258679507269
+"Nemichthys scolopaceus","thetao","falls",0.75069359382298,0.621011253971752
+"Nemichthys scolopaceus","tob","peaks in the middle",0.0952020969260792,0.267578786006505
+"Nemichthys scolopaceus","nppv","rises",0.716429041167201,0.854177736938323
+"Nemichthys scolopaceus","mlotst","falls",0.671385321725695,0.595896819950191
+"Nemichthys scolopaceus","o2","falls",0.432548149558931,0.011737107442598
+"Nemichthys scolopaceus","gebco_bathy","mixed",0.699112921955982,0.69918912876908
+"Nemichthys scolopaceus","gebco_slope","flat",0.725631790413097,0.738518930168335
+"Epigonus constanciae","thetao","peaks in the middle",0.30724725393664,0.324062804674615
+"Epigonus constanciae","tob","peaks in the middle",0.301409881336771,0.00479627304080674
+"Epigonus constanciae","nppv","peaks in the middle",0.295736515163712,0.539973035556938
+"Epigonus constanciae","mlotst","rises",0.262203035630928,0.384347302186836
+"Epigonus constanciae","o2","falls",0.428158023615617,0.119031688905635
+"Epigonus constanciae","gebco_bathy","rises",0.295074146222694,0.374208388849798
+"Epigonus constanciae","gebco_slope","falls",0.376834003523396,0.355695002997689
+"Jaydia smithi","thetao","flat",3.38634556433608e-12,0.0104602954618065
+"Jaydia smithi","tob","flat",1.29964643853377e-06,4.50452069809117e-06
+"Jaydia smithi","nppv","flat",1.26184493723923e-06,4.95829689066293e-06
+"Jaydia smithi","mlotst","flat",1.23562884429396e-05,4.17937572438453e-09
+"Jaydia smithi","o2","flat",4.53331473914721e-06,1.4404845267378e-06
+"Jaydia smithi","gebco_bathy","flat",1.97841299044811e-06,2.04529724531648e-06
+"Jaydia smithi","gebco_slope","flat",2.14352908991955e-06,1.29453071384872e-06
+"Arctozenus risso","thetao","rises",0.571614762479308,0.639798070625755
+"Arctozenus risso","tob","falls",0.758924269755482,0.109485095060427
+"Arctozenus risso","nppv","rises",0.58209018340111,0.708758088465164
+"Arctozenus risso","mlotst","peaks in the middle",0.579588851727086,0.527824551138499
+"Arctozenus risso","o2","falls",0.625687381471495,0.0888606056761892
+"Arctozenus risso","gebco_bathy","flat",0.60873266842407,0.592601048082865
+"Arctozenus risso","gebco_slope","falls",0.601957570799748,0.565271330521803
+"Solea senegalensis","thetao","falls",0.12808367127037,0.0796788401722755
+"Solea senegalensis","tob","rises",0.0292471616552037,0.360006234067708
+"Solea senegalensis","nppv","rises",0.0318852169605253,0.451625413785068
+"Solea senegalensis","mlotst","falls",0.0800752136008973,0.0190785766683857
+"Solea senegalensis","o2","falls",0.0754265074151841,0.00594042929951463
+"Solea senegalensis","gebco_bathy","mixed",0.0369174174319841,0.0256909222020587
+"Solea senegalensis","gebco_slope","flat",0.0503936370067272,0.0520407821904573
+"Euthynnus alletteratus","thetao","lowest in the middle",0.23834739487468,0.187826361912584
+"Euthynnus alletteratus","tob","rises",0.0142893003520434,0.431325701731522
+"Euthynnus alletteratus","nppv","rises",0.0705640178554444,0.469792588694489
+"Euthynnus alletteratus","mlotst","falls",0.228535986578104,0.112447503942249
+"Euthynnus alletteratus","o2","falls",0.153840086566417,0.00579902384682422
+"Euthynnus alletteratus","gebco_bathy","mixed",0.151824983365821,0.134826463300946
+"Euthynnus alletteratus","gebco_slope","falls",0.188694779293244,0.109974773319373
+"Lepadogaster lepadogaster","thetao","lowest in the middle",0.613635457895006,0.281434530461649
+"Lepadogaster lepadogaster","tob","rises",0.283165235303358,0.665598324396374
+"Lepadogaster lepadogaster","nppv","rises",0.353817684913658,0.41395156419628
+"Lepadogaster lepadogaster","mlotst","mixed",0.224156296686023,0.242667867957295
+"Lepadogaster lepadogaster","o2","falls",0.271930533356942,0.0777166817820319
+"Lepadogaster lepadogaster","gebco_bathy","peaks in the middle",0.175065671510123,0.110931276417802
+"Lepadogaster lepadogaster","gebco_slope","falls",0.238243847287535,0.156264402679686
+"Cyclothone pygmaea","thetao","peaks in the middle",0.226836410290183,0.436575454919841
+"Cyclothone pygmaea","tob","falls",0.93364042652519,0.106513339978968
+"Cyclothone pygmaea","nppv","rises",0.413036785134024,0.710394376743973
+"Cyclothone pygmaea","mlotst","falls",0.736702063114207,0.379271955331902
+"Cyclothone pygmaea","o2","falls",0.750009886446371,0.00289542429970446
+"Cyclothone pygmaea","gebco_bathy","falls",0.45120027892208,0.409571303120887
+"Cyclothone pygmaea","gebco_slope","mixed",0.449347197255141,0.45611516409611
+"Diaphus holti","thetao","rises",0.101485195234684,0.697384433470215
+"Diaphus holti","tob","falls",0.892622482709791,0.00425668194956702
+"Diaphus holti","nppv","rises",0.58897982500822,0.658822117464673
+"Diaphus holti","mlotst","rises",0.464549146632928,0.674825167069019
+"Diaphus holti","o2","peaks in the middle",0.600767699917781,0.373437250878959
+"Diaphus holti","gebco_bathy","flat",0.611081537004601,0.615535002527342
+"Diaphus holti","gebco_slope","mixed",0.623097632840029,0.609377165801687
+"Scophthalmus rhombus","thetao","falls",0.162696093084432,0.0191649827418682
+"Scophthalmus rhombus","tob","rises",0.0136000661065019,0.391794840583326
+"Scophthalmus rhombus","nppv","flat",0.0603323936990649,0.0522985870778985
+"Scophthalmus rhombus","mlotst","falls",0.0567559082840547,0.0352174901952301
+"Scophthalmus rhombus","o2","rises",0.00687449940516712,0.093816551722823
+"Scophthalmus rhombus","gebco_bathy","flat",0.0566212269436263,0.0424827461563219
+"Scophthalmus rhombus","gebco_slope","flat",0.0460599324414014,0.0405303539729114
+"Anthias anthias","thetao","falls",0.462471123753952,0.300860202256583
+"Anthias anthias","tob","peaks in the middle",0.302888034882991,0.371231708735634
+"Anthias anthias","nppv","rises",0.250614799568578,0.664039970586044
+"Anthias anthias","mlotst","rises",0.342039819377627,0.36531414369783
+"Anthias anthias","o2","falls",0.5073908679407,0.00674119656142443
+"Anthias anthias","gebco_bathy","rises",0.323975373884021,0.383101076297394
+"Anthias anthias","gebco_slope","mixed",0.36666448473569,0.376118464265741
+"Etrumeus golanii","thetao","rises",0.000578735340427762,0.0482767874967248
+"Etrumeus golanii","tob","rises",0.000568914357358892,0.550467094784535
+"Etrumeus golanii","nppv","flat",0.0453914424579633,0.0594335616595913
+"Etrumeus golanii","mlotst","rises",0.0253776420626184,0.0638171797208294
+"Etrumeus golanii","o2","falls",0.0715592847104501,0.00758903659284312
+"Etrumeus golanii","gebco_bathy","flat",0.0446120244130962,0.0434174865260894
+"Etrumeus golanii","gebco_slope","flat",0.0461691923269382,0.0469092588237417
+"Molva macrophthalma","thetao","falls",0.178040764896571,0.0917071867865498
+"Molva macrophthalma","tob","falls",0.117916911823822,4.68456465372466e-05
+"Molva macrophthalma","nppv","rises",0.0522977396872727,0.309640317680395
+"Molva macrophthalma","mlotst","rises",0.06491428033279,0.0961151557851257
+"Molva macrophthalma","o2","peaks in the middle",0.0415106615026162,0.0388794497115501
+"Molva macrophthalma","gebco_bathy","rises",0.0599874003552198,0.113588243158244
+"Molva macrophthalma","gebco_slope","flat",0.114938461419591,0.108169142787893
+"Sphyraena chrysotaenia","thetao","rises",0.000104781385625684,0.241599826143591
+"Sphyraena chrysotaenia","tob","rises",0.0177429764802396,0.184222549625877
+"Sphyraena chrysotaenia","nppv","flat",0.0598849140112689,0.0654957902272442
+"Sphyraena chrysotaenia","mlotst","rises",0.0470853926503372,0.0723107913645821
+"Sphyraena chrysotaenia","o2","falls",0.0984164534415686,0.014772383870423
+"Sphyraena chrysotaenia","gebco_bathy","flat",0.0579606165440253,0.0457646049082561
+"Sphyraena chrysotaenia","gebco_slope","mixed",0.0643327329848181,0.044712780486354
+"Sphyraena sphyraena","thetao","falls",0.280532078236105,0.191468248011492
+"Sphyraena sphyraena","tob","rises",0.0774918140171208,0.627285623109714
+"Sphyraena sphyraena","nppv","rises",0.200459712451087,0.415879196994939
+"Sphyraena sphyraena","mlotst","falls",0.311489740212803,0.130227946267318
+"Sphyraena sphyraena","o2","falls",0.255925176164229,0.0273178794817666
+"Sphyraena sphyraena","gebco_bathy","mixed",0.199673561094727,0.188133111812367
+"Sphyraena sphyraena","gebco_slope","falls",0.245192754931778,0.198420871186312
+"Lichia amia","thetao","falls",0.159156702310994,0.06772262289578
+"Lichia amia","tob","rises",0.0256295838718129,0.661620805870074
+"Lichia amia","nppv","rises",0.102124507982925,0.272397551518744
+"Lichia amia","mlotst","falls",0.128178575203405,0.0771471527817321
+"Lichia amia","o2","peaks in the middle",0.0916821962593052,0.0209285096396159
+"Lichia amia","gebco_bathy","falls",0.11805805536999,0.0939620540954387
+"Lichia amia","gebco_slope","falls",0.120440262860887,0.0974667238748237
+"Ophidion barbatum","thetao","falls",0.502954566005056,0.466372066895894
+"Ophidion barbatum","tob","lowest in the middle",0.82408420144408,0.504615317438595
+"Ophidion barbatum","nppv","rises",0.397555187856284,0.705512963979455
+"Ophidion barbatum","mlotst","falls",0.407332860937829,0.169822239401852
+"Ophidion barbatum","o2","falls",0.523264743161331,0.0488977747909325
+"Ophidion barbatum","gebco_bathy","falls",0.504354583370774,0.43556289898553
+"Ophidion barbatum","gebco_slope","rises",0.408884365036105,0.433054092550894
+"Callionymus risso","thetao","rises",0.240664902718622,0.412421606989391
+"Callionymus risso","tob","rises",0.0896701923398221,0.431156727581797
+"Callionymus risso","nppv","rises",0.197893958654057,0.272819193682036
+"Callionymus risso","mlotst","lowest in the middle",0.260246680108982,0.214435485209915
+"Callionymus risso","o2","peaks in the middle",0.148532588156649,0.264856834245227
+"Callionymus risso","gebco_bathy","rises",0.184708737666193,0.213082781626284
+"Callionymus risso","gebco_slope","falls",0.215885592178088,0.187693248592796
+"Liza saliens","thetao","rises",0.0522265294753644,0.273104724022854
+"Liza saliens","tob","rises",0.0256774056860671,0.103991101559211
+"Liza saliens","nppv","rises",0.0383293809553751,0.132271800129834
+"Liza saliens","mlotst","falls",0.144633511460293,0.0447837222104196
+"Liza saliens","o2","flat",0.0533453369131366,0.058247804924696
+"Liza saliens","gebco_bathy","flat",0.057936848135174,0.0426377288620897
+"Liza saliens","gebco_slope","flat",0.0439853384078902,0.0473620109359543
+"Scorpaena loppei","thetao","lowest in the middle",0.667442325140278,0.50665677306282
+"Scorpaena loppei","tob","lowest in the middle",0.172423476325232,0.221394253862918
+"Scorpaena loppei","nppv","rises",0.068349854830035,0.324459070983914
+"Scorpaena loppei","mlotst","falls",0.120394822365885,0.0621830443128071
+"Scorpaena loppei","o2","falls",0.344824235889785,0.00731733437359072
+"Scorpaena loppei","gebco_bathy","rises",0.121839427684044,0.150413929096934
+"Scorpaena loppei","gebco_slope","mixed",0.131902045577914,0.149090277046842
+"Coris julis","thetao","mixed",0.225451266629921,0.230504200299456
+"Coris julis","tob","rises",0.0396303719571036,0.639343822142156
+"Coris julis","nppv","mixed",0.22686119398482,0.240837326541962
+"Coris julis","mlotst","rises",0.192417400422432,0.269461345490114
+"Coris julis","o2","peaks in the middle",0.204274250826993,0.112367614250848
+"Coris julis","gebco_bathy","falls",0.24186438555459,0.218193739156534
+"Coris julis","gebco_slope","flat",0.232223849804265,0.22578369999105
+"Microchirus ocellatus","thetao","rises",0.0310838200023632,0.52470690820539
+"Microchirus ocellatus","tob","rises",0.271593093675413,0.629236432754615
+"Microchirus ocellatus","nppv","rises",0.212052859739918,0.268227106070465
+"Microchirus ocellatus","mlotst","mixed",0.180914461835032,0.189324035617534
+"Microchirus ocellatus","o2","rises",0.207752865581517,0.504236502891648
+"Microchirus ocellatus","gebco_bathy","falls",0.304812675501915,0.245567462514381
+"Microchirus ocellatus","gebco_slope","rises",0.288083056235588,0.317273212278892
+"Apogonichthyoides pharaonis","thetao","flat",0.000105862783339608,0.0104481014357949
+"Apogonichthyoides pharaonis","tob","rises",5.29729020860316e-05,0.107600443161104
+"Apogonichthyoides pharaonis","nppv","flat",0.000897159285153901,0.00599584365017679
+"Apogonichthyoides pharaonis","mlotst","flat",0.00118409071264928,0.00302841986489473
+"Apogonichthyoides pharaonis","o2","flat",0.00292506502649765,0.000766237337579119
+"Apogonichthyoides pharaonis","gebco_bathy","flat",0.00158967438918966,0.00225250461131881
+"Apogonichthyoides pharaonis","gebco_slope","flat",0.00188860252163492,0.00182507808360951
+"Bathysolea profundicola","thetao","rises",0.0865389169575364,0.15943099465424
+"Bathysolea profundicola","tob","falls",0.420287869717663,0.000413208212920471
+"Bathysolea profundicola","nppv","rises",0.0672390695698244,0.735059878527571
+"Bathysolea profundicola","mlotst","rises",0.0629384179668898,0.0956179932493517
+"Bathysolea profundicola","o2","falls",0.139550157278704,0.00736668797108769
+"Bathysolea profundicola","gebco_bathy","flat",0.117817567652345,0.0993046812666063
+"Bathysolea profundicola","gebco_slope","rises",0.109006354791313,0.147474208552809
+"Gonostoma denudatum","thetao","rises",0.259449655459609,0.941026541953775
+"Gonostoma denudatum","tob","falls",0.905293290596125,0.00469485683878753
+"Gonostoma denudatum","nppv","rises",0.671017515184524,0.758612477891859
+"Gonostoma denudatum","mlotst","peaks in the middle",0.498194876644771,0.478847413748856
+"Gonostoma denudatum","o2","falls",0.491868240877189,0.0924296582293551
+"Gonostoma denudatum","gebco_bathy","flat",0.703473975155032,0.712321356466903
+"Gonostoma denudatum","gebco_slope","mixed",0.68814280756118,0.674816674529444
+"Lepidion lepidion","thetao","falls",0.737988268553418,0.271371241292334
+"Lepidion lepidion","tob","falls",0.644893588126647,0.00552950266901678
+"Lepidion lepidion","nppv","rises",0.106732922873762,0.656450679296691
+"Lepidion lepidion","mlotst","mixed",0.32652678675596,0.315469045950515
+"Lepidion lepidion","o2","falls",0.783527720596996,0.00550826861700208
+"Lepidion lepidion","gebco_bathy","falls",0.389920045689238,0.360224210830149
+"Lepidion lepidion","gebco_slope","mixed",0.398950538623935,0.382287438021488
+"Callionymus pusillus","thetao","falls",0.268861562781663,0.0692502208546424
+"Callionymus pusillus","tob","rises",0.0857996422924515,0.649471667637843
+"Callionymus pusillus","nppv","rises",0.0989845589111779,0.151470958890165
+"Callionymus pusillus","mlotst","peaks in the middle",0.0511302427137693,0.0587952684364676
+"Callionymus pusillus","o2","rises",0.0612437073486645,0.196966206597924
+"Callionymus pusillus","gebco_bathy","falls",0.0800601528012405,0.0351783223789401
+"Callionymus pusillus","gebco_slope","falls",0.0932198570086579,0.0643329478995339
+"Atherinomorus forskalii","thetao","flat",0.00282458363819388,0.00388142067997678
+"Atherinomorus forskalii","tob","rises",3.42758780632751e-05,0.300515434327198
+"Atherinomorus forskalii","nppv","flat",0.00115906622164434,0.0105586238098364
+"Atherinomorus forskalii","mlotst","flat",0.000815091714129908,0.00448166630274674
+"Atherinomorus forskalii","o2","mixed",0.0178911316740307,1.17486871512706e-09
+"Atherinomorus forskalii","gebco_bathy","flat",0.00305862535162074,0.00570759708508012
+"Atherinomorus forskalii","gebco_slope","flat",0.00282639858530118,0.00339469828552474
+"Scomberomorus commerson","thetao","flat",8.24659203073721e-05,0.0055950279643251
+"Scomberomorus commerson","tob","rises",5.96926598002457e-05,0.0487250060227798
+"Scomberomorus commerson","nppv","flat",0.000486502847316214,0.00257275844530891
+"Scomberomorus commerson","mlotst","flat",0.000364803837823406,0.00139992900817736
+"Scomberomorus commerson","o2","flat",0.000898215346793544,0.000867572818204631
+"Scomberomorus commerson","gebco_bathy","flat",0.000399155068353496,0.00146124221014232
+"Scomberomorus commerson","gebco_slope","flat",0.000882519112359412,0.000770116451181023
+"Crystallogobius linearis","thetao","falls",0.208302936726765,0.0522606522725775
+"Crystallogobius linearis","tob","falls",0.0753807911852554,0.00387909491431248
+"Crystallogobius linearis","nppv","rises",0.0230846875609221,0.261990725414233
+"Crystallogobius linearis","mlotst","falls",0.0838454150303985,0.0587729641793546
+"Crystallogobius linearis","o2","mixed",0.0165260461246244,0.00275736482064936
+"Crystallogobius linearis","gebco_bathy","flat",0.0638624788043777,0.0594904005102677
+"Crystallogobius linearis","gebco_slope","flat",0.0644996173889878,0.0559210575571373
+"Alepocephalus rostratus","thetao","rises",0.34495019198108,0.72209398537353
+"Alepocephalus rostratus","tob","falls",0.786967432636295,1.96422116141244e-06
+"Alepocephalus rostratus","nppv","rises",0.310498897949385,0.588778864995475
+"Alepocephalus rostratus","mlotst","falls",0.486261846773264,0.446514853143423
+"Alepocephalus rostratus","o2","peaks in the middle",0.277575984793773,0.113696231872072
+"Alepocephalus rostratus","gebco_bathy","falls",0.481048519209693,0.347086493522372
+"Alepocephalus rostratus","gebco_slope","mixed",0.471946259087851,0.454738314431847
+"Pagrus caeruleostictus","thetao","rises",0.00101638376957229,0.464364488391245
+"Pagrus caeruleostictus","tob","flat",0.0412009960969419,0.0442657868314241
+"Pagrus caeruleostictus","nppv","flat",0.0408432698433529,0.0439302131585788
+"Pagrus caeruleostictus","mlotst","flat",0.0422641211139723,0.0422641211139723
+"Pagrus caeruleostictus","o2","flat",0.0422641211139723,0.0422641211139723
+"Pagrus caeruleostictus","gebco_bathy","flat",0.0436915375156204,0.0378016880843223
+"Pagrus caeruleostictus","gebco_slope","flat",0.0422641211139723,0.036904619575752
+"Symphodus cinereus","thetao","falls",0.28722321654812,0.220996688412074
+"Symphodus cinereus","tob","rises",0.212513561204571,0.771815116130148
+"Symphodus cinereus","nppv","rises",0.203847357493801,0.265812256150617
+"Symphodus cinereus","mlotst","mixed",0.201623141651709,0.207191350842154
+"Symphodus cinereus","o2","rises",0.169161861506656,0.346270236257296
+"Symphodus cinereus","gebco_bathy","rises",0.127181609400287,0.199870315370446
+"Symphodus cinereus","gebco_slope","falls",0.2339795001442,0.169353592576087
+"Ophisurus serpens","thetao","falls",0.404147369936842,0.334199985535985
+"Ophisurus serpens","tob","falls",0.331266293194452,0.30067241358384
+"Ophisurus serpens","nppv","rises",0.242630835180646,0.778460239769508
+"Ophisurus serpens","mlotst","falls",0.327553697813866,0.258697635053744
+"Ophisurus serpens","o2","falls",0.495523491049532,0.00733679358923248
+"Ophisurus serpens","gebco_bathy","rises",0.27276812479209,0.387443881666774
+"Ophisurus serpens","gebco_slope","flat",0.32591202597782,0.331804760353397
+"Aulopus filamentosus","thetao","falls",0.580725424881902,0.49734240256422
+"Aulopus filamentosus","tob","lowest in the middle",0.637438464368408,0.538376483803128
+"Aulopus filamentosus","nppv","rises",0.423970843305723,0.812075862999824
+"Aulopus filamentosus","mlotst","peaks in the middle",0.227401163844508,0.337391394105459
+"Aulopus filamentosus","o2","falls",0.793181875933194,0.00147404799602624
+"Aulopus filamentosus","gebco_bathy","lowest in the middle",0.575122893792201,0.575356258971949
+"Aulopus filamentosus","gebco_slope","rises",0.525718384446156,0.561688060078748
+"Phycis phycis","thetao","lowest in the middle",0.449950258721499,0.520464672876532
+"Phycis phycis","tob","mixed",0.453243873937911,0.471814000015955
+"Phycis phycis","nppv","rises",0.406608581873589,0.630967172805041
+"Phycis phycis","mlotst","falls",0.432564993326891,0.384844628514074
+"Phycis phycis","o2","falls",0.453498259210359,0.0216368432569599
+"Phycis phycis","gebco_bathy","rises",0.405303297052612,0.460978987582139
+"Phycis phycis","gebco_slope","falls",0.463366999032243,0.433518907486101
+"Gymnammodytes cicerelus","thetao","falls",0.340570415393737,0.0350958348434858
+"Gymnammodytes cicerelus","tob","rises",0.0151414257024473,0.398407310324546
+"Gymnammodytes cicerelus","nppv","rises",0.0377623313707424,0.0937567620396094
+"Gymnammodytes cicerelus","mlotst","mixed",0.0350121314820872,0.0452705632976827
+"Gymnammodytes cicerelus","o2","mixed",0.0608992218416947,0.0458455338136693
+"Gymnammodytes cicerelus","gebco_bathy","mixed",0.0502953257974885,0.0546143196990789
+"Gymnammodytes cicerelus","gebco_slope","mixed",0.0812592248181564,0.0772181667279002
+"Callanthias ruber","thetao","falls",0.761849686746135,0.416369589334067
+"Callanthias ruber","tob","peaks in the middle",0.260361232276679,0.0644376874001046
+"Callanthias ruber","nppv","rises",0.375046865180573,0.83422457352855
+"Callanthias ruber","mlotst","peaks in the middle",0.422261310223292,0.317219027494443
+"Callanthias ruber","o2","falls",0.737560080768433,0.00110795282186581
+"Callanthias ruber","gebco_bathy","rises",0.414607651751274,0.465836273655059
+"Callanthias ruber","gebco_slope","mixed",0.487948658492268,0.484052248404049
+"Naucrates ductor","thetao","lowest in the middle",0.449610557758172,0.36647204719055
+"Naucrates ductor","tob","falls",0.691651679993872,0.1491691216946
+"Naucrates ductor","nppv","rises",0.247038221847779,0.771263637094136
+"Naucrates ductor","mlotst","falls",0.473642355977088,0.32423322801445
+"Naucrates ductor","o2","falls",0.609537355787702,0.00158297645677148
+"Naucrates ductor","gebco_bathy","mixed",0.307698897683236,0.324036798901247
+"Naucrates ductor","gebco_slope","falls",0.359392756575605,0.272908419527829
+"Lesueurigobius sanzi","thetao","falls",0.177593200041332,0.0708525547438744
+"Lesueurigobius sanzi","tob","mixed",0.214199387088803,0.209676627116879
+"Lesueurigobius sanzi","nppv","rises",0.0282668714694679,0.588282219826244
+"Lesueurigobius sanzi","mlotst","falls",0.218411477358246,0.014369063816671
+"Lesueurigobius sanzi","o2","falls",0.160353584950485,0.000169377103225213
+"Lesueurigobius sanzi","gebco_bathy","falls",0.143560159751853,0.0818518233371107
+"Lesueurigobius sanzi","gebco_slope","mixed",0.0955642690314861,0.11500350602795
+"Dactylopterus volitans","thetao","rises",0.0736349942838318,0.281872147716487
+"Dactylopterus volitans","tob","peaks in the middle",0.0779183173687874,0.450739797413802
+"Dactylopterus volitans","nppv","rises",0.197256316121809,0.601296541944763
+"Dactylopterus volitans","mlotst","falls",0.330189694303389,0.166880711982144
+"Dactylopterus volitans","o2","falls",0.351154948766623,0.0250926345410313
+"Dactylopterus volitans","gebco_bathy","mixed",0.260117884407889,0.269772827835402
+"Dactylopterus volitans","gebco_slope","mixed",0.272858641739437,0.276550783015468
+"Liza aurata","thetao","falls",0.127792717299097,0.104961601285015
+"Liza aurata","tob","rises",0.0229539769424877,0.254868602682068
+"Liza aurata","nppv","rises",0.0708396442121289,0.290440509321285
+"Liza aurata","mlotst","falls",0.152210970853179,0.0388052595359308
+"Liza aurata","o2","falls",0.387737712526601,0.038378315190324
+"Liza aurata","gebco_bathy","peaks in the middle",0.0579132487433292,0.0504520308869766
+"Liza aurata","gebco_slope","flat",0.0888252111470717,0.0882491577293671
+"Dalophis imberbis","thetao","falls",0.745984255356548,0.235370227395131
+"Dalophis imberbis","tob","rises",0.215650347604833,0.444285831532093
+"Dalophis imberbis","nppv","rises",0.31185008832594,0.53993998496584
+"Dalophis imberbis","mlotst","falls",0.390232591028084,0.184525709675796
+"Dalophis imberbis","o2","falls",0.625595657287567,0.00670475990307297
+"Dalophis imberbis","gebco_bathy","falls",0.363687629759349,0.293685271411563
+"Dalophis imberbis","gebco_slope","rises",0.314622369921516,0.351117727905481
+"Benthocometes robustus","thetao","rises",0.706031292652181,0.777818055657256
+"Benthocometes robustus","tob","falls",0.601517276600934,0.0259141291095103
+"Benthocometes robustus","nppv","rises",0.709528236490668,0.795803186328917
+"Benthocometes robustus","mlotst","peaks in the middle",0.683907620618806,0.647800851289627
+"Benthocometes robustus","o2","falls",0.628792922190951,0.014569038377947
+"Benthocometes robustus","gebco_bathy","rises",0.68855744617273,0.742346118287581
+"Benthocometes robustus","gebco_slope","mixed",0.722546620072103,0.734923649634227
+"Facciolella oxyrhyncha","thetao","rises",0.0144474950294962,0.852948576326836
+"Facciolella oxyrhyncha","tob","falls",0.869582953770849,0.185868401694987
+"Facciolella oxyrhyncha","nppv","falls",0.482035685290303,0.00536373565079961
+"Facciolella oxyrhyncha","mlotst","falls",0.863486265380896,0.291523957342806
+"Facciolella oxyrhyncha","o2","falls",0.793045155873499,0.0753221704601109
+"Facciolella oxyrhyncha","gebco_bathy","falls",0.728306220794925,0.651707685743468
+"Facciolella oxyrhyncha","gebco_slope","rises",0.663411929455236,0.691201447427592
+"Gouania willdenowi","thetao","lowest in the middle",0.727982853254442,0.460313489649574
+"Gouania willdenowi","tob","rises",0.160972719620414,0.610834963358314
+"Gouania willdenowi","nppv","peaks in the middle",0.29656948304783,0.327566462733137
+"Gouania willdenowi","mlotst","rises",0.1548255415689,0.34602282859593
+"Gouania willdenowi","o2","falls",0.530659374861314,0.120387760866399
+"Gouania willdenowi","gebco_bathy","peaks in the middle",0.179016134341577,0.207380649919262
+"Gouania willdenowi","gebco_slope","rises",0.336519292904661,0.370901696926929
+"Microlipophrys adriaticus","thetao","falls",0.219728012252488,3.17958901076346e-05
+"Microlipophrys adriaticus","tob","rises",0.000109525133263088,0.0925174741907607
+"Microlipophrys adriaticus","nppv","flat",0.00323049267077603,0.000352607468592587
+"Microlipophrys adriaticus","mlotst","flat",0.00197672876133532,0.00118043216865655
+"Microlipophrys adriaticus","o2","flat",0.000780312031591722,0.00519819369164363
+"Microlipophrys adriaticus","gebco_bathy","flat",0.000686993544305351,0.00128443401955608
+"Microlipophrys adriaticus","gebco_slope","flat",0.00173183323674847,0.00107623496593839
+"Lithognathus mormyrus","thetao","lowest in the middle",0.329726401151044,0.350859929066922
+"Lithognathus mormyrus","tob","rises",0.284585510673577,0.53531989417776
+"Lithognathus mormyrus","nppv","rises",0.295458886842882,0.387372889105036
+"Lithognathus mormyrus","mlotst","flat",0.31084332662336,0.30103335931866
+"Lithognathus mormyrus","o2","falls",0.333959224707619,0.236551331246228
+"Lithognathus mormyrus","gebco_bathy","flat",0.303392190746726,0.309836799166208
+"Lithognathus mormyrus","gebco_slope","flat",0.306874418468029,0.312789002314863
+"Vinciguerria attenuata","thetao","peaks in the middle",0.24478935348237,0.50212200021509
+"Vinciguerria attenuata","tob","falls",0.65692178930457,0.258295437885116
+"Vinciguerria attenuata","nppv","rises",0.523699296484139,0.610923835268247
+"Vinciguerria attenuata","mlotst","rises",0.489537754405597,0.620806038705935
+"Vinciguerria attenuata","o2","falls",0.655691159930959,0.0675743960106937
+"Vinciguerria attenuata","gebco_bathy","rises",0.514069825050052,0.567310131093708
+"Vinciguerria attenuata","gebco_slope","rises",0.539993591795872,0.586741178698828
+"Microichthys coccoi","thetao","rises",0.476734803655734,0.732796538823691
+"Microichthys coccoi","tob","falls",0.728098194335117,0.000287273181664438
+"Microichthys coccoi","nppv","falls",0.67166805355994,0.452261306656109
+"Microichthys coccoi","mlotst","rises",0.476711176651284,0.662828494649307
+"Microichthys coccoi","o2","falls",0.326839767301947,9.63430490593102e-05
+"Microichthys coccoi","gebco_bathy","flat",0.652480757891509,0.658425527751453
+"Microichthys coccoi","gebco_slope","rises",0.649601768026308,0.670148652727318
+"Ostorhinchus fasciatus","thetao","flat",5.4362523060551e-10,0.00536249870458539
+"Ostorhinchus fasciatus","tob","flat",3.7403699515193e-06,0.000104392717852009
+"Ostorhinchus fasciatus","nppv","flat",7.88556382400113e-06,0.000206939732432319
+"Ostorhinchus fasciatus","mlotst","flat",1.24806531969652e-05,1.66857182137008e-05
+"Ostorhinchus fasciatus","o2","flat",1.44174952754219e-05,1.24806531969652e-05
+"Ostorhinchus fasciatus","gebco_bathy","flat",1.43921791923258e-05,1.24806531969652e-05
+"Ostorhinchus fasciatus","gebco_slope","flat",1.24806531969652e-05,1.24806531969652e-05
+"Gaidropsarus vulgaris","thetao","lowest in the middle",0.815498526219473,0.576247873086032
+"Gaidropsarus vulgaris","tob","lowest in the middle",0.480786709710935,0.199898980305872
+"Gaidropsarus vulgaris","nppv","mixed",0.228320678419521,0.211515856024104
+"Gaidropsarus vulgaris","mlotst","mixed",0.177685931178361,0.188395611887243
+"Gaidropsarus vulgaris","o2","falls",0.240519836696505,0.0185794067704308
+"Gaidropsarus vulgaris","gebco_bathy","falls",0.244481836680183,0.16421213819747
+"Gaidropsarus vulgaris","gebco_slope","flat",0.193936461566422,0.193936461566422
+"Electrona risso","thetao","rises",0.297704950938992,0.852232775879848
+"Electrona risso","tob","falls",0.948163472794761,0.367660587270152
+"Electrona risso","nppv","flat",0.669595350865035,0.68601788462257
+"Electrona risso","mlotst","falls",0.655505736194329,0.63004676781297
+"Electrona risso","o2","falls",0.612041233323933,0.0672283327321054
+"Electrona risso","gebco_bathy","mixed",0.605977735609252,0.623975691993201
+"Electrona risso","gebco_slope","falls",0.683899227059332,0.628388832735703
+"Pagrus auriga","thetao","flat",0.0180621340310649,0.0323619668057059
+"Pagrus auriga","tob","rises",0.0209654095024865,0.0420818314721333
+"Pagrus auriga","nppv","rises",0.0165997311639039,0.324056032215493
+"Pagrus auriga","mlotst","falls",0.208656775482679,0.0331020957272919
+"Pagrus auriga","o2","falls",0.0445508631003743,0.0040161603098292
+"Pagrus auriga","gebco_bathy","mixed",0.0294759196399881,0.0466145265943894
+"Pagrus auriga","gebco_slope","flat",0.0304752418837355,0.0325297618024945
+"Deltentosteus collonianus","thetao","peaks in the middle",0.0428520193418167,0.0664920868675664
+"Deltentosteus collonianus","tob","peaks in the middle",0.0138946090323332,0.0946542966581229
+"Deltentosteus collonianus","nppv","rises",0.0263911411640476,0.186881145645391
+"Deltentosteus collonianus","mlotst","peaks in the middle",0.0217840202012952,0.0318671694446903
+"Deltentosteus collonianus","o2","falls",0.631436055445449,0.0127891686129127
+"Deltentosteus collonianus","gebco_bathy","falls",0.0968230884501798,0.0719975203378477
+"Deltentosteus collonianus","gebco_slope","falls",0.0910677931762111,0.0699320856566483
+"Trachyscorpia cristulata echinata","thetao","falls",0.274110929092818,0.0400381947224016
+"Trachyscorpia cristulata echinata","tob","falls",0.846501753893131,2.02000168179325e-05
+"Trachyscorpia cristulata echinata","nppv","rises",0.0869145093737052,0.17105719275612
+"Trachyscorpia cristulata echinata","mlotst","flat",0.0913784386919003,0.0913784386919003
+"Trachyscorpia cristulata echinata","o2","falls",0.140110737574124,0.00696381578428826
+"Trachyscorpia cristulata echinata","gebco_bathy","flat",0.0871384062247324,0.0931652771811846
+"Trachyscorpia cristulata echinata","gebco_slope","rises",0.0794482704558316,0.144158729676641
+"Sillago suezensis","thetao","rises",7.21218845983235e-09,0.02088588221783
+"Sillago suezensis","tob","flat",5.68129641613731e-05,0.000136285739061284
+"Sillago suezensis","nppv","flat",4.13596548037727e-05,0.00353940045145161
+"Sillago suezensis","mlotst","flat",0.000131591831559273,3.44764860610888e-05
+"Sillago suezensis","o2","flat",7.4684699600848e-05,7.4684699600848e-05
+"Sillago suezensis","gebco_bathy","flat",7.12410515283798e-05,9.93972362333356e-05
+"Sillago suezensis","gebco_slope","flat",7.4684699600848e-05,7.21993207918537e-05
+"Brama brama","thetao","rises",0.268372579893694,0.622858908835727
+"Brama brama","tob","falls",0.948099885319834,0.595168027360056
+"Brama brama","nppv","rises",0.488486511909035,0.775729670939258
+"Brama brama","mlotst","falls",0.607420906428026,0.483471364565648
+"Brama brama","o2","falls",0.7272962109745,0.0325938045048906
+"Brama brama","gebco_bathy","rises",0.467950482425038,0.553661051999298
+"Brama brama","gebco_slope","rises",0.554066712624943,0.592475860445258
+"Acantholabrus palloni","thetao","falls",0.82841533099,0.402327042484878
+"Acantholabrus palloni","tob","falls",0.673019973581147,0.26448082579916
+"Acantholabrus palloni","nppv","falls",0.588178013326898,0.328624986688823
+"Acantholabrus palloni","mlotst","rises",0.354108960816806,0.591542475298952
+"Acantholabrus palloni","o2","falls",0.705940989289098,0.0936714075411439
+"Acantholabrus palloni","gebco_bathy","peaks in the middle",0.340272971214978,0.385351466497108
+"Acantholabrus palloni","gebco_slope","falls",0.425742849185565,0.3504882418548
+"Alepes djedaba","thetao","rises",0.000148758152416734,0.0254937198355347
+"Alepes djedaba","tob","rises",0.00151003639266591,0.021854178121037
+"Alepes djedaba","nppv","flat",0.0024917035807503,0.00401290669203086
+"Alepes djedaba","mlotst","flat",0.00380539943947996,0.00913205694953092
+"Alepes djedaba","o2","flat",0.00400388322416891,0.00208299688373134
+"Alepes djedaba","gebco_bathy","flat",0.00472410665513469,0.00392822634950602
+"Alepes djedaba","gebco_slope","flat",0.00334699741655451,0.00614033104283794
+"Dentex dentex","thetao","rises",0.278393158528952,0.427288145280061
+"Dentex dentex","tob","lowest in the middle",0.496582103217961,0.50122432349668
+"Dentex dentex","nppv","rises",0.318960721461989,0.591242496048794
+"Dentex dentex","mlotst","rises",0.332285575782288,0.3880567478625
+"Dentex dentex","o2","falls",0.384827047656475,0.0774784870082318
+"Dentex dentex","gebco_bathy","rises",0.289378459346758,0.353227943216491
+"Dentex dentex","gebco_slope","flat",0.358415217647766,0.358453929737547
+"Lampanyctus pusillus","thetao","rises",0.201996412001709,0.586174339709695
+"Lampanyctus pusillus","tob","falls",0.34989879284927,0.105567020357725
+"Lampanyctus pusillus","nppv","rises",0.522022108720874,0.653988807797276
+"Lampanyctus pusillus","mlotst","falls",0.593221034672675,0.460021859231456
+"Lampanyctus pusillus","o2","falls",0.67443784676182,0.120980600121088
+"Lampanyctus pusillus","gebco_bathy","rises",0.540468405046065,0.577573076856709
+"Lampanyctus pusillus","gebco_slope","flat",0.561322727732592,0.557582821479175
+"Epinephelus aeneus","thetao","rises",0.170563142711062,0.474493671372949
+"Epinephelus aeneus","tob","rises",0.346850274346515,0.488722630385361
+"Epinephelus aeneus","nppv","rises",0.300140380185856,0.699919211417513
+"Epinephelus aeneus","mlotst","falls",0.397435722685937,0.306159778066811
+"Epinephelus aeneus","o2","falls",0.471710665554566,0.0610757295791695
+"Epinephelus aeneus","gebco_bathy","falls",0.377302004796912,0.316642797075826
+"Epinephelus aeneus","gebco_slope","falls",0.374981755718213,0.337516653288031
+"Sphoeroides pachygaster","thetao","rises",0.397232068974655,0.442929366862413
+"Sphoeroides pachygaster","tob","rises",0.342390723822645,0.508136132132275
+"Sphoeroides pachygaster","nppv","rises",0.423509494216797,0.591031181721531
+"Sphoeroides pachygaster","mlotst","rises",0.399756239456514,0.442728492771985
+"Sphoeroides pachygaster","o2","falls",0.746938078118747,0.115094820163804
+"Sphoeroides pachygaster","gebco_bathy","rises",0.388042552441084,0.434244062014849
+"Sphoeroides pachygaster","gebco_slope","flat",0.43228788713316,0.4482688021446
+"Cheilodipterus novemstriatus","thetao","rises",5.80122520053447e-06,0.130336063616982
+"Cheilodipterus novemstriatus","tob","rises",0.000215876313399369,0.0738056965378299
+"Cheilodipterus novemstriatus","nppv","flat",0.00126236249297461,0.00359018612802513
+"Cheilodipterus novemstriatus","mlotst","flat",0.00103543618934988,0.00642208436723977
+"Cheilodipterus novemstriatus","o2","flat",0.00144296348660644,0.00288582549520677
+"Cheilodipterus novemstriatus","gebco_bathy","flat",0.00288582549520677,0.00288582549520677
+"Cheilodipterus novemstriatus","gebco_slope","flat",0.00224710736673619,0.00288582549520677
+"Pomadasys stridens","thetao","mixed",2.20166812444108e-07,0.0184109989914906
+"Pomadasys stridens","tob","flat",3.67507206096686e-05,0.00305331614511124
+"Pomadasys stridens","nppv","flat",6.85472635803079e-05,0.000860543511463393
+"Pomadasys stridens","mlotst","flat",0.000150430664965552,0.000177742992390079
+"Pomadasys stridens","o2","flat",0.000171124057413686,0.000187448670692212
+"Pomadasys stridens","gebco_bathy","flat",0.000163432085741191,0.000168114756342944
+"Pomadasys stridens","gebco_slope","flat",0.000215166308583733,7.71033342026508e-05
+"Stromateus fiatola","thetao","rises",0.0746717865113958,0.335271269043293
+"Stromateus fiatola","tob","rises",0.201698537624237,0.240340609383592
+"Stromateus fiatola","nppv","rises",0.161761456637379,0.759462102078195
+"Stromateus fiatola","mlotst","falls",0.479326684316199,0.0849114737021116
+"Stromateus fiatola","o2","falls",0.427082479083337,0.00958303378145355
+"Stromateus fiatola","gebco_bathy","falls",0.215467790913487,0.0749108601585549
+"Stromateus fiatola","gebco_slope","rises",0.210219610484816,0.250033900977783
+"Symphodus mediterraneus","thetao","falls",0.328628379119685,0.230523322881684
+"Symphodus mediterraneus","tob","rises",0.186806136636231,0.654635600194825
+"Symphodus mediterraneus","nppv","peaks in the middle",0.261735249669081,0.410506632978712
+"Symphodus mediterraneus","mlotst","rises",0.267032258128341,0.311487158428459
+"Symphodus mediterraneus","o2","falls",0.311703852413848,0.0881656342288036
+"Symphodus mediterraneus","gebco_bathy","mixed",0.279525614116523,0.268380459337498
+"Symphodus mediterraneus","gebco_slope","flat",0.287675843191731,0.279154251734955
+"Diplodus sargus sargus","thetao","falls",0.32348487843197,0.251508686724489
+"Diplodus sargus sargus","tob","rises",0.101648202264107,0.628542892018105
+"Diplodus sargus sargus","nppv","rises",0.251259821469106,0.291180689814476
+"Diplodus sargus sargus","mlotst","rises",0.226058992949054,0.298759609677513
+"Diplodus sargus sargus","o2","peaks in the middle",0.24271995365466,0.0725950098214464
+"Diplodus sargus sargus","gebco_bathy","flat",0.253045654405016,0.258513607863791
+"Diplodus sargus sargus","gebco_slope","flat",0.256964265490337,0.252841700316524
+"Hippocampus hippocampus","thetao","lowest in the middle",0.370847003273407,0.45982672469246
+"Hippocampus hippocampus","tob","lowest in the middle",0.349601462402371,0.495807931202145
+"Hippocampus hippocampus","nppv","rises",0.206942195489624,0.509949912291225
+"Hippocampus hippocampus","mlotst","falls",0.323379932416873,0.183935183385059
+"Hippocampus hippocampus","o2","falls",0.324263472196565,0.145199509606339
+"Hippocampus hippocampus","gebco_bathy","mixed",0.270735459692627,0.274536949014533
+"Hippocampus hippocampus","gebco_slope","rises",0.252222475954821,0.280585861660196
+"Pomatoschistus marmoratus","thetao","falls",0.258669003084809,0.140716679920718
+"Pomatoschistus marmoratus","tob","rises",0.204798800186717,0.683482027581972
+"Pomatoschistus marmoratus","nppv","rises",0.170945335387326,0.318978596330118
+"Pomatoschistus marmoratus","mlotst","falls",0.201784181183615,0.109021204468821
+"Pomatoschistus marmoratus","o2","rises",0.188985294955511,0.249054016720906
+"Pomatoschistus marmoratus","gebco_bathy","flat",0.187862033865648,0.190115827953318
+"Pomatoschistus marmoratus","gebco_slope","rises",0.186008319163678,0.206568247606406
+"Sudis hyalina","thetao","rises",0.16717286007545,0.693753935948302
+"Sudis hyalina","tob","falls",0.92414912283912,0.38528888979664
+"Sudis hyalina","nppv","falls",0.707833280443023,0.179444325826819
+"Sudis hyalina","mlotst","peaks in the middle",0.554086930809669,0.4536099874608
+"Sudis hyalina","o2","falls",0.744666852153113,0.201924603668195
+"Sudis hyalina","gebco_bathy","falls",0.648554831751066,0.617878891451809
+"Sudis hyalina","gebco_slope","mixed",0.673544071855861,0.692735475294524
+"Ariosoma balearicum","thetao","falls",0.4947359805348,0.371155770760893
+"Ariosoma balearicum","tob","rises",0.281957946821459,0.561564333828843
+"Ariosoma balearicum","nppv","rises",0.43587829144659,0.695400974854778
+"Ariosoma balearicum","mlotst","falls",0.375181476036207,0.277320347157241
+"Ariosoma balearicum","o2","falls",0.615770574206341,0.0092261584442633
+"Ariosoma balearicum","gebco_bathy","falls",0.388615637913798,0.363464366293244
+"Ariosoma balearicum","gebco_slope","falls",0.394663115913722,0.299420674297563
+"Trachinus araneus","thetao","falls",0.109858465581029,0.0522023565022278
+"Trachinus araneus","tob","rises",0.0135603686724578,0.502528431603101
+"Trachinus araneus","nppv","rises",0.0643371257741794,0.477950816016094
+"Trachinus araneus","mlotst","falls",0.158171356199543,0.0860823284891173
+"Trachinus araneus","o2","falls",0.475618808061864,0.000138421896745982
+"Trachinus araneus","gebco_bathy","flat",0.134251168766459,0.136567933095528
+"Trachinus araneus","gebco_slope","falls",0.14737977126943,0.122876182302119
+"Gonichthys cocco","thetao","rises",0.268396963426767,0.541856245360623
+"Gonichthys cocco","tob","falls",0.959276101710873,0.000924691730997547
+"Gonichthys cocco","nppv","lowest in the middle",0.584667144790669,0.641050874462791
+"Gonichthys cocco","mlotst","rises",0.372471411567988,0.603829484565044
+"Gonichthys cocco","o2","falls",0.704094786176789,0.00677851803279697
+"Gonichthys cocco","gebco_bathy","falls",0.603436171142563,0.567007928448162
+"Gonichthys cocco","gebco_slope","mixed",0.518872574113682,0.532221209192881
+"Apterichtus caecus","thetao","falls",0.343929620169332,0.0878801360720923
+"Apterichtus caecus","tob","rises",0.0552993166123893,0.150599626765567
+"Apterichtus caecus","nppv","rises",0.025639628362819,0.644612284156754
+"Apterichtus caecus","mlotst","flat",0.0923195628954902,0.0792297477449177
+"Apterichtus caecus","o2","falls",0.407024883403853,0.00128184040062101
+"Apterichtus caecus","gebco_bathy","mixed",0.081325490757366,0.0718811939372883
+"Apterichtus caecus","gebco_slope","flat",0.0830351588644803,0.0976372097806544
+"Syngnathus phlegon","thetao","rises",0.304651527030926,0.732692005668197
+"Syngnathus phlegon","tob","falls",0.968694572630842,0.0512090064639595
+"Syngnathus phlegon","nppv","rises",0.528361281056783,0.792894124050755
+"Syngnathus phlegon","mlotst","falls",0.585676544139238,0.371630123980223
+"Syngnathus phlegon","o2","falls",0.549395591924291,0.0805468440305103
+"Syngnathus phlegon","gebco_bathy","rises",0.571110946416404,0.598157366146402
+"Syngnathus phlegon","gebco_slope","flat",0.571328024971365,0.563152881476707
+"Bathypterois dubius","thetao","rises",0.412647509137937,0.681270613308736
+"Bathypterois dubius","tob","falls",0.972220995068051,0.000817276580058952
+"Bathypterois dubius","nppv","falls",0.642936767256495,0.300999439297481
+"Bathypterois dubius","mlotst","falls",0.63746310956455,0.57976408241462
+"Bathypterois dubius","o2","falls",0.685708628248634,0.0193229050751446
+"Bathypterois dubius","gebco_bathy","falls",0.6965093098502,0.6030290436608
+"Bathypterois dubius","gebco_slope","mixed",0.601774066789686,0.621299321588916
+"Pomatoschistus minutus","thetao","falls",0.204057557377017,0.0558093564407351
+"Pomatoschistus minutus","tob","falls",0.161254948270662,0.111388494973632
+"Pomatoschistus minutus","nppv","falls",0.155862710366639,0.0527739500950103
+"Pomatoschistus minutus","mlotst","falls",0.146823237928804,0.0929772987498063
+"Pomatoschistus minutus","o2","peaks in the middle",0.412996313036711,0.207441076659538
+"Pomatoschistus minutus","gebco_bathy","rises",0.0357030141194424,0.0810123898988512
+"Pomatoschistus minutus","gebco_slope","falls",0.0983287224628297,0.0743244237987684
+"Dicentrarchus labrax","thetao","falls",0.440405024499874,0.270119001697566
+"Dicentrarchus labrax","tob","rises",0.310973187256084,0.559468201860304
+"Dicentrarchus labrax","nppv","rises",0.293174919502907,0.455615833554358
+"Dicentrarchus labrax","mlotst","rises",0.304341496763785,0.369825843328973
+"Dicentrarchus labrax","o2","falls",0.399223217536519,0.166551500288394
+"Dicentrarchus labrax","gebco_bathy","falls",0.34989903134854,0.3004692852506
+"Dicentrarchus labrax","gebco_slope","mixed",0.336142313720673,0.316194524452154
+"Echiodon dentatus","thetao","falls",0.844174879102941,0.604967465890007
+"Echiodon dentatus","tob","falls",0.951707112674529,0.13835159378233
+"Echiodon dentatus","nppv","rises",0.634036862154104,0.841945756397969
+"Echiodon dentatus","mlotst","falls",0.591899998370748,0.424156445271002
+"Echiodon dentatus","o2","falls",0.877433760960989,0.00546997353661089
+"Echiodon dentatus","gebco_bathy","falls",0.63386621006234,0.611850514588814
+"Echiodon dentatus","gebco_slope","rises",0.541799272711064,0.584381030353124
+"Sardinella maderensis","thetao","rises",0.00540235640417291,0.378709291042174
+"Sardinella maderensis","tob","flat",0.0804333842001579,0.09438643159619
+"Sardinella maderensis","nppv","rises",0.0754931771508145,0.452119459895207
+"Sardinella maderensis","mlotst","flat",0.10098490501186,0.0884321582088967
+"Sardinella maderensis","o2","falls",0.175119742307717,0.0626295913834064
+"Sardinella maderensis","gebco_bathy","flat",0.0884321582088967,0.0778084078786103
+"Sardinella maderensis","gebco_slope","flat",0.0865473897590664,0.0935847190553502
+"Liza ramada","thetao","lowest in the middle",0.422126577257883,0.433222993593954
+"Liza ramada","tob","lowest in the middle",0.381019021142121,0.315435230474313
+"Liza ramada","nppv","rises",0.14721556653553,0.253567569105533
+"Liza ramada","mlotst","falls",0.216302320731845,0.140186034222133
+"Liza ramada","o2","falls",0.198312390353453,0.098656109117956
+"Liza ramada","gebco_bathy","falls",0.202612483351006,0.141199882019712
+"Liza ramada","gebco_slope","flat",0.164587998394171,0.166555419542576
+"Echeneis naucrates","thetao","rises",0.0402602279912654,0.111841386045952
+"Echeneis naucrates","tob","rises",0.00805544284532112,0.303630819724406
+"Echeneis naucrates","nppv","rises",0.0210285280165954,0.164314949953517
+"Echeneis naucrates","mlotst","rises",0.0121253587246079,0.0601331427402605
+"Echeneis naucrates","o2","falls",0.0469735899241625,0.0239119116027764
+"Echeneis naucrates","gebco_bathy","flat",0.0417554166496883,0.0411755606527486
+"Echeneis naucrates","gebco_slope","flat",0.0444582027544895,0.0316577758694161
+"Nerophis maculatus","thetao","lowest in the middle",0.538930611543727,0.238583958985259
+"Nerophis maculatus","tob","rises",0.121094299839123,0.428399105032771
+"Nerophis maculatus","nppv","rises",0.166335290750402,0.339503017932346
+"Nerophis maculatus","mlotst","flat",0.183393864715479,0.188264637548226
+"Nerophis maculatus","o2","falls",0.194606762957495,0.0387177339847376
+"Nerophis maculatus","gebco_bathy","peaks in the middle",0.0527316897592809,0.099651507884516
+"Nerophis maculatus","gebco_slope","flat",0.193596883868188,0.188264637548226
+"Lobianchia gemellarii","thetao","rises",0.185212566791921,0.765444030563796
+"Lobianchia gemellarii","tob","falls",0.982002244158073,0.285215501458816
+"Lobianchia gemellarii","nppv","falls",0.732499234231452,0.434689446843682
+"Lobianchia gemellarii","mlotst","falls",0.674897119023996,0.465286546676075
+"Lobianchia gemellarii","o2","falls",0.628976875079192,0.125767555398262
+"Lobianchia gemellarii","gebco_bathy","rises",0.649234311906623,0.730165035603683
+"Lobianchia gemellarii","gebco_slope","falls",0.701643831036208,0.573684957492594
+"Microchirus boscanion","thetao","rises",0.103469124781034,0.57056993632834
+"Microchirus boscanion","tob","falls",0.965385228876579,0.000116116114416194
+"Microchirus boscanion","nppv","rises",0.304742696177331,0.875747466285154
+"Microchirus boscanion","mlotst","falls",0.402232315856837,0.251903613510699
+"Microchirus boscanion","o2","falls",0.514526362842191,0.0241540641478039
+"Microchirus boscanion","gebco_bathy","falls",0.48606158375116,0.249109097932861
+"Microchirus boscanion","gebco_slope","flat",0.352333352750905,0.351235807013143
+"Ophidion rochei","thetao","flat",0.120795971953759,0.115679808506503
+"Ophidion rochei","tob","rises",0.0863690483892748,0.183090840552335
+"Ophidion rochei","nppv","rises",0.0844005425900241,0.443946600298849
+"Ophidion rochei","mlotst","flat",0.117620775785039,0.111422066305411
+"Ophidion rochei","o2","flat",0.123267970006547,0.127358734653285
+"Ophidion rochei","gebco_bathy","rises",0.0409242756276853,0.122097125742339
+"Ophidion rochei","gebco_slope","falls",0.137074119204748,0.0834421051446132
+"Xyrichtys novacula","thetao","rises",0.210036523677199,0.255904486299502
+"Xyrichtys novacula","tob","rises",0.0912158407893698,0.535496000595624
+"Xyrichtys novacula","nppv","rises",0.208337293356644,0.482613079029458
+"Xyrichtys novacula","mlotst","flat",0.267745147154609,0.275865786730032
+"Xyrichtys novacula","o2","falls",0.364694793097595,0.00414775847731741
+"Xyrichtys novacula","gebco_bathy","rises",0.247824516160907,0.295032740919307
+"Xyrichtys novacula","gebco_slope","falls",0.321551544669908,0.267592116824425
+"Evermannella balbo","thetao","rises",0.572761050183316,0.691296159813308
+"Evermannella balbo","tob","falls",0.897250915297849,8.25961397733981e-05
+"Evermannella balbo","nppv","rises",0.475920774634003,0.892277776948105
+"Evermannella balbo","mlotst","falls",0.545115964449638,0.407424071723601
+"Evermannella balbo","o2","falls",0.830455457057388,0.00130706348475086
+"Evermannella balbo","gebco_bathy","rises",0.501011564650394,0.533505320471572
+"Evermannella balbo","gebco_slope","mixed",0.556651943962987,0.537447020648706
+"Zeugopterus regius","thetao","falls",0.0669947736077954,0.0218189721931269
+"Zeugopterus regius","tob","rises",0.00332214982601398,0.219086579185165
+"Zeugopterus regius","nppv","flat",0.0354432597971816,0.0274447370242871
+"Zeugopterus regius","mlotst","mixed",0.0192963557405346,0.0175726960033248
+"Zeugopterus regius","o2","rises",0.00385821559772154,0.311518157311923
+"Zeugopterus regius","gebco_bathy","falls",0.0409227769180387,0.0121907117911157
+"Zeugopterus regius","gebco_slope","flat",0.0341485040540104,0.0250985362233952
+"Molva molva","thetao","rises",0.640185633889256,0.69086189028061
+"Molva molva","tob","falls",0.965996965033742,0.0049219236927866
+"Molva molva","nppv","falls",0.685949329802069,0.262662709633225
+"Molva molva","mlotst","falls",0.850714671583941,0.79273920610565
+"Molva molva","o2","falls",0.711311555901403,0.10391400264742
+"Molva molva","gebco_bathy","rises",0.598334742759723,0.65102918194276
+"Molva molva","gebco_slope","rises",0.652809793000239,0.703063426114683
+"Dussumieria elopsoides","thetao","rises",8.3741143788334e-06,0.509395152276803
+"Dussumieria elopsoides","tob","flat",0.0132931106678711,0.0132931106678711
+"Dussumieria elopsoides","nppv","flat",0.0132931106678711,0.0132931106678711
+"Dussumieria elopsoides","mlotst","flat",0.00614613227376452,0.0163788578119409
+"Dussumieria elopsoides","o2","flat",0.0132836734999711,0.0132931106678711
+"Dussumieria elopsoides","gebco_bathy","flat",0.0132931106678711,0.0132931106678711
+"Dussumieria elopsoides","gebco_slope","flat",0.0132931106678711,0.0137377290906955
+"Trachipterus trachypterus","thetao","rises",0.358612980477656,0.489543693679632
+"Trachipterus trachypterus","tob","falls",0.586292895254364,0.296666253059985
+"Trachipterus trachypterus","nppv","rises",0.307966031179519,0.794366982705242
+"Trachipterus trachypterus","mlotst","falls",0.391840147793396,0.247033653272256
+"Trachipterus trachypterus","o2","falls",0.620618207985417,0.00554134914878317
+"Trachipterus trachypterus","gebco_bathy","mixed",0.402325637614133,0.405121430964803
+"Trachipterus trachypterus","gebco_slope","flat",0.389620622765456,0.383902015366184
+"Syngnathus taenionotus","thetao","flat",0.0825234966023348,0.0825234966023348
+"Syngnathus taenionotus","tob","rises",0.00661618619402744,0.822941804611054
+"Syngnathus taenionotus","nppv","flat",0.0825234966023348,0.0825234966023348
+"Syngnathus taenionotus","mlotst","falls",0.117915021860402,0.0393905068426927
+"Syngnathus taenionotus","o2","rises",0.0669123373622312,0.236062715120347
+"Syngnathus taenionotus","gebco_bathy","rises",0.0592085805409254,0.100387978947664
+"Syngnathus taenionotus","gebco_slope","flat",0.0825234966023348,0.0825234966023348
+"Sillago sihama","thetao","flat",2.97239074691673e-15,0.000266374536617566
+"Sillago sihama","tob","flat",3.45844581264374e-10,1.66855728013744e-06
+"Sillago sihama","nppv","flat",7.5739263206975e-09,8.36106646439883e-09
+"Sillago sihama","mlotst","flat",1.34150389762713e-08,2.16409458001634e-09
+"Sillago sihama","o2","flat",7.64189529217707e-09,7.64189529217707e-09
+"Sillago sihama","gebco_bathy","flat",7.64189529217707e-09,7.64189529217707e-09
+"Sillago sihama","gebco_slope","flat",8.29904387469943e-09,5.30716985826569e-09
+"Balistes capriscus","thetao","lowest in the middle",0.498822260126122,0.387490884244261
+"Balistes capriscus","tob","lowest in the middle",0.68008324177042,0.639348654368035
+"Balistes capriscus","nppv","rises",0.298209986944746,0.494500967762969
+"Balistes capriscus","mlotst","falls",0.331157145825986,0.283789953345468
+"Balistes capriscus","o2","falls",0.365046569519493,0.0458934240519321
+"Balistes capriscus","gebco_bathy","mixed",0.26723607295677,0.280528550950483
+"Balistes capriscus","gebco_slope","falls",0.328941237157801,0.291861983488431
+"Bellottia apoda","thetao","rises",0.114351652356863,0.756605818396873
+"Bellottia apoda","tob","falls",0.791281059290155,0.182116745923147
+"Bellottia apoda","nppv","rises",0.515484970029513,0.672475156535919
+"Bellottia apoda","mlotst","peaks in the middle",0.173308438352692,0.521384929524471
+"Bellottia apoda","o2","falls",0.651269230277301,0.610734769326099
+"Bellottia apoda","gebco_bathy","mixed",0.669986488260108,0.6611364158162
+"Bellottia apoda","gebco_slope","rises",0.597484557606747,0.648497624064803
+"Muraena helena","thetao","lowest in the middle",0.411373049350676,0.292867922410179
+"Muraena helena","tob","rises",0.0654341396930859,0.611239571838295
+"Muraena helena","nppv","rises",0.230693037792309,0.368745399751156
+"Muraena helena","mlotst","rises",0.24281010433099,0.315338441811645
+"Muraena helena","o2","falls",0.285378751838468,0.0118069141554112
+"Muraena helena","gebco_bathy","flat",0.274164121547273,0.278705050749728
+"Muraena helena","gebco_slope","falls",0.280682936410234,0.259342647239319
+"Cubiceps gracilis","thetao","rises",0.198776092730358,0.990847494131112
+"Cubiceps gracilis","tob","falls",0.896613816099329,0.038337858916198
+"Cubiceps gracilis","nppv","mixed",0.670538611848563,0.689661987445041
+"Cubiceps gracilis","mlotst","falls",0.841349806879613,0.354780579601843
+"Cubiceps gracilis","o2","rises",0.0662854900787334,0.144367242011857
+"Cubiceps gracilis","gebco_bathy","falls",0.693866716581569,0.596021356146145
+"Cubiceps gracilis","gebco_slope","falls",0.692542084935482,0.649029525537209
+"Herklotsichthys punctatus","thetao","rises",2.39363943601893e-12,0.0808818811341184
+"Herklotsichthys punctatus","tob","flat",4.41166278322237e-06,3.84393290704233e-05
+"Herklotsichthys punctatus","nppv","flat",8.52531103990285e-06,1.42024223867602e-05
+"Herklotsichthys punctatus","mlotst","flat",2.39007844378575e-05,3.22320202705609e-06
+"Herklotsichthys punctatus","o2","flat",8.96439873819411e-06,8.96439873819411e-06
+"Herklotsichthys punctatus","gebco_bathy","flat",8.96439873819411e-06,8.96439873819411e-06
+"Herklotsichthys punctatus","gebco_slope","flat",8.96439873819411e-06,8.96439873819411e-06
+"Lestidiops jayakari jayakari","thetao","falls",0.382524488704976,0.188171403483692
+"Lestidiops jayakari jayakari","tob","falls",0.936850174459593,0.028799376525912
+"Lestidiops jayakari jayakari","nppv","rises",0.0782108235158639,0.482749563841176
+"Lestidiops jayakari jayakari","mlotst","falls",0.458985283265634,0.173997010522469
+"Lestidiops jayakari jayakari","o2","falls",0.420583329434922,0.000398531488106627
+"Lestidiops jayakari jayakari","gebco_bathy","rises",0.0715711760726322,0.163740217204982
+"Lestidiops jayakari jayakari","gebco_slope","falls",0.176472955162889,0.109876494469633
+"Pomatomus saltatrix","thetao","rises",0.0646491593358208,0.551494019049406
+"Pomatomus saltatrix","tob","lowest in the middle",0.744481465853477,0.47395808958699
+"Pomatomus saltatrix","nppv","rises",0.224653207794529,0.367449668045223
+"Pomatomus saltatrix","mlotst","falls",0.334733075147126,0.195858314821028
+"Pomatomus saltatrix","o2","rises",0.189837410439949,0.592587371000738
+"Pomatomus saltatrix","gebco_bathy","rises",0.178041928834511,0.245435570378713
+"Pomatomus saltatrix","gebco_slope","mixed",0.233110154455287,0.25274159604887
+"Dentex gibbosus","thetao","rises",0.00506811997458098,0.405692478662332
+"Dentex gibbosus","tob","peaks in the middle",0.00807781089182595,0.421320503864489
+"Dentex gibbosus","nppv","rises",0.110520334644842,0.374366075372832
+"Dentex gibbosus","mlotst","falls",0.280658244921058,0.0989196533904893
+"Dentex gibbosus","o2","falls",0.238547179575229,0.0442097191853805
+"Dentex gibbosus","gebco_bathy","flat",0.17453192201736,0.185233320210924
+"Dentex gibbosus","gebco_slope","flat",0.182392908899212,0.186543592232877
+"Terapon puta","thetao","flat",1.30754232529552e-07,0.00480156398076558
+"Terapon puta","tob","flat",3.15942262368595e-05,0.000629157644392141
+"Terapon puta","nppv","flat",5.34607372825494e-05,0.000513768666991604
+"Terapon puta","mlotst","flat",0.000197886219231602,1.90838186388563e-05
+"Terapon puta","o2","flat",0.000170039483653507,9.29278310032574e-05
+"Terapon puta","gebco_bathy","flat",9.29278310032574e-05,9.29278310032574e-05
+"Terapon puta","gebco_slope","flat",9.06993546555544e-05,6.50232374127856e-05
+"Callionymus lyra","thetao","falls",0.586914095462207,0.126312657441851
+"Callionymus lyra","tob","falls",0.126306491176038,0.103231665135989
+"Callionymus lyra","nppv","rises",0.0581852930334949,0.156420850401778
+"Callionymus lyra","mlotst","flat",0.111191316207358,0.104769166851742
+"Callionymus lyra","o2","falls",0.403254241055072,0.0149730773489499
+"Callionymus lyra","gebco_bathy","flat",0.114337922663515,0.119185846922077
+"Callionymus lyra","gebco_slope","flat",0.115636029749516,0.127476895793256
+"Champsodon nudivittis","thetao","rises",0.00410385593695559,0.162021147352828
+"Champsodon nudivittis","tob","rises",0.00493071181782194,0.28933483251205
+"Champsodon nudivittis","nppv","rises",0.0302962947418683,0.0801326118773242
+"Champsodon nudivittis","mlotst","flat",0.0403180565388253,0.0433383998832894
+"Champsodon nudivittis","o2","flat",0.043884228662144,0.043884228662144
+"Champsodon nudivittis","gebco_bathy","flat",0.0436441519979282,0.0440983249014095
+"Champsodon nudivittis","gebco_slope","flat",0.047184962368199,0.0556381486146783
+"Trichiurus lepturus","thetao","rises",4.48708332207367e-06,0.359785528445341
+"Trichiurus lepturus","tob","flat",0.00712725840799234,0.00712725840799234
+"Trichiurus lepturus","nppv","flat",0.00704128840443855,0.0083402649911245
+"Trichiurus lepturus","mlotst","flat",0.00712725840799234,0.00712725840799234
+"Trichiurus lepturus","o2","flat",0.00712725840799234,0.00712725840799234
+"Trichiurus lepturus","gebco_bathy","flat",0.00712725840799234,0.00712725840799234
+"Trichiurus lepturus","gebco_slope","flat",0.00712725840799234,0.00712725840799234
+"Cataetyx alleni","thetao","falls",0.370271492920685,0.0364826376406956
+"Cataetyx alleni","tob","falls",0.418141664522567,1.06662158884656e-08
+"Cataetyx alleni","nppv","peaks in the middle",0.0383766292289617,0.404303340415621
+"Cataetyx alleni","mlotst","falls",0.163866423167477,0.0970370243516238
+"Cataetyx alleni","o2","falls",0.183494237244739,0.000625705163986507
+"Cataetyx alleni","gebco_bathy","rises",0.0609192180453211,0.103812095366518
+"Cataetyx alleni","gebco_slope","rises",0.0930953318209866,0.142727748725344
+"Gobius geniporus","thetao","rises",0.119348543498601,0.219825052489804
+"Gobius geniporus","tob","rises",0.023431591787437,0.717725148751655
+"Gobius geniporus","nppv","rises",0.180220769950564,0.240738485305318
+"Gobius geniporus","mlotst","rises",0.167362224913476,0.248903962162038
+"Gobius geniporus","o2","falls",0.196308982350495,0.00299293234126716
+"Gobius geniporus","gebco_bathy","peaks in the middle",0.179831476391658,0.168722998850083
+"Gobius geniporus","gebco_slope","falls",0.205265613584981,0.171880822591707
+"Parablennius tentacularis","thetao","lowest in the middle",0.345137502625035,0.424092983326048
+"Parablennius tentacularis","tob","rises",0.312526531302034,0.629923009845554
+"Parablennius tentacularis","nppv","rises",0.225915172058793,0.303948337311693
+"Parablennius tentacularis","mlotst","falls",0.310969394238968,0.228329741648043
+"Parablennius tentacularis","o2","rises",0.34346455759384,0.405117408037587
+"Parablennius tentacularis","gebco_bathy","mixed",0.198998167804048,0.184852615202217
+"Parablennius tentacularis","gebco_slope","falls",0.288122033150791,0.221205102857736
+"Polyacanthonotus rissoanus","thetao","falls",0.475959870682262,0.43189370232623
+"Polyacanthonotus rissoanus","tob","falls",0.836580878079916,0.000144510751561063
+"Polyacanthonotus rissoanus","nppv","rises",0.20269774353387,0.705868768866264
+"Polyacanthonotus rissoanus","mlotst","falls",0.528087007842486,0.281877198955719
+"Polyacanthonotus rissoanus","o2","falls",0.69353480030624,0.0252395036569466
+"Polyacanthonotus rissoanus","gebco_bathy","rises",0.187207465617224,0.403992945357324
+"Polyacanthonotus rissoanus","gebco_slope","mixed",0.440934644440633,0.433558820525803
+"Torquigener flavimaculosus","thetao","falls",0.734315615991018,0.117506317837401
+"Torquigener flavimaculosus","tob","rises",0.0625145008375743,0.411754168738947
+"Torquigener flavimaculosus","nppv","rises",0.12725079144811,0.226221683406724
+"Torquigener flavimaculosus","mlotst","rises",0.0846060376665175,0.172709881932123
+"Torquigener flavimaculosus","o2","falls",0.448291348139574,9.80514401059066e-05
+"Torquigener flavimaculosus","gebco_bathy","rises",0.140771882256778,0.164874894347566
+"Torquigener flavimaculosus","gebco_slope","rises",0.150721734672257,0.210375327355509
+"Diplodus puntazzo","thetao","rises",0.268060505032327,0.324832185742392
+"Diplodus puntazzo","tob","rises",0.226944304820979,0.630742834946435
+"Diplodus puntazzo","nppv","rises",0.308975640650632,0.384768916457972
+"Diplodus puntazzo","mlotst","rises",0.300586811678135,0.342087221333921
+"Diplodus puntazzo","o2","falls",0.345889317589603,0.316291704456446
+"Diplodus puntazzo","gebco_bathy","rises",0.268782070297718,0.324917835914394
+"Diplodus puntazzo","gebco_slope","flat",0.323148702991748,0.30520894489949
+"Ichthyococcus ovatus","thetao","lowest in the middle",0.820409516145408,0.698289497042389
+"Ichthyococcus ovatus","tob","falls",0.954466030445291,0.00125656969575787
+"Ichthyococcus ovatus","nppv","falls",0.591288474949073,0.525698527583399
+"Ichthyococcus ovatus","mlotst","flat",0.596431881799232,0.601002927218097
+"Ichthyococcus ovatus","o2","falls",0.76232180859257,0.00357642256436833
+"Ichthyococcus ovatus","gebco_bathy","falls",0.734147378543881,0.546013525077206
+"Ichthyococcus ovatus","gebco_slope","flat",0.605455328109506,0.605117633261917
+"Notoscopelus bolini","thetao","peaks in the middle",0.325394400070726,0.530167952858365
+"Notoscopelus bolini","tob","falls",0.898776988503354,0.0022642350681417
+"Notoscopelus bolini","nppv","rises",0.567005103964482,0.758088061189978
+"Notoscopelus bolini","mlotst","falls",0.599216401279358,0.550233041475879
+"Notoscopelus bolini","o2","falls",0.775488462997077,0.0331787429961295
+"Notoscopelus bolini","gebco_bathy","mixed",0.553193986551545,0.548381957300351
+"Notoscopelus bolini","gebco_slope","rises",0.56752747372931,0.590550801582268
+"Platichthys flesus","thetao","falls",0.0662026041007123,0.00365655292305053
+"Platichthys flesus","tob","rises",0.0205883270029518,0.0607800123340867
+"Platichthys flesus","nppv","rises",0.0100833742458314,0.0339438433142423
+"Platichthys flesus","mlotst","falls",0.0242248441019302,0.00244468063422021
+"Platichthys flesus","o2","rises",0.00628779952622819,0.0268776043637545
+"Platichthys flesus","gebco_bathy","flat",0.0075391961806454,0.00822013934788264
+"Platichthys flesus","gebco_slope","flat",0.0120328142834161,0.01136683159779
+"Sparisoma cretense","thetao","rises",0.179506763994829,0.305189393815807
+"Sparisoma cretense","tob","rises",0.119656348746497,0.574647667585853
+"Sparisoma cretense","nppv","rises",0.260855087581793,0.441691517641598
+"Sparisoma cretense","mlotst","rises",0.191293637012533,0.318279896673578
+"Sparisoma cretense","o2","falls",0.497934143139137,0.0127320364645878
+"Sparisoma cretense","gebco_bathy","peaks in the middle",0.286517371126686,0.27714191837018
+"Sparisoma cretense","gebco_slope","mixed",0.319908950623447,0.309929449572663
+"Serranus scriba","thetao","rises",0.240432447494595,0.308496690675952
+"Serranus scriba","tob","rises",0.184982039582192,0.623140813056542
+"Serranus scriba","nppv","mixed",0.268451443065199,0.288418448127159
+"Serranus scriba","mlotst","rises",0.240605642311904,0.31279987424066
+"Serranus scriba","o2","rises",0.23254199080127,0.346180107018227
+"Serranus scriba","gebco_bathy","mixed",0.284844315009532,0.267241776313414
+"Serranus scriba","gebco_slope","flat",0.275613627398288,0.262063834406743
+"Syngnathus typhle","thetao","lowest in the middle",0.267851700272332,0.262973447939784
+"Syngnathus typhle","tob","rises",0.252663766514373,0.756016787005368
+"Syngnathus typhle","nppv","rises",0.162461556211027,0.31147202337264
+"Syngnathus typhle","mlotst","rises",0.175536565282632,0.251518383876433
+"Syngnathus typhle","o2","rises",0.201709658594746,0.334225564938514
+"Syngnathus typhle","gebco_bathy","falls",0.230841081200922,0.139249115764611
+"Syngnathus typhle","gebco_slope","falls",0.204220998626108,0.174603413566358
+"Arnoglossus kessleri","thetao","rises",0.0545073004502553,0.212185244237675
+"Arnoglossus kessleri","tob","rises",0.155600786057832,0.344479889349183
+"Arnoglossus kessleri","nppv","rises",0.0825934282296992,0.619620708385499
+"Arnoglossus kessleri","mlotst","flat",0.129824731374367,0.123147995487292
+"Arnoglossus kessleri","o2","rises",0.117815519037893,0.232988366820265
+"Arnoglossus kessleri","gebco_bathy","falls",0.146255589688982,0.114251880786756
+"Arnoglossus kessleri","gebco_slope","rises",0.118606968878682,0.166094501812323
+"Eutelichthys leptochirus","thetao","falls",0.719850572131091,0.0984528413001929
+"Eutelichthys leptochirus","tob","falls",0.73143866065637,4.33771077558701e-05
+"Eutelichthys leptochirus","nppv","peaks in the middle",0.123801538116034,0.52931172606507
+"Eutelichthys leptochirus","mlotst","falls",0.370035266270244,0.0919204212781859
+"Eutelichthys leptochirus","o2","falls",0.438168508875092,0.000234129636125917
+"Eutelichthys leptochirus","gebco_bathy","falls",0.265031760136162,0.162309783245781
+"Eutelichthys leptochirus","gebco_slope","falls",0.212470549071763,0.185749091371057
+"Lestidiops sphyrenoides","thetao","rises",0.419185857501893,0.584825104196038
+"Lestidiops sphyrenoides","tob","falls",0.938085311108766,0.276119487274849
+"Lestidiops sphyrenoides","nppv","rises",0.526021391684015,0.66657358411368
+"Lestidiops sphyrenoides","mlotst","falls",0.67965360290193,0.305269503599904
+"Lestidiops sphyrenoides","o2","falls",0.755916231336994,0.0103458501012303
+"Lestidiops sphyrenoides","gebco_bathy","falls",0.565590255345409,0.526852509270295
+"Lestidiops sphyrenoides","gebco_slope","rises",0.515120162283361,0.632478624004522
+"Oxyurichthys petersii","thetao","flat",0.000560403245392965,0.0163278746145468
+"Oxyurichthys petersii","tob","rises",0.00043652486233702,0.174030195064633
+"Oxyurichthys petersii","nppv","flat",0.00383958731272102,0.00795888888046227
+"Oxyurichthys petersii","mlotst","flat",0.00410007607630428,0.00410007607630428
+"Oxyurichthys petersii","o2","flat",0.00410007607630428,0.00410007607630428
+"Oxyurichthys petersii","gebco_bathy","flat",0.00651923685524532,0.00272336166485986
+"Oxyurichthys petersii","gebco_slope","flat",0.00383948539411694,0.00565814579563687
+"Bathophilus nigerrimus","thetao","rises",0.576093258742259,0.639276373644043
+"Bathophilus nigerrimus","tob","falls",0.995069682984233,0.734819067652152
+"Bathophilus nigerrimus","nppv","flat",0.586836451338005,0.599325451814361
+"Bathophilus nigerrimus","mlotst","falls",0.607101755660565,0.401313041698553
+"Bathophilus nigerrimus","o2","falls",0.793462754917159,0.00653934717266275
+"Bathophilus nigerrimus","gebco_bathy","mixed",0.627753745054002,0.611241396756753
+"Bathophilus nigerrimus","gebco_slope","falls",0.592038448659625,0.471792511250105
+"Lappanella fasciata","thetao","falls",0.285453153336036,0.234362553103749
+"Lappanella fasciata","tob","rises",0.100538166238572,0.536660083056279
+"Lappanella fasciata","nppv","rises",0.324090424548713,0.665340876184448
+"Lappanella fasciata","mlotst","rises",0.0729206916298487,0.403575308773215
+"Lappanella fasciata","o2","falls",0.11314227361151,0.00434029875567857
+"Lappanella fasciata","gebco_bathy","peaks in the middle",0.215564694239519,0.285979152512036
+"Lappanella fasciata","gebco_slope","mixed",0.277622537699489,0.284640165576423
+"Melanostigma atlanticum","thetao","falls",0.404559485231018,0.0420415482733011
+"Melanostigma atlanticum","tob","falls",0.268955489241546,1.66199185321151e-07
+"Melanostigma atlanticum","nppv","peaks in the middle",0.0662431465892665,0.385854817968651
+"Melanostigma atlanticum","mlotst","mixed",0.136328364234912,0.124299081410057
+"Melanostigma atlanticum","o2","falls",0.214843599162544,0.00103628712297455
+"Melanostigma atlanticum","gebco_bathy","flat",0.105882349199115,0.108259293504737
+"Melanostigma atlanticum","gebco_slope","falls",0.121959907394106,0.100647174174158
+"Parapristipoma octolineatum","thetao","flat",0.303240618784952,0.303240618784952
+"Parapristipoma octolineatum","tob","falls",0.442438599950322,0.152363046981883
+"Parapristipoma octolineatum","nppv","rises",0.294836360746973,0.418916164948311
+"Parapristipoma octolineatum","mlotst","falls",0.581900138915308,0.0874585368355836
+"Parapristipoma octolineatum","o2","falls",0.359376788819238,0.130042930461258
+"Parapristipoma octolineatum","gebco_bathy","flat",0.296566577327288,0.309321279034912
+"Parapristipoma octolineatum","gebco_slope","rises",0.255949530709968,0.502171576843057
+"Nemipterus randalli","thetao","flat",6.94222983924132e-07,0.0112015575084089
+"Nemipterus randalli","tob","flat",2.76967777140521e-05,0.00275234090479411
+"Nemipterus randalli","nppv","flat",0.000126794391511005,0.00156960617776586
+"Nemipterus randalli","mlotst","flat",0.000206229751843118,0.000481277869931771
+"Nemipterus randalli","o2","flat",0.000315863103909615,0.000206229751843118
+"Nemipterus randalli","gebco_bathy","flat",0.000154663569491554,0.000301297520528278
+"Nemipterus randalli","gebco_slope","flat",0.000187848182328491,0.000144235788240879
+"Physiculus dalwigki","thetao","falls",0.716247322696841,0.475732793927973
+"Physiculus dalwigki","tob","falls",0.958505323669602,0.000338449379545612
+"Physiculus dalwigki","nppv","falls",0.0963960252689023,0.00723166343201543
+"Physiculus dalwigki","mlotst","rises",0.121291652876914,0.588733479872606
+"Physiculus dalwigki","o2","falls",0.559099872915619,0.154245831938846
+"Physiculus dalwigki","gebco_bathy","rises",0.568322425258819,0.661266144505535
+"Physiculus dalwigki","gebco_slope","falls",0.636514150011568,0.497201411786191
+"Saurida lessepsianus","thetao","flat",0.000118873570296273,0.00467993036575649
+"Saurida lessepsianus","tob","rises",3.17481992582374e-05,0.088478571421983
+"Saurida lessepsianus","nppv","flat",0.000520395773130266,0.00720595846448326
+"Saurida lessepsianus","mlotst","flat",0.00050120631926358,0.00237705078629153
+"Saurida lessepsianus","o2","flat",0.00183868695153741,0.000207156154472567
+"Saurida lessepsianus","gebco_bathy","flat",0.000836247004296002,0.00182923066709978
+"Saurida lessepsianus","gebco_slope","flat",0.00106213160939678,0.000544372401165417
+"Seriola dumerili","thetao","mixed",0.305290396131037,0.319709003770295
+"Seriola dumerili","tob","rises",0.307756528783614,0.644965285813878
+"Seriola dumerili","nppv","rises",0.306090982440081,0.486560148302938
+"Seriola dumerili","mlotst","falls",0.307626072512419,0.276431551562657
+"Seriola dumerili","o2","peaks in the middle",0.311942900029395,0.0131559429335502
+"Seriola dumerili","gebco_bathy","flat",0.330392045074167,0.331409296729927
+"Seriola dumerili","gebco_slope","falls",0.33415710988605,0.281504738273594
+"Pegusa lascaris","thetao","lowest in the middle",0.280867686878342,0.179144184778479
+"Pegusa lascaris","tob","rises",0.0701936276597604,0.466888387870506
+"Pegusa lascaris","nppv","rises",0.0618505619676309,0.127679009136352
+"Pegusa lascaris","mlotst","falls",0.106636464410765,0.047306405224196
+"Pegusa lascaris","o2","rises",0.0655623422720342,0.169072810074113
+"Pegusa lascaris","gebco_bathy","falls",0.0891432556191114,0.0574435092705475
+"Pegusa lascaris","gebco_slope","flat",0.0889650628519284,0.0861263679954419
+"Chlopsis bicolor","thetao","falls",0.6028090187086,0.575178311803603
+"Chlopsis bicolor","tob","falls",0.959283284705252,0.241369115567964
+"Chlopsis bicolor","nppv","rises",0.633147430039814,0.822862730637259
+"Chlopsis bicolor","mlotst","falls",0.612008747459712,0.471717732769753
+"Chlopsis bicolor","o2","falls",0.818361133577615,0.00505706477028376
+"Chlopsis bicolor","gebco_bathy","rises",0.431274776634099,0.578560697738203
+"Chlopsis bicolor","gebco_slope","mixed",0.582302469897733,0.569350152974894
+"Polyprion americanus","thetao","falls",0.652455364153349,0.291990205086997
+"Polyprion americanus","tob","falls",0.818621872941135,0.00780196422311729
+"Polyprion americanus","nppv","rises",0.304964821938492,0.754695874185145
+"Polyprion americanus","mlotst","falls",0.442053153622139,0.257273559098909
+"Polyprion americanus","o2","falls",0.882329839901167,0.00105919442670276
+"Polyprion americanus","gebco_bathy","rises",0.331252281220498,0.367655253277093
+"Polyprion americanus","gebco_slope","rises",0.366589786674616,0.464345494231782
+"Mugil cephalus","thetao","rises",0.201308863129707,0.224387529631855
+"Mugil cephalus","tob","rises",0.160593284325738,0.422026323044177
+"Mugil cephalus","nppv","rises",0.178355892227445,0.401169510986631
+"Mugil cephalus","mlotst","falls",0.223918538811665,0.176612458309448
+"Mugil cephalus","o2","lowest in the middle",0.518413036942839,0.218540229653739
+"Mugil cephalus","gebco_bathy","falls",0.210365441571595,0.175221947347999
+"Mugil cephalus","gebco_slope","falls",0.22916715260965,0.187638776314262
+"Serranus atricauda","thetao","flat",0.0234517502763131,0.0234517502763131
+"Serranus atricauda","tob","rises",0.00436909607497014,0.0462697687033592
+"Serranus atricauda","nppv","peaks in the middle",0.0102463118436561,0.410527998338549
+"Serranus atricauda","mlotst","flat",0.029809861761739,0.0234517502763131
+"Serranus atricauda","o2","falls",0.0368821578597489,0.00167684563477033
+"Serranus atricauda","gebco_bathy","mixed",0.00564550536610928,0.0255553122041261
+"Serranus atricauda","gebco_slope","falls",0.0518436195269511,0.0162498554562228
+"Decapterus russelli","thetao","flat",6.55783603120355e-22,0.000993819409173655
+"Decapterus russelli","tob","flat",2.18743037205144e-11,7.3047036127423e-10
+"Decapterus russelli","nppv","flat",4.11799245917466e-11,2.38966343817884e-10
+"Decapterus russelli","mlotst","flat",1.90776084601063e-10,1.104477007917e-11
+"Decapterus russelli","o2","flat",7.96062314509268e-11,7.92470268098134e-11
+"Decapterus russelli","gebco_bathy","flat",3.79290565559443e-11,9.66881295890672e-11
+"Decapterus russelli","gebco_slope","flat",7.49062173528783e-11,7.48140568203452e-11
+"Odondebuenia balearica","thetao","flat",0.101181791890647,0.101181791890647
+"Odondebuenia balearica","tob","peaks in the middle",0.00537591392231309,0.0894473057893607
+"Odondebuenia balearica","nppv","mixed",0.103831123044332,0.116573816360724
+"Odondebuenia balearica","mlotst","mixed",0.0238840908301905,0.00438750053658051
+"Odondebuenia balearica","o2","falls",0.541989951244751,0.0939581750074247
+"Odondebuenia balearica","gebco_bathy","falls",0.088316657571277,0.0433625520162693
+"Odondebuenia balearica","gebco_slope","falls",0.122147526686581,0.101181791890647
+"Grammonus ater","thetao","falls",0.498327891829739,0.248005684111393
+"Grammonus ater","tob","falls",0.411266600734767,0.2512569610603
+"Grammonus ater","nppv","rises",0.328601161685681,0.518819637634532
+"Grammonus ater","mlotst","rises",0.117782059898763,0.360262950154204
+"Grammonus ater","o2","falls",0.398519637104071,0.219182262427413
+"Grammonus ater","gebco_bathy","rises",0.195076046263129,0.358697039823089
+"Grammonus ater","gebco_slope","falls",0.360262950154204,0.227185329916769
+"Callionymus filamentosus","thetao","rises",1.40250920584252e-09,0.0712991639773009
+"Callionymus filamentosus","tob","flat",5.23260875319416e-05,0.000218049606083021
+"Callionymus filamentosus","nppv","flat",4.5449022193604e-05,0.000212814651839198
+"Callionymus filamentosus","mlotst","flat",8.24996910029652e-05,7.15288765453412e-05
+"Callionymus filamentosus","o2","flat",5.27419231134786e-05,0.000225867244873666
+"Callionymus filamentosus","gebco_bathy","flat",0.000118485527900776,7.59473068158292e-05
+"Callionymus filamentosus","gebco_slope","flat",8.82446158768052e-05,6.37555827507575e-05
+"Caranx rhonchus","thetao","rises",0.0100937145516709,0.487409345013867
+"Caranx rhonchus","tob","falls",0.209330004989916,0.131113541604048
+"Caranx rhonchus","nppv","rises",0.152334145888644,0.579557270170611
+"Caranx rhonchus","mlotst","falls",0.669832457759529,0.0500816221853841
+"Caranx rhonchus","o2","falls",0.377184017319171,0.00379411825752863
+"Caranx rhonchus","gebco_bathy","flat",0.203050557167005,0.205290791110086
+"Caranx rhonchus","gebco_slope","mixed",0.216112022770578,0.229039087536429
+"Lagocephalus suezensis","thetao","rises",8.17638052984517e-07,0.335402574955937
+"Lagocephalus suezensis","tob","flat",0.00341256911068593,0.00372371268073663
+"Lagocephalus suezensis","nppv","flat",0.00469284392249242,0.00351874056555567
+"Lagocephalus suezensis","mlotst","flat",0.00364143718492471,0.00326480941912656
+"Lagocephalus suezensis","o2","flat",0.00384460859824261,0.00250169130222078
+"Lagocephalus suezensis","gebco_bathy","flat",0.00351874056555567,0.00365012590392166
+"Lagocephalus suezensis","gebco_slope","flat",0.00351874056555567,0.00351874056555567
+"Pomatoschistus microps","thetao","falls",0.204786194683777,0.0672983385676205
+"Pomatoschistus microps","tob","falls",0.190468963055238,0.0574252069635947
+"Pomatoschistus microps","nppv","rises",0.0678364752231482,0.594486871103714
+"Pomatoschistus microps","mlotst","falls",0.219434580546651,0.0581607280556487
+"Pomatoschistus microps","o2","falls",0.164028730829097,0.02037064705897
+"Pomatoschistus microps","gebco_bathy","mixed",0.116305861581376,0.113187173537444
+"Pomatoschistus microps","gebco_slope","falls",0.117407798997934,0.0732789673628169
+"Stephanolepis diaspros","thetao","lowest in the middle",0.312878175048335,0.342172748910522
+"Stephanolepis diaspros","tob","rises",0.198761561185171,0.675358815952502
+"Stephanolepis diaspros","nppv","falls",0.169596362587994,0.143754900877903
+"Stephanolepis diaspros","mlotst","rises",0.112278114243288,0.25436392998311
+"Stephanolepis diaspros","o2","falls",0.216075232873847,0.0629430822686931
+"Stephanolepis diaspros","gebco_bathy","falls",0.194344755556815,0.155294383100445
+"Stephanolepis diaspros","gebco_slope","rises",0.176493246871268,0.202988883817422
+"Alectis alexandrina","thetao","rises",9.07933602065368e-10,0.144330044566868
+"Alectis alexandrina","tob","flat",5.48950286956743e-05,0.000288099953102046
+"Alectis alexandrina","nppv","flat",9.17812915943713e-05,0.000244945211992422
+"Alectis alexandrina","mlotst","flat",0.000151057811146685,6.13590394358622e-05
+"Alectis alexandrina","o2","flat",0.000193335855032273,3.67152379887434e-05
+"Alectis alexandrina","gebco_bathy","flat",9.88247737865626e-05,9.88247737865626e-05
+"Alectis alexandrina","gebco_slope","flat",9.88247737865626e-05,9.88247737865626e-05
+"Paralepis coregonoides","thetao","mixed",0.445171276520091,0.464347564566033
+"Paralepis coregonoides","tob","falls",0.897965394679745,0.454008835981967
+"Paralepis coregonoides","nppv","rises",0.485226889222723,0.741770998865158
+"Paralepis coregonoides","mlotst","mixed",0.513447835482543,0.494330748650318
+"Paralepis coregonoides","o2","falls",0.714422731210822,0.00724383354066864
+"Paralepis coregonoides","gebco_bathy","mixed",0.506997081730402,0.499769946493579
+"Paralepis coregonoides","gebco_slope","rises",0.501392591193888,0.546724349215925
+"Vinciguerria poweriae","thetao","mixed",0.407406641655452,0.403747988212124
+"Vinciguerria poweriae","tob","falls",0.948893857840499,0.03780572848688
+"Vinciguerria poweriae","nppv","rises",0.362657782350851,0.701906335194028
+"Vinciguerria poweriae","mlotst","rises",0.379682215678272,0.466429210639888
+"Vinciguerria poweriae","o2","falls",0.644939975958194,0.00159010219385424
+"Vinciguerria poweriae","gebco_bathy","lowest in the middle",0.477023151994668,0.45061449163646
+"Vinciguerria poweriae","gebco_slope","mixed",0.409462707420727,0.417717001975371
+"Pseudaphya ferreri","thetao","falls",0.0803079139657714,0.00954373812351387
+"Pseudaphya ferreri","tob","peaks in the middle",0.0371241030921632,0.0221601311165434
+"Pseudaphya ferreri","nppv","rises",0.0119884243861222,0.50505156160912
+"Pseudaphya ferreri","mlotst","falls",0.0772690574361519,0.0164603484542972
+"Pseudaphya ferreri","o2","falls",0.0894817319877542,0.000448318580894889
+"Pseudaphya ferreri","gebco_bathy","rises",0.0258070689728683,0.0507506155475338
+"Pseudaphya ferreri","gebco_slope","flat",0.0526726437727627,0.0416299745028147
+"Gobius paganellus","thetao","lowest in the middle",0.351826909039697,0.25403812246574
+"Gobius paganellus","tob","rises",0.310760763559462,0.65592979528817
+"Gobius paganellus","nppv","rises",0.207239146032576,0.267857647197947
+"Gobius paganellus","mlotst","flat",0.230831717783491,0.236930794582636
+"Gobius paganellus","o2","mixed",0.237387920593971,0.257026479483142
+"Gobius paganellus","gebco_bathy","mixed",0.219558394321157,0.217704147669723
+"Gobius paganellus","gebco_slope","mixed",0.237483939754093,0.218954010815514
+"Diplecogaster bimaculata bimaculata","thetao","falls",0.216949957184858,0.139435676736812
+"Diplecogaster bimaculata bimaculata","tob","rises",0.0146488974276077,0.524396542700103
+"Diplecogaster bimaculata bimaculata","nppv","rises",0.0916018226012216,0.247619422865067
+"Diplecogaster bimaculata bimaculata","mlotst","rises",0.0674890060936452,0.149262727300619
+"Diplecogaster bimaculata bimaculata","o2","rises",0.0789869891067157,0.250762398801056
+"Diplecogaster bimaculata bimaculata","gebco_bathy","falls",0.131393886830536,0.0674256983287895
+"Diplecogaster bimaculata bimaculata","gebco_slope","falls",0.140262195533455,0.086528063401483
+"Pegusa impar","thetao","flat",0.0426527903738284,0.0426527903738284
+"Pegusa impar","tob","rises",0.0101799323144801,0.11537832833585
+"Pegusa impar","nppv","rises",0.00597130460105309,0.223823835240029
+"Pegusa impar","mlotst","falls",0.0932577716375507,0.000235772582268856
+"Pegusa impar","o2","falls",0.0686216763832732,0.00331705500168163
+"Pegusa impar","gebco_bathy","falls",0.0497846120957775,0.0102166505676992
+"Pegusa impar","gebco_slope","flat",0.0426527903738284,0.0341644950387602
+"Scomberesox saurus saurus","thetao","lowest in the middle",0.771576378590765,0.688881419579631
+"Scomberesox saurus saurus","tob","lowest in the middle",0.943674545828066,0.571277902174648
+"Scomberesox saurus saurus","nppv","rises",0.457869704572303,0.57433384678121
+"Scomberesox saurus saurus","mlotst","falls",0.728593419240417,0.536206723269009
+"Scomberesox saurus saurus","o2","falls",0.646014938901411,0.0291383278346866
+"Scomberesox saurus saurus","gebco_bathy","mixed",0.574658876631634,0.591917975727984
+"Scomberesox saurus saurus","gebco_slope","mixed",0.538890576443686,0.538415185660036
+"Upeneus pori","thetao","rises",7.6221885927339e-05,0.0862479248640104
+"Upeneus pori","tob","rises",0.000935386730910867,0.306019152352313
+"Upeneus pori","nppv","flat",0.024523064086368,0.024523064086368
+"Upeneus pori","mlotst","flat",0.0223757739062867,0.0303815037172075
+"Upeneus pori","o2","flat",0.0261155158935135,0.0182624766080459
+"Upeneus pori","gebco_bathy","flat",0.024523064086368,0.024523064086368
+"Upeneus pori","gebco_slope","flat",0.0245409273994486,0.0184781418906704
+"Coelorinchus mediterraneus","thetao","falls",0.751952444200166,0.344684079633935
+"Coelorinchus mediterraneus","tob","falls",0.999103312181241,0.0461737381426815
+"Coelorinchus mediterraneus","nppv","rises",0.538933989527795,0.712225082635081
+"Coelorinchus mediterraneus","mlotst","peaks in the middle",0.518161788558689,0.505698908508001
+"Coelorinchus mediterraneus","o2","falls",0.816198540069864,0.00066350138550478
+"Coelorinchus mediterraneus","gebco_bathy","rises",0.252159815442727,0.596469668094683
+"Coelorinchus mediterraneus","gebco_slope","falls",0.559293838656965,0.537612634113258
+"Bregmaceros nectabanus","thetao","rises",0.0479280983404469,0.0754157235368525
+"Bregmaceros nectabanus","tob","rises",0.00151719461276783,0.539120475736179
+"Bregmaceros nectabanus","nppv","rises",0.0389616582541063,0.068483684572451
+"Bregmaceros nectabanus","mlotst","flat",0.0454959071474642,0.0546131330577811
+"Bregmaceros nectabanus","o2","flat",0.0537363607256352,0.0479280983404469
+"Bregmaceros nectabanus","gebco_bathy","falls",0.0681003709246418,0.0441701239278228
+"Bregmaceros nectabanus","gebco_slope","flat",0.048035446612038,0.0643879617287643
+"Mola mola","thetao","lowest in the middle",0.265052368176272,0.277255105003706
+"Mola mola","tob","falls",0.208838471598737,0.0992276696013412
+"Mola mola","nppv","rises",0.130137310041173,0.503264736991664
+"Mola mola","mlotst","flat",0.204108266799639,0.194919082215599
+"Mola mola","o2","falls",0.219046811581367,0.0345110538328036
+"Mola mola","gebco_bathy","mixed",0.19090374817663,0.202173641104067
+"Mola mola","gebco_slope","flat",0.20222652128729,0.20222652128729
+"Umbrina cirrosa","thetao","rises",0.143061093347435,0.392332244300514
+"Umbrina cirrosa","tob","rises",0.224872501856311,0.265507789916201
+"Umbrina cirrosa","nppv","peaks in the middle",0.169114579533239,0.559622600181652
+"Umbrina cirrosa","mlotst","lowest in the middle",0.360106879741976,0.26417253193162
+"Umbrina cirrosa","o2","falls",0.224441967240987,0.161706902510652
+"Umbrina cirrosa","gebco_bathy","falls",0.246117897392135,0.175723872283845
+"Umbrina cirrosa","gebco_slope","falls",0.208483429307805,0.184261787918292
+"Upeneus moluccensis","thetao","rises",0.00360423356702114,0.221057602697405
+"Upeneus moluccensis","tob","rises",0.0188509718065786,0.185351127094684
+"Upeneus moluccensis","nppv","flat",0.0562033065488668,0.0566648702818342
+"Upeneus moluccensis","mlotst","rises",0.0415410992252169,0.123388188118806
+"Upeneus moluccensis","o2","falls",0.0807595211342272,0.0455454820548907
+"Upeneus moluccensis","gebco_bathy","flat",0.0540014069701342,0.0582414263716324
+"Upeneus moluccensis","gebco_slope","flat",0.0570749144088373,0.0465262969773556
+"Sarpa salpa","thetao","lowest in the middle",0.473144067756541,0.402951668786004
+"Sarpa salpa","tob","rises",0.230013724160241,0.615845535544528
+"Sarpa salpa","nppv","rises",0.312864314122634,0.3376554554591
+"Sarpa salpa","mlotst","rises",0.280886448848206,0.369593408314875
+"Sarpa salpa","o2","peaks in the middle",0.28887487728017,0.10536816149851
+"Sarpa salpa","gebco_bathy","flat",0.314266995093893,0.314199119995693
+"Sarpa salpa","gebco_slope","flat",0.318510959044082,0.31342414746953
+"Nansenia oblita","thetao","rises",0.571148680879054,0.762855018977361
+"Nansenia oblita","tob","falls",0.971932610363781,0.00531601690560564
+"Nansenia oblita","nppv","rises",0.429093111444167,0.703474825761381
+"Nansenia oblita","mlotst","falls",0.787853724946379,0.38991188431696
+"Nansenia oblita","o2","falls",0.812861708566286,0.0253220748487096
+"Nansenia oblita","gebco_bathy","flat",0.64294831687183,0.633480832166102
+"Nansenia oblita","gebco_slope","falls",0.65019335021748,0.619353033491739
+"Schedophilus medusophagus","thetao","rises",0.211517071364093,0.889348087963354
+"Schedophilus medusophagus","tob","falls",0.935679678464985,0.0134659265307652
+"Schedophilus medusophagus","nppv","rises",0.609510291459282,0.809317310348674
+"Schedophilus medusophagus","mlotst","falls",0.736443884669552,0.338596370192268
+"Schedophilus medusophagus","o2","falls",0.39247380778948,0.0398070076746898
+"Schedophilus medusophagus","gebco_bathy","mixed",0.601214612541196,0.615127008211222
+"Schedophilus medusophagus","gebco_slope","rises",0.625047276354756,0.74158361486154
+"Borostomias antarcticus","thetao","falls",0.303395994498377,0.0880250151097114
+"Borostomias antarcticus","tob","falls",0.387514717483079,3.12106572381417e-06
+"Borostomias antarcticus","nppv","peaks in the middle",0.0695088641152076,0.373388475649348
+"Borostomias antarcticus","mlotst","falls",0.297721328372143,0.161757199060631
+"Borostomias antarcticus","o2","falls",0.199771429717877,0.00777848205766652
+"Borostomias antarcticus","gebco_bathy","peaks in the middle",0.058449839639148,0.0871187591722171
+"Borostomias antarcticus","gebco_slope","falls",0.185085626244763,0.129065496203551
+"Chromis chromis","thetao","rises",0.236237076099731,0.329578334536969
+"Chromis chromis","tob","rises",0.182804261711301,0.649088541435195
+"Chromis chromis","nppv","mixed",0.275916194252668,0.292111470751637
+"Chromis chromis","mlotst","rises",0.224201202062414,0.326257872018718
+"Chromis chromis","o2","rises",0.237324923648708,0.379300922800265
+"Chromis chromis","gebco_bathy","rises",0.259861399097652,0.288226149122155
+"Chromis chromis","gebco_slope","flat",0.283770509611666,0.280359537946721
+"Lagocephalus guentheri","thetao","flat",4.08390274891761e-05,0.0168098968556183
+"Lagocephalus guentheri","tob","rises",4.36753178222206e-05,0.0456113487791453
+"Lagocephalus guentheri","nppv","flat",0.000924171652217637,0.00724635762679413
+"Lagocephalus guentheri","mlotst","flat",0.0022798728314297,0.000466492536495456
+"Lagocephalus guentheri","o2","flat",0.0024163191947565,0.000959760392860754
+"Lagocephalus guentheri","gebco_bathy","flat",0.00128166129337835,0.00177734505612367
+"Lagocephalus guentheri","gebco_slope","flat",0.00172954256182114,0.000860727571335361
+"Plotosus lineatus","thetao","mixed",3.46824562275315e-05,0.0161211063814483
+"Plotosus lineatus","tob","flat",6.7097900960155e-05,0.00499359691988029
+"Plotosus lineatus","nppv","flat",0.000281691292767019,0.000424781840142495
+"Plotosus lineatus","mlotst","flat",0.000404955253415271,4.16866298174171e-05
+"Plotosus lineatus","o2","flat",0.000252175227167925,0.00119981372391051
+"Plotosus lineatus","gebco_bathy","flat",0.000321177320650309,0.000455088280824419
+"Plotosus lineatus","gebco_slope","flat",0.000324555531494943,0.000346798550581027
+"Schedophilus ovalis","thetao","falls",0.749392853782118,0.672376604935376
+"Schedophilus ovalis","tob","falls",0.916892987247258,0.447826180639447
+"Schedophilus ovalis","nppv","rises",0.570469647078107,0.718107654501042
+"Schedophilus ovalis","mlotst","falls",0.569160467897205,0.381414340303785
+"Schedophilus ovalis","o2","falls",0.872406253280526,0.002886778371523
+"Schedophilus ovalis","gebco_bathy","falls",0.555645314046324,0.445414982717812
+"Schedophilus ovalis","gebco_slope","flat",0.662538699502837,0.66657904918063

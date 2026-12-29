@@ -705,6 +705,31 @@ if (file.exists(cross_path)) {
 }
 data_bundle$cross_species <- cross_bundle
 
+maxnet_influence_path <- file.path(reports_dir, "maxnet_cross_species_influence.csv")
+maxnet_response_path <- file.path(reports_dir, "maxnet_cross_species_response.csv")
+maxnet_meta_path <- file.path(reports_dir, "maxnet_cross_species_meta.csv")
+maxnet_bundle <- list(available = FALSE, influence = list(), response = list(), meta = list(), note = "")
+if (file.exists(maxnet_influence_path) && file.exists(maxnet_response_path)) {
+  inf <- read.csv(maxnet_influence_path, stringsAsFactors = FALSE)
+  rsp <- read.csv(maxnet_response_path, stringsAsFactors = FALSE)
+  maxnet_bundle$available <- TRUE
+  maxnet_bundle$influence <- lapply(seq_len(nrow(inf)), function(i) as.list(inf[i, , drop = FALSE]))
+  maxnet_bundle$response <- lapply(seq_len(nrow(rsp)), function(i) as.list(rsp[i, , drop = FALSE]))
+  if (file.exists(maxnet_meta_path)) {
+    meta_df <- read.csv(maxnet_meta_path, stringsAsFactors = FALSE)
+    maxnet_bundle$meta <- lapply(seq_len(nrow(meta_df)), function(i) {
+      list(item = as.character(meta_df$item[i]), value = as.character(meta_df$value[i]))
+    })
+  }
+  maxnet_bundle$note <- paste(
+    "Influence is the mean spatial-CV MAXNET permutation importance, averaged within each species and then across species.",
+    "How a variable acts is the MAXNET response: predicted suitability as that variable moves across its study-range values while the other variables stay at the median.",
+    "Response uses the saved combined-Med MAXNET models, or the spatial-CV MAXNET models when the combined fit has no MAXNET model.",
+    "Correlation is Pearson r among the seven predictors on the Mediterranean study-range raster."
+  )
+}
+data_bundle$maxnet_summary <- maxnet_bundle
+
 json_data <- jsonlite::toJSON(data_bundle, auto_unbox = TRUE, null = "null", na = "null")
 
 html_head <- '<!DOCTYPE html>
@@ -741,6 +766,11 @@ html_head <- '<!DOCTYPE html>
 <body>
 <h1>Spatial block cross-validation — species distribution models</h1>
 <p class="meta" id="meta-line"></p>
+<section id="panel-maxnet-summary">
+  <h2>MaxEnt summary across fitted species</h2>
+  <p class="meta" id="maxnet-summary-note"></p>
+  <div id="maxnet-summary-body"></div>
+</section>
 <section id="panel-cross-species">
   <h2>Cross-species summary</h2>
   <p class="meta" id="cross-species-note"></p>
@@ -1228,6 +1258,73 @@ function fmtShare(n) {
   if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
   return (Number(n) * 100).toFixed(1) + "%";
 }
+function maxnetLabel(v) {
+  const labels = {
+    thetao: "Near-surface temperature (thetao)",
+    tob: "Bottom temperature (tob)",
+    nppv: "Net primary production (nppv)",
+    mlotst: "Mixed-layer depth (mlotst)",
+    o2: "Oxygen (o2)",
+    gebco_bathy: "Bathymetry (gebco_bathy)",
+    gebco_slope: "Slope (gebco_slope)"
+  };
+  return labels[v] || v;
+}
+function renderMaxnetSummary() {
+  const note = document.getElementById("maxnet-summary-note");
+  const body = document.getElementById("maxnet-summary-body");
+  if (!note || !body) return;
+  const summary = DATA.maxnet_summary;
+  if (!summary || !summary.available) {
+    note.textContent = "MaxEnt summary is not available yet.";
+    body.innerHTML = "";
+    return;
+  }
+  note.textContent = summary.note || "";
+  const inf = summary.influence || [];
+  const rsp = summary.response || [];
+  let html = "<h3>Most influential variables</h3><table><tr><th>Variable</th><th>Species</th><th>Mean importance</th><th>Median importance</th><th>Top predictor</th></tr>";
+  inf.forEach(row => {
+    html += `<tr><td>${maxnetLabel(row.variable)}</td><td>${fmt(row.n_species)}</td><td>${fmtScore(row.mean_importance)}</td><td>${fmtScore(row.median_importance)}</td><td>${fmt(row.n_top)} (${fmtShare(row.top_share)})</td></tr>`;
+  });
+  html += "</table><h3>How those variables act</h3><table><tr><th>Variable</th><th>Species</th><th>Most common response</th><th>Rises</th><th>Falls</th><th>Peaks</th><th>Flat</th></tr>";
+  rsp.forEach(row => {
+    html += `<tr><td>${maxnetLabel(row.variable)}</td><td>${fmt(row.n_species)}</td><td>${row.main_response} (${fmt(row.n_main)})</td><td>${fmt(row.n_rises)}</td><td>${fmt(row.n_falls)}</td><td>${fmt(row.n_peaks)}</td><td>${fmt(row.n_flat)}</td></tr>`;
+  });
+  html += "</table><h3>Predictor correlations</h3>";
+  const ec = DATA.env_correlation;
+  if (!ec) {
+    html += "<p class=\\"meta\\">Correlation table is not available.</p>";
+  } else {
+    html += "<table><tr><th></th>";
+    ec.variables.forEach(v => { html += `<th><code>${v}</code></th>`; });
+    html += "</tr>";
+    ec.variables.forEach((rowName, i) => {
+      html += `<tr><th><code>${rowName}</code></th>`;
+      const row = ec.matrix[i];
+      ec.variables.forEach((_, j) => {
+        const key = String(j);
+        const v = row[key] !== undefined ? row[key] : row[j];
+        html += `<td>${Number(v).toFixed(3)}</td>`;
+      });
+      html += "</tr>";
+    });
+    html += "</table>";
+    const pairs = [];
+    for (let i = 0; i < ec.variables.length; i++) {
+      for (let j = i + 1; j < ec.variables.length; j++) {
+        const row = ec.matrix[i];
+        const key = String(j);
+        const r = Number(row[key] !== undefined ? row[key] : row[j]);
+        if (Math.abs(r) >= 0.5) pairs.push(`${ec.variables[i]} and ${ec.variables[j]} (r = ${r.toFixed(3)})`);
+      }
+    }
+    html += pairs.length
+      ? `<p>Pairs with |r| of at least 0.5: ${pairs.join("; ")}.</p>`
+      : "<p>No predictor pair has |r| of at least 0.5.</p>";
+  }
+  body.innerHTML = html;
+}
 function renderCrossSpecies() {
   const note = document.getElementById("cross-species-note");
   const table = document.getElementById("cross-species-table");
@@ -1279,6 +1376,7 @@ function refresh() {
 }
 document.getElementById("meta-line").textContent =
   `${DATA.species.length} study species · Reports updated ${DATA.updated} · CMEMS + GEBCO env stack`;
+renderMaxnetSummary();
 renderCrossSpecies();
 renderSourceOptions();
 selSource.addEventListener("change", refresh);
