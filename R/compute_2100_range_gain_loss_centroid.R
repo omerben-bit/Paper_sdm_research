@@ -296,7 +296,7 @@ utils::write.csv(summary_df, summary_path, row.names = FALSE)
 
 cross_path <- file.path(reports_dir, "cross_species_summary.csv")
 cross <- utils::read.csv(cross_path, stringsAsFactors = FALSE)
-cross <- cross[!grepl("^(rcp26|rcp45|rcp85)_(mean|median)_(gain_cells|loss_cells|stable_cells|pct_gain|pct_loss|centroid_shift_km|latitude_shift_km)$|^(rcp26|rcp45|rcp85)_n_shift", cross$item), ]
+cross <- cross[!grepl("^(rcp26|rcp45|rcp85)_(n_gainloss_species|n_shift|n_shift_blank|mean_gain_cells|median_gain_cells|mean_loss_cells|median_loss_cells|mean_stable_cells|median_stable_cells|mean_pct_gain|median_pct_gain|mean_pct_loss|median_pct_loss|mean_centroid_shift_km|median_centroid_shift_km|mean_latitude_shift_km|median_latitude_shift_km)$", cross$item), ]
 add_items <- unlist(lapply(seq_len(nrow(summary_df)), function(i) {
   slug <- switch(summary_df$scenario_slug[i], optimistic = "rcp26", central = "rcp45", pessimistic = "rcp85")
   stats::setNames(
