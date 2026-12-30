@@ -127,6 +127,41 @@ out <- data.frame(
   ),
   stringsAsFactors = FALSE
 )
+gainloss_path <- file.path(reports_dir, "biooracle_2100_range_gain_loss_centroid_summary.csv")
+if (file.exists(gainloss_path)) {
+  gl <- utils::read.csv(gainloss_path, stringsAsFactors = FALSE)
+  slug_of <- c(optimistic = "rcp26", central = "rcp45", pessimistic = "rcp85")
+  extra_item <- character()
+  extra_value <- numeric()
+  for (i in seq_len(nrow(gl))) {
+    slug <- unname(slug_of[[gl$scenario_slug[i]]])
+    extra_item <- c(
+      extra_item,
+      paste0(slug, c(
+        "_n_gainloss_species", "_n_shift", "_n_shift_blank",
+        "_mean_gain_cells", "_median_gain_cells",
+        "_mean_loss_cells", "_median_loss_cells",
+        "_mean_stable_cells", "_median_stable_cells",
+        "_mean_pct_gain", "_median_pct_gain",
+        "_mean_pct_loss", "_median_pct_loss",
+        "_mean_centroid_shift_km", "_median_centroid_shift_km",
+        "_mean_latitude_shift_km", "_median_latitude_shift_km"
+      ))
+    )
+    extra_value <- c(
+      extra_value,
+      gl$n_species[i], gl$n_shift[i], gl$n_shift_blank[i],
+      gl$mean_gain_cells[i], gl$median_gain_cells[i],
+      gl$mean_loss_cells[i], gl$median_loss_cells[i],
+      gl$mean_stable_cells[i], gl$median_stable_cells[i],
+      gl$mean_pct_gain[i], gl$median_pct_gain[i],
+      gl$mean_pct_loss[i], gl$median_pct_loss[i],
+      gl$mean_centroid_shift_km[i], gl$median_centroid_shift_km[i],
+      gl$mean_latitude_shift_km[i], gl$median_latitude_shift_km[i]
+    )
+  }
+  out <- rbind(out, data.frame(item = extra_item, value = extra_value, stringsAsFactors = FALSE))
+}
 utils::write.csv(out, file.path(reports_dir, "cross_species_summary.csv"), row.names = FALSE)
 utils::write.csv(medits, file.path(reports_dir, "cross_species_medits_tss.csv"), row.names = FALSE)
 utils::write.csv(gbif, file.path(reports_dir, "cross_species_gbif_boyce.csv"), row.names = FALSE)

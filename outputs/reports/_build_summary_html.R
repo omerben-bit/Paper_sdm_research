@@ -700,7 +700,10 @@ if (file.exists(cross_path)) {
     "Temperature importance is permutation importance recomputed on the saved combined-Med models.",
     "Suitable area is the count of study-range cells at or above the combined-Med TSS cutoff, or the Boyce cutoff when TSS is not available.",
     "2100 stacks replace thetao and tob with Bio-ORACLE temperature; oxygen and production stay at present CMEMS values.",
-    "The mean percent change is sensitive to species whose present suitable area is very small."
+    "The mean percent change is sensitive to species whose present suitable area is very small.",
+    "Gain cells are unsuitable now and suitable in 2100; loss cells are suitable now and unsuitable in 2100; stable cells are suitable in both.",
+    "Percent gain and percent loss use the present suitable-cell count as the denominator.",
+    "Centroids are the mean coordinates of binary suitable cells. Centroid shift is the great-circle distance in kilometres. Latitude shift is positive north."
   )
 }
 data_bundle$cross_species <- cross_bundle
@@ -1258,6 +1261,14 @@ function fmtShare(n) {
   if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
   return (Number(n) * 100).toFixed(1) + "%";
 }
+function fmtCells(n) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  return Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+}
+function fmtKm(n) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  return Number(n).toFixed(2) + " km";
+}
 function maxnetLabel(v) {
   const labels = {
     thetao: "Near-surface temperature (thetao)",
@@ -1357,7 +1368,23 @@ function renderCrossSpecies() {
       <tr><td>RCP 2.6</td><td>${fmt(crossValue("rcp26_n_species"))}</td><td>${fmtPct(crossValue("rcp26_mean_pct"))}</td><td>${fmtPct(crossValue("rcp26_median_pct"))}</td><td>${fmt(crossValue("rcp26_n_lose"))}</td><td>${fmt(crossValue("rcp26_n_gain"))}</td><td>${fmt(crossValue("rcp26_n_unchanged"))}</td></tr>
       <tr><td>RCP 4.5</td><td>${fmt(crossValue("rcp45_n_species"))}</td><td>${fmtPct(crossValue("rcp45_mean_pct"))}</td><td>${fmtPct(crossValue("rcp45_median_pct"))}</td><td>${fmt(crossValue("rcp45_n_lose"))}</td><td>${fmt(crossValue("rcp45_n_gain"))}</td><td>${fmt(crossValue("rcp45_n_unchanged"))}</td></tr>
       <tr><td>RCP 8.5</td><td>${fmt(crossValue("rcp85_n_species"))}</td><td>${fmtPct(crossValue("rcp85_mean_pct"))}</td><td>${fmtPct(crossValue("rcp85_median_pct"))}</td><td>${fmt(crossValue("rcp85_n_lose"))}</td><td>${fmt(crossValue("rcp85_n_gain"))}</td><td>${fmt(crossValue("rcp85_n_unchanged"))}</td></tr>
-    </table>`;
+    </table>
+    <h3 id="range-gain-loss-centroid">2100 gain, loss, stable cells, and centroid shift</h3>
+    <p>Gain cells are unsuitable now and suitable in 2100. Loss cells are suitable now and unsuitable in 2100. Stable cells are suitable in both. Percent gain and percent loss use the present suitable-cell count as the denominator. The existing net suitable-cell percent is unchanged.</p>
+    <table>
+      <tr><th>Scenario</th><th>Species</th><th>Mean gain cells</th><th>Median gain cells</th><th>Mean loss cells</th><th>Median loss cells</th><th>Mean stable cells</th><th>Median stable cells</th><th>Mean gain</th><th>Median gain</th><th>Mean loss</th><th>Median loss</th></tr>
+      <tr><td>RCP 2.6</td><td>${fmt(crossValue("rcp26_n_gainloss_species"))}</td><td>${fmtCells(crossValue("rcp26_mean_gain_cells"))}</td><td>${fmtCells(crossValue("rcp26_median_gain_cells"))}</td><td>${fmtCells(crossValue("rcp26_mean_loss_cells"))}</td><td>${fmtCells(crossValue("rcp26_median_loss_cells"))}</td><td>${fmtCells(crossValue("rcp26_mean_stable_cells"))}</td><td>${fmtCells(crossValue("rcp26_median_stable_cells"))}</td><td>${fmtPct(crossValue("rcp26_mean_pct_gain"))}</td><td>${fmtPct(crossValue("rcp26_median_pct_gain"))}</td><td>${fmtPct(crossValue("rcp26_mean_pct_loss"))}</td><td>${fmtPct(crossValue("rcp26_median_pct_loss"))}</td></tr>
+      <tr><td>RCP 4.5</td><td>${fmt(crossValue("rcp45_n_gainloss_species"))}</td><td>${fmtCells(crossValue("rcp45_mean_gain_cells"))}</td><td>${fmtCells(crossValue("rcp45_median_gain_cells"))}</td><td>${fmtCells(crossValue("rcp45_mean_loss_cells"))}</td><td>${fmtCells(crossValue("rcp45_median_loss_cells"))}</td><td>${fmtCells(crossValue("rcp45_mean_stable_cells"))}</td><td>${fmtCells(crossValue("rcp45_median_stable_cells"))}</td><td>${fmtPct(crossValue("rcp45_mean_pct_gain"))}</td><td>${fmtPct(crossValue("rcp45_median_pct_gain"))}</td><td>${fmtPct(crossValue("rcp45_mean_pct_loss"))}</td><td>${fmtPct(crossValue("rcp45_median_pct_loss"))}</td></tr>
+      <tr><td>RCP 8.5</td><td>${fmt(crossValue("rcp85_n_gainloss_species"))}</td><td>${fmtCells(crossValue("rcp85_mean_gain_cells"))}</td><td>${fmtCells(crossValue("rcp85_median_gain_cells"))}</td><td>${fmtCells(crossValue("rcp85_mean_loss_cells"))}</td><td>${fmtCells(crossValue("rcp85_median_loss_cells"))}</td><td>${fmtCells(crossValue("rcp85_mean_stable_cells"))}</td><td>${fmtCells(crossValue("rcp85_median_stable_cells"))}</td><td>${fmtPct(crossValue("rcp85_mean_pct_gain"))}</td><td>${fmtPct(crossValue("rcp85_median_pct_gain"))}</td><td>${fmtPct(crossValue("rcp85_mean_pct_loss"))}</td><td>${fmtPct(crossValue("rcp85_median_pct_loss"))}</td></tr>
+    </table>
+    <p>Binary suitable-cell centroids are compared present versus 2100. Centroid shift is the great-circle distance in kilometres. Latitude shift is positive north. A shift is left blank when either map has no suitable cells.</p>
+    <table>
+      <tr><th>Scenario</th><th>Species with shift</th><th>Blank shifts</th><th>Mean centroid shift</th><th>Median centroid shift</th><th>Mean latitude shift</th><th>Median latitude shift</th></tr>
+      <tr><td>RCP 2.6</td><td>${fmt(crossValue("rcp26_n_shift"))}</td><td>${fmt(crossValue("rcp26_n_shift_blank"))}</td><td>${fmtKm(crossValue("rcp26_mean_centroid_shift_km"))}</td><td>${fmtKm(crossValue("rcp26_median_centroid_shift_km"))}</td><td>${fmtKm(crossValue("rcp26_mean_latitude_shift_km"))}</td><td>${fmtKm(crossValue("rcp26_median_latitude_shift_km"))}</td></tr>
+      <tr><td>RCP 4.5</td><td>${fmt(crossValue("rcp45_n_shift"))}</td><td>${fmt(crossValue("rcp45_n_shift_blank"))}</td><td>${fmtKm(crossValue("rcp45_mean_centroid_shift_km"))}</td><td>${fmtKm(crossValue("rcp45_median_centroid_shift_km"))}</td><td>${fmtKm(crossValue("rcp45_mean_latitude_shift_km"))}</td><td>${fmtKm(crossValue("rcp45_median_latitude_shift_km"))}</td></tr>
+      <tr><td>RCP 8.5</td><td>${fmt(crossValue("rcp85_n_shift"))}</td><td>${fmt(crossValue("rcp85_n_shift_blank"))}</td><td>${fmtKm(crossValue("rcp85_mean_centroid_shift_km"))}</td><td>${fmtKm(crossValue("rcp85_median_centroid_shift_km"))}</td><td>${fmtKm(crossValue("rcp85_mean_latitude_shift_km"))}</td><td>${fmtKm(crossValue("rcp85_median_latitude_shift_km"))}</td></tr>
+    </table>
+    <p>Blank centroid shifts: RCP 2.6, ${fmt(crossValue("rcp26_n_shift_blank"))} species; RCP 4.5, ${fmt(crossValue("rcp45_n_shift_blank"))} species; RCP 8.5, ${fmt(crossValue("rcp85_n_shift_blank"))} species.</p>`;
 }
 function refresh() {
   renderSpeciesOptions();
